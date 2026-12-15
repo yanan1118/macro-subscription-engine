@@ -251,3 +251,70 @@ def test_cash_check_reconciles():
     assert r["cash_change_ttm"] == 12.0 and r["ext_ttm"] == 16.0
     assert r["retained_share"] == 0.75
     assert r["other_flows_ttm"] == -4.0
+
+
+def _add_flow(cf, tag, fn, ends):
+    out = []
+    for i, e in enumerate(ends):
+        s = (ends[i - 1] + timedelta(days=1)) if i else e - timedelta(days=90)
+        out.append(_fact(s, e, fn(e) * 1e9))
+    cf["facts"]["us-gaap"][tag] = {"units": {"USD": out}}
+
+
+def _add_inst(cf, tag, fn, ends):
+    cf["facts"]["us-gaap"][tag] = {"units": {"USD": [
+        {"end": e.isoformat(), "val": fn(i) * 1e9, "form": "10-Q", "filed": e.isoformat(), "accn": "x"}
+        for i, e in enumerate(ends)]}}
+
+
+def _uses_cf():
+    """每季：OCF 10、capex 12、发债 5 还债 1、并购 2、买入短期证券 0.5、租赁本金 0.3
+    投资合计 −14.5，融资合计 3.7 → 现金每季 −0.8，短期投资 +0.5"""
+    ends = _qends(12)
+    cf = make_cf(12, lambda e: 10.0, lambda e: 12.0, debt_fn=lambda e: (5.0, 1.0))
+    _add_flow(cf, "NetCashProvidedByUsedInInvestingActivities", lambda e: -14.5, ends)
+    _add_flow(cf, "NetCashProvidedByUsedInFinancingActivities", lambda e: 3.7, ends)
+    _add_flow(cf, "PaymentsToAcquireBusinessesNetOfCashAcquired", lambda e: -2.0, ends)
+    _add_flow(cf, "FinanceLeasePrincipalPayments", lambda e: 0.3, ends)
+    _add_inst(cf, "CashAndCashEquivalentsAtCarryingValue", lambda i: 100 - 0.8 * i, ends)
+    _add_inst(cf, "MarketableSecuritiesCurrent", lambda i: 20 + 0.5 * i, ends)
+    return cf
+
+
+def test_uses_of_funds_decomposes_other_flows():
+    rows = {r["period_end"]: r for r in H.firm_series(_uses_cf(), H.COMPANIES["AMZN"])}
+    r = rows["2025-06-30"]
+    assert r["cash_change_ttm"] == -1.2 and r["ext_ttm"] == 16.0
+    assert r["other_flows_ttm"] == -9.2
+    u = r["uses_of_funds_ttm"]
+    assert u["long_term_investing"] == -8.0          # −58 + 48 + 2
+    assert u["sti_change"] == 2.0
+    assert u["financing_other"] == -1.2              # 14.8 − 16
+    assert u["residual"] == 0.0
+    assert u["lease_principal"] == 1.2 and u["lease_principal_missing_q"] == 0
+    assert u["st_debt_net_missing_q"] == 4
+
+
+def test_consumed_financing_range():
+    rows = {r["period_end"]: r for r in H.firm_series(_uses_cf(), H.COMPANIES["AMZN"])}
+    u = rows["2025-06-30"]["uses_of_funds_ttm"]
+    assert u["financing_absorbed"] == 17.2           # 融了 16，现金还少了 1.2
+    assert u["financing_absorbed_clamped"] == 16.0   # 不超过外部融资本身
+    assert u["capex_gap"] == 8.0
+    assert (u["capex_ext_funded_min"], u["capex_ext_funded_max"]) == (8.0, 16.0)
+
+
+def test_consumed_financing_aggregate_and_summary_view():
+    cf = _uses_cf()
+    firms = {"A": H.firm_series(cf, H.COMPANIES["AMZN"]), "B": H.firm_series(cf, H.COMPANIES["AMZN"])}
+    agg = H.aggregate(firms)
+    row = [a for a in agg if a["cal_q"] == "2025Q2"][0]
+    c = row["consumed_financing"]
+    assert c["capex_ttm"] == 96.0 and c["financing_absorbed"] == 34.4
+    assert c["absorbed_to_capex"] == round(34.4 / 96, 4)
+    assert c["capex_ext_funded_share_min"] == round(16 / 96, 4)
+    assert c["role"].startswith("auxiliary")
+    s = H.summarize({"generated_at": "x", "rules_version": "v", "aggregate": H.evaluate(agg), "errors": {}}, "latest")
+    assert len(s["aggregate_recent"]) == 8 and "per_firm" not in s["aggregate_recent"][-1]["consumed_financing"]
+    assert set(s["latest_per_firm"]) == {"A", "B"}
+    assert H.summarize({"a": 1}, "full") == {"a": 1}
