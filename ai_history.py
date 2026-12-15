@@ -68,7 +68,8 @@ TAGS = {
 # - 「TTM 连续两季下降」只作趋势说明，不单独触发任何级别
 # - 同比下降条件只在季度 T2b 低于 1.2 时计入
 # - T2a 观察线 40% 与回归线 25%：按 TTM、含股权口径（t2a_ext_ttm）计算；季度 T2a 只作参考
-RULES_VERSION = "v2.1-2026-12-15"
+# - 40% 观察线需连续两季达到或超过才算越过（排除 2020Q3 单季的机会性融资）
+RULES_VERSION = "v2.2-2026-12-15"
 RULES = {
     "coverage_line": 1.00,
     "stress_line": 0.90,
@@ -79,6 +80,7 @@ RULES = {
     "t2a_observation": 0.40,
     "t2a_release": 0.25,
     "t2a_basis": "ttm_ext",
+    "t2a_observation_persistence_q": 2,
 }
 
 
@@ -302,6 +304,8 @@ def evaluate(agg):
             "basis": RULES["t2a_basis"],
             "value": t2a,
             "at_or_above_observation": t2a is not None and t2a >= RULES["t2a_observation"],
+            "observation_crossed_2q": None not in (t2a, prev_t2a) and t2a >= RULES["t2a_observation"]
+                                      and prev_t2a >= RULES["t2a_observation"],
             "below_release_2q": None not in (t2a, prev_t2a) and t2a < RULES["t2a_release"] and prev_t2a < RULES["t2a_release"],
         }
         row["level_cash_only"] = level
