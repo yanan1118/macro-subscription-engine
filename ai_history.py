@@ -1,0 +1,303 @@
+"""
+ai_history.py
+AI Capital Cycle 历史回填与阈值回测（2019 年至今，季度）。
+
+做什么：
+1. 从 SEC EDGAR companyfacts 回填五家买方（MSFT、AMZN、GOOGL、META、ORCL）的季度
+   经营现金流、现金资本开支、融资租赁新增、债务发行/偿还、股票发行与回购。
+2. 计算每家公司的季度 T2b、TTM T2b 和简化 T2a（净债务融资 ÷ 资本开支）。
+3. 按日历季度对齐（Oracle 等非日历财年取最近的日历季度末），算五家聚合指标。
+4. 用暂定的预警规则逐季回测，输出每季触发了哪些条件，以及历史上的个体压力区间。
+
+原则：
+- 只读，不改 ai-capital-data.json，不写 "verified"；结果全部是 Derived。
+- 主口径为「现金资本开支」：五家都有统一的 XBRL 标签，口径一致，适合回测。
+  含融资租赁的口径只在有 XBRL 标签时提供，作为参考。
+- 信用传导和需求恶化两条证据链无法从财报 XBRL 得到，回测里标为 not_evaluable。
+
+用法：
+    set SEC_USER_AGENT=Minerva Invest you@example.com
+    python ai_history.py --out ai-capital-history.json
+
+Railway 接口：GET /api/ai-capital/history?token=...（需要 DRAFT_TOKEN，缓存 24 小时）
+"""
+import argparse
+import hmac
+import json
+import os
+import sys
+import threading
+import time
+from datetime import date, datetime, timezone
+
+from ai_capital import (
+    COMPANIES as _BASE_COMPANIES,
+    _d,
+    _dedupe,
+    _facts,
+    discover_quarter_ends,
+    fetch_companyfacts,
+    quarter_value,
+)
+
+COMPANIES = dict(_BASE_COMPANIES)
+COMPANIES["ORCL"] = {"cik": 1341439, "name_hint": "ORACLE", "fye_month": 5}
+
+START = date(2019, 1, 1)      # 回测起点（TTM 需要再往前 3 个季度的数据）
+
+TAGS = {
+    "ocf": ["NetCashProvidedByUsedInOperatingActivities"],
+    "capex_cash": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
+    "fl_additions": ["RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"],
+    "debt_issued": ["ProceedsFromIssuanceOfLongTermDebt", "ProceedsFromIssuanceOfSeniorLongTermDebt",
+                    "ProceedsFromIssuanceOfDebt", "ProceedsFromIssuanceOfUnsecuredDebt"],
+    "debt_repaid": ["RepaymentsOfLongTermDebt", "RepaymentsOfSeniorDebt", "RepaymentsOfDebt",
+                    "RepaymentsOfUnsecuredDebt"],
+    "equity_issued": ["ProceedsFromIssuanceOfCommonStock"],
+    "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
+}
+
+# 暂定规则参数（与 ai-capital-data.json 的 alert_framework 一致，待回测校准）
+RULES = {
+    "coverage_line": 1.00,
+    "stress_line": 0.90,
+    "yoy_drop_pp": 10.0,
+    "min_firms_below": 2,
+    "stress_persistence_q": 2,
+    "t2a_observation": 0.40,
+}
+
+
+# ---------------------------------------------------------------- 单家公司
+def _q(cf, key, end_s):
+    """按标签优先级取单季度数值（美元十亿），返回 (value, tag) 或 (None, None)"""
+    for tag in TAGS[key]:
+        r = quarter_value(_dedupe(_facts(cf, tag), instant=False), end_s)
+        if r:
+            return round(r[0] / 1e9, 3), tag
+    return None, None
+
+
+def nearest_calendar_quarter(e):
+    best = None
+    for y in (e.year - 1, e.year, e.year + 1):
+        for q, (m, d) in enumerate(((3, 31), (6, 30), (9, 30), (12, 31)), start=1):
+            c = date(y, m, d)
+            if best is None or abs((e - c).days) < abs((e - best[0]).days):
+                best = (c, f"{y}Q{q}")
+    return best[1]
+
+
+def _ratio(a, b):
+    if a is None or b is None or b <= 0:
+        return None
+    return round(a / b, 4)
+
+
+def firm_series(cf, cfg):
+    ends = [e for e in discover_quarter_ends(cf, cfg["fye_month"], 48)
+            if e >= date(START.year - 1, 1, 1)]
+    rows = []
+    for e in ends:
+        end_s = e.isoformat()
+        row = {"period_end": end_s, "cal_q": nearest_calendar_quarter(e), "tags": {}}
+        for key in TAGS:
+            v, tag = _q(cf, key, end_s)
+            row[key] = v
+            if tag:
+                row["tags"][key] = tag
+        cap = row["capex_cash"]
+        row["capex_incl_fl"] = (round(cap + row["fl_additions"], 3)
+                                if cap is not None and row["fl_additions"] is not None else None)
+        row["t2b_q"] = _ratio(row["ocf"], cap)
+        if row["debt_issued"] is not None or row["debt_repaid"] is not None:
+            net = (row["debt_issued"] or 0.0) - (row["debt_repaid"] or 0.0)
+            row["net_debt"] = round(net, 3)
+            row["t2a_debt_q"] = _ratio(net, cap) if cap else None
+        else:
+            row["net_debt"] = None
+            row["t2a_debt_q"] = None
+        rows.append(row)
+
+    # TTM：要求连续 4 个季度都有数，且时间跨度约一年
+    for i, row in enumerate(rows):
+        row["t2b_ttm"] = None
+        row["ocf_ttm"] = row["capex_ttm"] = None
+        if i < 3:
+            continue
+        win = rows[i - 3:i + 1]
+        span = (_d(win[-1]["period_end"]) - _d(win[0]["period_end"])).days
+        if not 250 <= span <= 300:
+            continue
+        if any(w["ocf"] is None or w["capex_cash"] is None for w in win):
+            continue
+        row["ocf_ttm"] = round(sum(w["ocf"] for w in win), 3)
+        row["capex_ttm"] = round(sum(w["capex_cash"] for w in win), 3)
+        row["t2b_ttm"] = _ratio(row["ocf_ttm"], row["capex_ttm"])
+    return rows
+
+
+# ---------------------------------------------------------------- 聚合与回测
+def aggregate(firms):
+    by_q = {}
+    for tk, rows in firms.items():
+        for r in rows:
+            by_q.setdefault(r["cal_q"], {})[tk] = r
+    out = []
+    for cq in sorted(by_q):
+        members = by_q[cq]
+        if set(members) != set(firms):
+            continue
+        rs = list(members.values())
+        if any(r["ocf"] is None or r["capex_cash"] is None for r in rs):
+            continue
+        ocf = sum(r["ocf"] for r in rs)
+        cap = sum(r["capex_cash"] for r in rs)
+        row = {
+            "cal_q": cq,
+            "ocf": round(ocf, 3),
+            "capex_cash": round(cap, 3),
+            "t2b_q": _ratio(ocf, cap),
+            "below_q": sorted(tk for tk, r in members.items() if r["t2b_q"] is not None and r["t2b_q"] < RULES["coverage_line"]),
+        }
+        row["below_q_capex_share"] = _ratio(sum(members[t]["capex_cash"] for t in row["below_q"]), cap) or 0.0
+        if all(r["t2b_ttm"] is not None for r in rs):
+            row["t2b_ttm"] = _ratio(sum(r["ocf_ttm"] for r in rs), sum(r["capex_ttm"] for r in rs))
+            row["below_ttm"] = sorted(tk for tk, r in members.items() if r["t2b_ttm"] < RULES["coverage_line"])
+        else:
+            row["t2b_ttm"] = None
+            row["below_ttm"] = None
+        nets = [r["net_debt"] for r in rs]
+        row["t2a_debt_q"] = _ratio(sum(nets), cap) if all(n is not None for n in nets) else None
+        out.append(row)
+
+    for i, row in enumerate(out):
+        prev = out[i - 4] if i >= 4 and _yoy_ok(out[i - 4]["cal_q"], row["cal_q"]) else None
+        row["t2b_q_yoy_pp"] = (round((row["t2b_q"] - prev["t2b_q"]) * 100, 1)
+                               if prev and row["t2b_q"] is not None and prev["t2b_q"] is not None else None)
+    return [r for r in out if r["cal_q"] >= f"{START.year}Q1"]
+
+
+def _yoy_ok(a, b):
+    return int(b[:4]) - int(a[:4]) == 1 and a[4:] == b[4:]
+
+
+def evaluate(agg):
+    """逐季应用暂定规则。只能评估现金链；信用链、需求链标为 not_evaluable。"""
+    for i, row in enumerate(agg):
+        c1 = {
+            "q_below_coverage": row["t2b_q"] is not None and row["t2b_q"] < RULES["coverage_line"],
+            "yoy_drop": row["t2b_q_yoy_pp"] is not None and row["t2b_q_yoy_pp"] <= -RULES["yoy_drop_pp"],
+            "breadth": len(row["below_q"]) >= RULES["min_firms_below"],
+        }
+        ttm = row["t2b_ttm"]
+        prev_ttm = agg[i - 1]["t2b_ttm"] if i >= 1 else None
+        prev2_ttm = agg[i - 2]["t2b_ttm"] if i >= 2 else None
+        c2 = {
+            "ttm_below_coverage": ttm is not None and ttm < RULES["coverage_line"],
+            "ttm_declining_2q": None not in (ttm, prev_ttm, prev2_ttm) and ttm < prev_ttm < prev2_ttm,
+        }
+        n = RULES["stress_persistence_q"]
+        window = [r["t2b_ttm"] for r in agg[max(0, i - n + 1):i + 1]]
+        cash_chain = len(window) == n and all(v is not None and v < RULES["stress_line"] for v in window)
+        level = 0
+        if c1["q_below_coverage"] and (c1["yoy_drop"] or c1["breadth"]):
+            level = 1
+        if level == 1 and (c2["ttm_below_coverage"] or c2["ttm_declining_2q"]):
+            level = 2
+        row["conditions"] = {**c1, **c2, "cash_chain_stress": cash_chain,
+                             "credit_chain": "not_evaluable", "demand_chain": "not_evaluable"}
+        row["level_cash_only"] = level
+        row["level_note"] = ("Level 3 needs 2 of 3 chains; only the cash chain is evaluable from filings"
+                             if cash_chain else None)
+    return agg
+
+
+def firm_episodes(firms):
+    """个体压力区间：TTM T2b 连续 >= 2 季低于 stress_line"""
+    eps = []
+    n = RULES["stress_persistence_q"]
+    for tk, rows in firms.items():
+        run = []
+        for r in rows + [{"t2b_ttm": None, "period_end": None}]:
+            v = r["t2b_ttm"]
+            if v is not None and v < RULES["stress_line"]:
+                run.append(r)
+                continue
+            if len(run) >= n:
+                eps.append({"ticker": tk, "start": run[0]["period_end"], "end": run[-1]["period_end"],
+                            "quarters": len(run), "min_t2b_ttm": min(x["t2b_ttm"] for x in run)})
+            run = []
+    return sorted(eps, key=lambda e: e["start"])
+
+
+def build_history(fetcher=None, now=None):
+    fetcher = fetcher or fetch_companyfacts
+    now = now or datetime.now(timezone.utc)
+    firms, errors = {}, {}
+    for tk, cfg in COMPANIES.items():
+        try:
+            firms[tk] = firm_series(fetcher(cfg["cik"], cfg["name_hint"]), cfg)
+        except Exception as e:
+            errors[tk] = f"{type(e).__name__}: {e}"
+    agg = evaluate(aggregate(firms)) if firms and not errors else []
+    return {
+        "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "SEC EDGAR XBRL companyfacts (10-Q/10-K, first-filed values)",
+        "status": "Derived",
+        "basis": "cash capex (PaymentsToAcquirePropertyPlantAndEquipment or ProductiveAssets); "
+                 "capex_incl_fl only where finance lease additions are tagged",
+        "rules": RULES,
+        "rules_status": "provisional, under backtest",
+        "aggregate": agg,
+        "firm_episodes": firm_episodes(firms),
+        "firms": {tk: [r for r in rows if r["period_end"] >= START.isoformat()] for tk, rows in firms.items()},
+        "errors": errors,
+    }
+
+
+# ---------------------------------------------------------------- Railway 接口
+try:
+    from fastapi import APIRouter, HTTPException
+
+    router = APIRouter()
+    _CACHE = {"ts": 0.0, "payload": None}
+    _LOCK = threading.Lock()
+    CACHE_TTL = 24 * 3600
+
+    @router.get("/api/ai-capital/history")
+    def ai_capital_history(token: str = "", refresh: int = 0):
+        required = os.environ.get("DRAFT_TOKEN", "")
+        if not required or not hmac.compare_digest(token or "", required):
+            raise HTTPException(status_code=403, detail="forbidden")
+        with _LOCK:
+            fresh = _CACHE["payload"] and time.time() - _CACHE["ts"] < CACHE_TTL
+            if fresh and not refresh:
+                return _CACHE["payload"]
+            payload = build_history()
+            if payload["errors"] and _CACHE["payload"]:
+                return {**_CACHE["payload"], "last_refresh_errors": payload["errors"]}
+            _CACHE.update(ts=time.time(), payload=payload)
+            return payload
+except ImportError:
+    router = None
+
+
+def _main():
+    ap = argparse.ArgumentParser(description="Backfill AI capital cycle history from SEC EDGAR")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    h = build_history()
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(h, f, ensure_ascii=False, indent=2)
+    for row in h["aggregate"]:
+        print(row["cal_q"], row["t2b_q"], row["t2b_ttm"], "L", row["level_cash_only"], ",".join(row["below_q"]))
+    for e in h["firm_episodes"]:
+        print("EPISODE", e)
+    for tk, err in h["errors"].items():
+        print("ERROR:", tk, err)
+    return 1 if h["errors"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(_main())
