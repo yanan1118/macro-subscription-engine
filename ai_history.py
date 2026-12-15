@@ -50,18 +50,24 @@ TAGS = {
     "capex_cash": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
     "fl_additions": ["RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"],
     "debt_issued": ["ProceedsFromIssuanceOfLongTermDebt", "ProceedsFromIssuanceOfSeniorLongTermDebt",
-                    "ProceedsFromIssuanceOfDebt", "ProceedsFromIssuanceOfUnsecuredDebt"],
+                    "ProceedsFromIssuanceOfDebt", "ProceedsFromDebtNetOfIssuanceCosts",
+                    "ProceedsFromIssuanceOfUnsecuredDebt"],
     "debt_repaid": ["RepaymentsOfLongTermDebt", "RepaymentsOfSeniorDebt", "RepaymentsOfDebt",
-                    "RepaymentsOfUnsecuredDebt"],
+                    "RepaymentsOfDebtMaturingInMoreThanThreeMonths", "RepaymentsOfUnsecuredDebt"],
     "equity_issued": ["ProceedsFromIssuanceOfCommonStock"],
     "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
 }
 
-# 暂定规则参数（与 ai-capital-data.json 的 alert_framework 一致，待回测校准）
+# 规则参数 v2（2026-12-15 回测后修订，与 ai-capital-data.json 的 alert_framework 一致）
+# - Level 2 核心门槛：聚合 TTM T2b 严格低于 1.000（等于 1.000 不触发）
+# - 「TTM 连续两季下降」只作趋势说明，不单独触发任何级别
+# - 同比下降条件只在季度 T2b 低于 1.2 时计入
+RULES_VERSION = "v2-2026-12-15"
 RULES = {
     "coverage_line": 1.00,
     "stress_line": 0.90,
     "yoy_drop_pp": 10.0,
+    "yoy_precondition_q_below": 1.20,
     "min_firms_below": 2,
     "stress_persistence_q": 2,
     "t2a_observation": 0.40,
@@ -185,28 +191,32 @@ def _yoy_ok(a, b):
 def evaluate(agg):
     """逐季应用暂定规则。只能评估现金链；信用链、需求链标为 not_evaluable。"""
     for i, row in enumerate(agg):
+        q = row["t2b_q"]
         c1 = {
-            "q_below_coverage": row["t2b_q"] is not None and row["t2b_q"] < RULES["coverage_line"],
-            "yoy_drop": row["t2b_q_yoy_pp"] is not None and row["t2b_q_yoy_pp"] <= -RULES["yoy_drop_pp"],
+            "q_below_coverage": q is not None and q < RULES["coverage_line"],
+            "yoy_drop": (q is not None and q < RULES["yoy_precondition_q_below"]
+                         and row["t2b_q_yoy_pp"] is not None
+                         and row["t2b_q_yoy_pp"] <= -RULES["yoy_drop_pp"]),
             "breadth": len(row["below_q"]) >= RULES["min_firms_below"],
         }
         ttm = row["t2b_ttm"]
         prev_ttm = agg[i - 1]["t2b_ttm"] if i >= 1 else None
         prev2_ttm = agg[i - 2]["t2b_ttm"] if i >= 2 else None
         c2 = {
-            "ttm_below_coverage": ttm is not None and ttm < RULES["coverage_line"],
-            "ttm_declining_2q": None not in (ttm, prev_ttm, prev2_ttm) and ttm < prev_ttm < prev2_ttm,
+            "ttm_below_coverage": ttm is not None and ttm < RULES["coverage_line"],   # 严格小于
         }
+        trend = {"ttm_declining_2q": None not in (ttm, prev_ttm, prev2_ttm) and ttm < prev_ttm < prev2_ttm}
         n = RULES["stress_persistence_q"]
         window = [r["t2b_ttm"] for r in agg[max(0, i - n + 1):i + 1]]
         cash_chain = len(window) == n and all(v is not None and v < RULES["stress_line"] for v in window)
         level = 0
         if c1["q_below_coverage"] and (c1["yoy_drop"] or c1["breadth"]):
             level = 1
-        if level == 1 and (c2["ttm_below_coverage"] or c2["ttm_declining_2q"]):
+        if c2["ttm_below_coverage"]:
             level = 2
         row["conditions"] = {**c1, **c2, "cash_chain_stress": cash_chain,
                              "credit_chain": "not_evaluable", "demand_chain": "not_evaluable"}
+        row["trend"] = trend    # 趋势说明，不参与定级
         row["level_cash_only"] = level
         row["level_note"] = ("Level 3 needs 2 of 3 chains; only the cash chain is evaluable from filings"
                              if cash_chain else None)
@@ -248,7 +258,8 @@ def build_history(fetcher=None, now=None):
         "basis": "cash capex (PaymentsToAcquirePropertyPlantAndEquipment or ProductiveAssets); "
                  "capex_incl_fl only where finance lease additions are tagged",
         "rules": RULES,
-        "rules_status": "provisional, under backtest",
+        "rules_version": RULES_VERSION,
+        "rules_status": "v2 after 2019-2026 backtest; Level 2 may also be raised by independent credit/demand evidence assessed manually",
         "aggregate": agg,
         "firm_episodes": firm_episodes(firms),
         "firms": {tk: [r for r in rows if r["period_end"] >= START.isoformat()] for tk, rows in firms.items()},
@@ -279,8 +290,32 @@ try:
                 return {**_CACHE["payload"], "last_refresh_errors": payload["errors"]}
             _CACHE.update(ts=time.time(), payload=payload)
             return payload
+    @router.get("/api/ai-capital/history/tags")
+    def ai_capital_history_tags(ticker: str, token: str = ""):
+        """诊断：列出某家公司 XBRL 里与债务/融资有关的标签，用来补齐 TAGS"""
+        required = os.environ.get("DRAFT_TOKEN", "")
+        if not required or not hmac.compare_digest(token or "", required):
+            raise HTTPException(status_code=403, detail="forbidden")
+        cfg = COMPANIES.get(ticker.upper())
+        if not cfg:
+            raise HTTPException(status_code=404, detail="unknown ticker")
+        return {"ticker": ticker.upper(), "tags": financing_tags(fetch_companyfacts(cfg["cik"], cfg["name_hint"]))}
 except ImportError:
     router = None
+
+
+def financing_tags(cf, since="2019-01-01"):
+    keys = ("Debt", "Borrow", "Notes", "CommercialPaper", "Repayment", "Proceeds")
+    out = []
+    for tag, node in cf.get("facts", {}).get("us-gaap", {}).items():
+        if not any(k in tag for k in keys):
+            continue
+        facts = [f for f in node.get("units", {}).get("USD", [])
+                 if f.get("form") in ("10-Q", "10-K") and f.get("end", "") >= since and "start" in f]
+        if facts:
+            last = max(facts, key=lambda f: f["end"])
+            out.append({"tag": tag, "n": len(facts), "last_end": last["end"], "last_val_bn": round(last["val"] / 1e9, 3)})
+    return sorted(out, key=lambda x: (-x["n"], x["tag"]))
 
 
 def _main():

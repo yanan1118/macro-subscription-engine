@@ -113,7 +113,9 @@ def test_levels_trigger_when_aggregate_falls():
     cfs = {c["cik"]: make_cf(c["fye_month"], low, lambda e: 10.0) for c in H.COMPANIES.values()}
     h = H.build_history(fetcher=lambda cik, hint: cfs[cik])
     agg = {r["cal_q"]: r for r in h["aggregate"]}
-    assert agg["2024Q1"]["level_cash_only"] == 1
+    assert agg["2024Q1"]["level_cash_only"] == 1      # 季度 < 1、广度满足；TTM 1.325
+    assert agg["2024Q2"]["level_cash_only"] == 1      # TTM 1.15
+    assert agg["2024Q3"]["level_cash_only"] == 2      # TTM 0.975 < 1
     assert agg["2024Q4"]["level_cash_only"] == 2
     assert agg["2024Q4"]["conditions"]["cash_chain_stress"] is False   # 只有一季 TTM < 0.9
     assert agg["2025Q1"]["conditions"]["cash_chain_stress"] is True    # 连续两季
@@ -125,3 +127,37 @@ def test_errors_are_reported_not_raised():
         raise RuntimeError("boom")
     h = H.build_history(fetcher=bad)
     assert set(h["errors"]) == set(H.COMPANIES) and h["aggregate"] == []
+
+
+def _row(q, ttm, yoy=None, below=("A", "B")):
+    return {"cal_q": "2026Q3", "t2b_q": q, "t2b_ttm": ttm, "t2b_q_yoy_pp": yoy, "below_q": list(below)}
+
+
+def test_ttm_boundary_is_strict():
+    assert H.evaluate([_row(0.9, 1.0)])[0]["level_cash_only"] == 1          # TTM = 1.000 不触发 Level 2
+    assert H.evaluate([_row(0.9, 0.9999)])[0]["level_cash_only"] == 2
+    assert H.evaluate([_row(1.1, 0.98, below=())])[0]["level_cash_only"] == 2   # TTM < 1 本身即 Level 2
+
+
+def test_declining_trend_alone_does_not_escalate():
+    rows = [_row(0.95, 1.20), _row(0.95, 1.10), _row(0.95, 1.05)]
+    out = H.evaluate(rows)
+    assert out[-1]["trend"]["ttm_declining_2q"] is True
+    assert out[-1]["level_cash_only"] == 1
+    assert "ttm_declining_2q" not in out[-1]["conditions"]
+
+
+def test_yoy_drop_needs_q_below_1_2():
+    assert H.evaluate([_row(2.0, 2.0, yoy=-60, below=())])[0]["conditions"]["yoy_drop"] is False
+    assert H.evaluate([_row(1.15, 1.5, yoy=-15, below=())])[0]["conditions"]["yoy_drop"] is True
+    assert H.evaluate([_row(1.20, 1.5, yoy=-15, below=())])[0]["conditions"]["yoy_drop"] is False
+
+
+def test_financing_tags_lists_debt_tags():
+    cf = {"facts": {"us-gaap": {
+        "ProceedsFromDebtNetOfIssuanceCosts": {"units": {"USD": [
+            {"start": "2026-01-01", "end": "2026-09-30", "val": 3e10, "form": "10-Q"}]}},
+        "Revenues": {"units": {"USD": [{"start": "2026-01-01", "end": "2026-09-30", "val": 1e11, "form": "10-Q"}]}},
+    }}}
+    tags = H.financing_tags(cf)
+    assert [t["tag"] for t in tags] == ["ProceedsFromDebtNetOfIssuanceCosts"] and tags[0]["last_val_bn"] == 30.0
