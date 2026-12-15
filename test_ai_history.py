@@ -236,3 +236,18 @@ def test_t2a_observation_needs_two_quarters():
     crossed = [r["t2a_signals"]["observation_crossed_2q"] for r in out]
     assert crossed == [False, False, False, False, True]
     assert out[1]["t2a_signals"]["at_or_above_observation"] is True
+
+
+def test_cash_check_reconciles():
+    """现金余额每季增加 3；外部融资每季 4（发债 5 − 还债 1）；OCF = capex：留存比例 0.75，其他流量 −4"""
+    cfg = H.COMPANIES["AMZN"]
+    cf = make_cf(12, lambda e: 10.0, lambda e: 10.0, debt_fn=lambda e: (5.0, 1.0))
+    ends = _qends(12)
+    cf["facts"]["us-gaap"]["CashAndCashEquivalentsAtCarryingValue"] = {"units": {"USD": [
+        {"end": e.isoformat(), "val": (50 + 3 * i) * 1e9, "form": "10-Q", "filed": e.isoformat(), "accn": "x"}
+        for i, e in enumerate(ends)]}}
+    rows = {r["period_end"]: r for r in H.firm_series(cf, cfg)}
+    r = rows["2025-06-30"]
+    assert r["cash_change_ttm"] == 12.0 and r["ext_ttm"] == 16.0
+    assert r["retained_share"] == 0.75
+    assert r["other_flows_ttm"] == -4.0
