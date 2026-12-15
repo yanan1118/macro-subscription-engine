@@ -228,3 +228,11 @@ def test_t2a_signals_use_ttm_ext():
     assert out[2]["t2a_signals"]["at_or_above_observation"] is True      # 0.40 本身计入观察线
     assert out[2]["t2a_signals"]["below_release_2q"] is False
     assert out[2]["level_cash_only"] == 1                                  # T2a 不改变定级
+
+
+def test_t2a_observation_needs_two_quarters():
+    vals = [0.30, 0.41, 0.36, 0.41, 0.52]          # 2020 式单季触及 vs 2026 式连续
+    out = H.evaluate([dict(_row(0.9, 1.1), t2a_ext_ttm=v) for v in vals])
+    crossed = [r["t2a_signals"]["observation_crossed_2q"] for r in out]
+    assert crossed == [False, False, False, False, True]
+    assert out[1]["t2a_signals"]["at_or_above_observation"] is True
