@@ -51,10 +51,14 @@ TAGS = {
     "fl_additions": ["RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability"],
     "debt_issued": ["ProceedsFromIssuanceOfLongTermDebt", "ProceedsFromIssuanceOfSeniorLongTermDebt",
                     "ProceedsFromIssuanceOfDebt", "ProceedsFromDebtNetOfIssuanceCosts",
+                    "ProceedsFromDebtMaturingInMoreThanThreeMonths",          # MSFT
                     "ProceedsFromIssuanceOfUnsecuredDebt"],
     "debt_repaid": ["RepaymentsOfLongTermDebt", "RepaymentsOfSeniorDebt", "RepaymentsOfDebt",
-                    "RepaymentsOfDebtMaturingInMoreThanThreeMonths", "RepaymentsOfUnsecuredDebt"],
+                    "RepaymentsOfDebtMaturingInMoreThanThreeMonths",          # MSFT
+                    "RepaymentsOfDebtAndCapitalLeaseObligations",             # GOOGL（含融资租赁本金）
+                    "RepaymentsOfUnsecuredDebt"],
     "equity_issued": ["ProceedsFromIssuanceOfCommonStock"],
+    "preferred_issued": ["ProceedsFromIssuanceOfConvertiblePreferredStock"],   # GOOGL 2026
     "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
 }
 
@@ -123,7 +127,25 @@ def firm_series(cf, cfg):
         else:
             row["net_debt"] = None
             row["t2a_debt_q"] = None
+        # 扩展 T2a：净债务 + 普通股 + 优先股发行。股票发行缺标签视为 0（公司没有该行）；
+        # 注意 MSFT/ORCL 的普通股发行包含员工持股计划收入，金额小但并非融资
+        if row["net_debt"] is not None and cap:
+            ext = row["net_debt"] + (row["equity_issued"] or 0.0) + (row["preferred_issued"] or 0.0)
+            row["t2a_ext_q"] = _ratio(ext, cap)
+        else:
+            row["t2a_ext_q"] = None
         rows.append(row)
+
+    # 公司历史上报告过债务标签、但某季缺失：视为当季没有发行/偿还（记 0），并标记 assumed_zero
+    has_debt_tags = any(r["net_debt"] is not None for r in rows)
+    for row in rows:
+        row["net_debt_assumed_zero"] = False
+        if row["net_debt"] is None and has_debt_tags and row["capex_cash"]:
+            row["net_debt"] = 0.0
+            row["net_debt_assumed_zero"] = True
+            row["t2a_debt_q"] = 0.0
+            ext = (row["equity_issued"] or 0.0) + (row["preferred_issued"] or 0.0)
+            row["t2a_ext_q"] = _ratio(ext, row["capex_cash"])
 
     # TTM：要求连续 4 个季度都有数，且时间跨度约一年
     for i, row in enumerate(rows):
@@ -175,6 +197,13 @@ def aggregate(firms):
             row["below_ttm"] = None
         nets = [r["net_debt"] for r in rs]
         row["t2a_debt_q"] = _ratio(sum(nets), cap) if all(n is not None for n in nets) else None
+        row["missing_debt"] = sorted(tk for tk, r in members.items() if r["net_debt"] is None)
+        row["debt_assumed_zero"] = sorted(tk for tk, r in members.items() if r.get("net_debt_assumed_zero"))
+        if all(n is not None for n in nets):
+            ext = sum(r["net_debt"] + (r["equity_issued"] or 0.0) + (r["preferred_issued"] or 0.0) for r in rs)
+            row["t2a_ext_q"] = _ratio(ext, cap)
+        else:
+            row["t2a_ext_q"] = None
         out.append(row)
 
     for i, row in enumerate(out):
