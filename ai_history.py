@@ -93,7 +93,11 @@ TAGS = {
 # - 同比下降条件只在季度 T2b 低于 1.2 时计入
 # - T2a 观察线 40% 与回归线 25%：按 TTM、含股权口径（t2a_ext_ttm）计算；季度 T2a 只作参考
 # - 40% 观察线需连续两季达到或超过才算越过（排除 2020Q3 单季的机会性融资）
-RULES_VERSION = "v2.2-2026-12-15"
+# v2.3（2026-12-15）：只补充定义，阈值不变。核心 CapEx＝现金流量表购建固定资产支出（本文件的 capex_cash）；
+# 尚未交付的资本项目预付款（如 MSFT 服务器部件应收款）单独记录，不计入核心 CapEx；
+# 融资租赁新增单独记录（capex_incl_fl）；供应链投入不计入 hyperscaler CapEx。
+# 命名：核心 T2a＝t2a_ext_ttm（承载 40%/25%）；T2a-Net＝consumed_financing.absorbed_clamped_to_capex（辅助，不触发）。
+RULES_VERSION = "v2.3-2026-12-15"
 RULES = {
     "coverage_line": 1.00,
     "stress_line": 0.90,
@@ -537,7 +541,7 @@ def build_history(fetcher=None, now=None):
                  "capex_incl_fl only where finance lease additions are tagged",
         "rules": RULES,
         "rules_version": RULES_VERSION,
-        "rules_status": "v2 after 2019-2026 backtest; Level 2 may also be raised by independent credit/demand evidence assessed manually",
+        "rules_status": "v2 after 2019-2026 backtest; v2.3 adds the Core CapEx Definition (no threshold change); Level 2 may also be raised by independent credit/demand evidence assessed manually",
         "aggregate": agg,
         "firm_episodes": firm_episodes(firms),
         "firms": {tk: [r for r in rows if r["period_end"] >= START.isoformat()] for tk, rows in firms.items()},
