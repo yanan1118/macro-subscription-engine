@@ -63,6 +63,17 @@ TAGS = {
     "dividends": ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends"],
     "preferred_issued": ["ProceedsFromIssuanceOfConvertiblePreferredStock"],   # GOOGL 2026
     "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
+    # ---- 资金去向拆分（PR #8）：只用于解释「其他流量」，不进入任何定级规则
+    "inv_total": ["NetCashProvidedByUsedInInvestingActivities"],
+    "fin_total": ["NetCashProvidedByUsedInFinancingActivities"],
+    "fx": ["EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+           "EffectOfExchangeRateOnCashAndCashEquivalents"],
+    "acquisitions": ["PaymentsToAcquireBusinessesNetOfCashAcquired",
+                     "PaymentsToAcquireBusinessesAndInterestInAffiliates"],
+    "strategic_investments": ["PaymentsToAcquireEquityMethodInvestments",
+                              "PaymentsToAcquireOtherInvestments"],
+    "lease_principal": ["FinanceLeasePrincipalPayments", "RepaymentsOfLongTermCapitalLeaseObligations"],
+    "st_debt_net": ["ProceedsFromRepaymentsOfCommercialPaper", "ProceedsFromRepaymentsOfShortTermDebt"],
 }
 
 # 规则参数 v2（2026-12-15 回测后修订，与 ai-capital-data.json 的 alert_framework 一致）
@@ -90,7 +101,10 @@ RULES = {
 # 融资类现金流：某季在 10-Q 里没有这一行时（当季为 0），XBRL 不会有对应的 YTD 事实，
 # 下一季就无法做 YTD 相减。对这些项目允许回退：上一期 YTD 缺失时，用同一财年里更早的
 # 最长 YTD，没有则按 0 处理。结果标记 ytd_fallback，以免把补算当成直接披露。
-FLOW_FALLBACK_KEYS = {"debt_issued", "debt_repaid", "equity_issued", "preferred_issued", "buybacks", "dividends"}
+FLOW_FALLBACK_KEYS = {"debt_issued", "debt_repaid", "equity_issued", "preferred_issued", "buybacks", "dividends",
+                      "acquisitions", "strategic_investments", "lease_principal", "st_debt_net"}
+# 拆分用的可选行项目：缺失按 0 计入 TTM，但记录缺失季度数（*_missing_q）
+DETAIL_KEYS = ("acquisitions", "strategic_investments", "lease_principal", "st_debt_net", "fx")
 
 # 季末余额（instant）：现金及等价物 + 短期投资。不含长期投资。
 CASH_TAGS = ["CashAndCashEquivalentsAtCarryingValue"]
@@ -170,6 +184,8 @@ def firm_series(cf, cfg):
         cash, ctag = _inst(cf, CASH_TAGS, end_s)
         sti, stag = _inst(cf, STI_TAGS, end_s)
         row["cash_sec"] = round(cash + (sti or 0.0), 3) if cash is not None else None
+        row["cash"] = cash
+        row["sti"] = round(sti or 0.0, 3) if cash is not None else None
         if ctag:
             row["tags"]["cash"] = ctag
         if stag:
@@ -247,7 +263,52 @@ def firm_series(cf, cfg):
         row["retained_share"] = _ratio(chg, ext) if ext > 0 else None
         # 其他流量 = 现金变化 − (OCF − capex + 外部融资 − 股东回报)；负值为对外投资、并购、租赁本金等
         row["other_flows_ttm"] = round(chg - (row["ocf_ttm"] - row["capex_ttm"] + ext - row["returns_ttm"]), 3)
+        _uses_of_funds(row, rows[i - 3:i + 1], prev)
     return rows
+
+
+def _uses_of_funds(row, win, prev):
+    """资金来源与去向（TTM）。恒等式：
+    Δ(现金+短期投资) = OCF + 投资活动合计 + 融资活动合计 + 汇率 + Δ短期投资（+ 受限现金等口径差）
+    因此 其他流量 = (投资活动合计 + capex) + Δ短期投资 + (融资活动合计 − 外部融资 + 股东回报) + 汇率 + 残差。
+    - long_term_investing = 投资活动合计 + capex + Δ短期投资：并购、长期证券、战略投资等（不含 capex）
+    - financing_other = 融资活动合计 − 外部融资 + 股东回报：租赁本金、商业票据净额、员工股票代扣税等
+    外部融资（T2a 分子）不含商业票据/短期借款，这里单独列出 st_debt_net，便于判断是否漏计。"""
+    ext, chg, cap, ocf = row["ext_ttm"], row["cash_change_ttm"], row["capex_ttm"], row["ocf_ttm"]
+    u = {}
+    for k in DETAIL_KEYS:
+        vals = [w.get(k) for w in win]
+        u[k] = round(sum(v or 0.0 for v in vals), 3)
+        u[k + "_missing_q"] = sum(v is None for v in vals)
+    inv = [w.get("inv_total") for w in win]
+    fin = [w.get("fin_total") for w in win]
+    sti_chg = (row["sti"] - prev["sti"]) if row.get("sti") is not None and prev.get("sti") is not None else None
+    if None not in inv and sti_chg is not None:
+        u["investing_ex_capex"] = round(sum(inv) + cap, 3)
+        u["sti_change"] = round(sti_chg, 3)
+        u["long_term_investing"] = round(sum(inv) + cap + sti_chg, 3)
+    else:
+        u["investing_ex_capex"] = u["sti_change"] = u["long_term_investing"] = None
+    if None not in fin:
+        u["financing_other"] = round(sum(fin) - ext + row["returns_ttm"], 3)
+    else:
+        u["financing_other"] = None
+    if u["long_term_investing"] is not None and u["financing_other"] is not None:
+        # 汇率、受限现金、标签口径差都落在这里；绝对值大说明拆分不可靠
+        u["residual"] = round(row["other_flows_ttm"] - u["long_term_investing"] - u["financing_other"] - u["fx"], 3)
+    else:
+        u["residual"] = None
+    # 已消耗的外部融资：融来但没有留在现金余额里的部分
+    u["financing_absorbed"] = round(ext - chg, 3)
+    ext_pos = max(ext, 0.0)
+    u["financing_absorbed_clamped"] = round(min(max(ext - chg, 0.0), ext_pos), 3)
+    # capex 缺口（OCF 不够付 capex 的部分）；钱可互换，外部资金实际支付 capex 只能给区间：
+    # 下限＝OCF 先付 capex（外部资金只填缺口），上限＝外部资金先付 capex
+    gap = max(cap - ocf, 0.0)
+    u["capex_gap"] = round(gap, 3)
+    u["capex_ext_funded_min"] = round(min(u["financing_absorbed_clamped"], gap), 3)
+    u["capex_ext_funded_max"] = round(min(u["financing_absorbed_clamped"], cap), 3)
+    row["uses_of_funds_ttm"] = u
 
 
 # ---------------------------------------------------------------- 聚合与回测
@@ -299,6 +360,7 @@ def aggregate(firms):
             }
         else:
             row["cash_check"] = None
+        row["consumed_financing"] = _consumed(members) if row["cash_check"] else None
         if all(r["t2b_ttm"] is not None for r in rs):
             row["t2b_ttm"] = _ratio(sum(r["ocf_ttm"] for r in rs), sum(r["capex_ttm"] for r in rs))
             row["below_ttm"] = sorted(tk for tk, r in members.items() if r["t2b_ttm"] < RULES["coverage_line"])
@@ -321,6 +383,43 @@ def aggregate(firms):
         row["t2b_q_yoy_pp"] = (round((row["t2b_q"] - prev["t2b_q"]) * 100, 1)
                                if prev and row["t2b_q"] is not None and prev["t2b_q"] is not None else None)
     return [r for r in out if r["cal_q"] >= f"{START.year}Q1"]
+
+
+def _consumed(members):
+    """辅助指标（不触发任何级别）：已消耗外部融资 ÷ capex，以及外部资金实际支付 capex 的区间"""
+    rs = [r for r in members.values() if r.get("uses_of_funds_ttm")]
+    if len(rs) != len(members):
+        return None
+    cap = sum(r["capex_ttm"] for r in rs)
+    s = lambda k: round(sum(r["uses_of_funds_ttm"][k] for r in rs), 3)
+    def opt(k):
+        v = [r["uses_of_funds_ttm"][k] for r in rs]
+        return round(sum(v), 3) if None not in v else None
+    out = {
+        "capex_ttm": round(cap, 3),
+        "ext_ttm": round(sum(r["ext_ttm"] for r in rs), 3),
+        "cash_change_ttm": round(sum(r["cash_change_ttm"] for r in rs), 3),
+        "financing_absorbed": s("financing_absorbed"),
+        "financing_absorbed_clamped": s("financing_absorbed_clamped"),
+        "capex_gap": s("capex_gap"),
+        "capex_ext_funded_min": s("capex_ext_funded_min"),
+        "capex_ext_funded_max": s("capex_ext_funded_max"),
+        "long_term_investing": opt("long_term_investing"),
+        "financing_other": opt("financing_other"),
+        "acquisitions": s("acquisitions"),
+        "strategic_investments": s("strategic_investments"),
+        "lease_principal": s("lease_principal"),
+        "st_debt_net": s("st_debt_net"),
+        "fx": s("fx"),
+        "residual": opt("residual"),
+        "role": "auxiliary; no level trigger",
+    }
+    out["absorbed_to_capex"] = _ratio(out["financing_absorbed"], cap)
+    out["absorbed_clamped_to_capex"] = _ratio(out["financing_absorbed_clamped"], cap)
+    out["capex_ext_funded_share_min"] = _ratio(out["capex_ext_funded_min"], cap)
+    out["capex_ext_funded_share_max"] = _ratio(out["capex_ext_funded_max"], cap)
+    out["per_firm"] = {tk: r["uses_of_funds_ttm"] for tk, r in members.items()}
+    return out
 
 
 def _yoy_ok(a, b):
@@ -426,21 +525,21 @@ try:
     CACHE_TTL = 24 * 3600
 
     @router.get("/api/ai-capital/history")
-    def ai_capital_history(token: str = "", refresh: int = 0):
+    def ai_capital_history(token: str = "", refresh: int = 0, view: str = "full"):
         required = os.environ.get("DRAFT_TOKEN", "")
         if not required or not hmac.compare_digest(token or "", required):
             raise HTTPException(status_code=403, detail="forbidden")
         with _LOCK:
             fresh = _CACHE["payload"] and time.time() - _CACHE["ts"] < CACHE_TTL
             if fresh and not refresh:
-                return _CACHE["payload"]
+                return summarize(_CACHE["payload"], view)
             payload = build_history()
             if payload["errors"] and _CACHE["payload"]:
-                return {**_CACHE["payload"], "last_refresh_errors": payload["errors"]}
+                return summarize({**_CACHE["payload"], "last_refresh_errors": payload["errors"]}, view)
             _CACHE.update(ts=time.time(), payload=payload)
-            return payload
+            return summarize(payload, view)
     @router.get("/api/ai-capital/history/tags")
-    def ai_capital_history_tags(ticker: str, token: str = ""):
+    def ai_capital_history_tags(ticker: str, token: str = "", kind: str = "financing"):
         """诊断：列出某家公司 XBRL 里与债务/融资有关的标签，用来补齐 TAGS"""
         required = os.environ.get("DRAFT_TOKEN", "")
         if not required or not hmac.compare_digest(token or "", required):
@@ -448,13 +547,47 @@ try:
         cfg = COMPANIES.get(ticker.upper())
         if not cfg:
             raise HTTPException(status_code=404, detail="unknown ticker")
-        return {"ticker": ticker.upper(), "tags": financing_tags(fetch_companyfacts(cfg["cik"], cfg["name_hint"]))}
+        return {"ticker": ticker.upper(), "kind": kind,
+                "tags": financing_tags(fetch_companyfacts(cfg["cik"], cfg["name_hint"]), kind=kind)}
 except ImportError:
     router = None
 
 
-def financing_tags(cf, since="2019-01-01"):
-    keys = ("Debt", "Borrow", "Notes", "CommercialPaper", "Repayment", "Proceeds")
+TAG_KEYWORDS = {
+    "financing": ("Debt", "Borrow", "Notes", "CommercialPaper", "Repayment", "Proceeds"),
+    "investing": ("PaymentsToAcquire", "PaymentsForProceedsFrom", "ProceedsFromSale", "ProceedsFromMaturit",
+                  "Investments", "MarketableSecurities", "Lease", "InvestingActivities"),
+}
+
+
+def summarize(payload, view="full"):
+    """view=latest：只返回最近 8 个季度的聚合摘要和最新一季的分公司资金去向，方便复制"""
+    if view != "latest":
+        return payload
+    agg = payload.get("aggregate") or []
+    keep = ("cal_q", "t2b_q", "t2b_ttm", "t2a_ext_ttm", "level_cash_only")
+    rows = []
+    for r in agg[-8:]:
+        x = {k: r.get(k) for k in keep}
+        cc = r.get("cash_check") or {}
+        x["cash_check"] = {k: v for k, v in cc.items() if k != "per_firm"} or None
+        cf = r.get("consumed_financing") or {}
+        x["consumed_financing"] = {k: v for k, v in cf.items() if k != "per_firm"} or None
+        rows.append(x)
+    last = agg[-1] if agg else {}
+    return {
+        "generated_at": payload.get("generated_at"),
+        "rules_version": payload.get("rules_version"),
+        "view": "latest",
+        "aggregate_recent": rows,
+        "latest_per_firm": (last.get("consumed_financing") or {}).get("per_firm"),
+        "errors": payload.get("errors"),
+        **({"last_refresh_errors": payload["last_refresh_errors"]} if "last_refresh_errors" in payload else {}),
+    }
+
+
+def financing_tags(cf, since="2019-01-01", kind="financing"):
+    keys = TAG_KEYWORDS.get(kind, TAG_KEYWORDS["financing"])
     out = []
     for tag, node in cf.get("facts", {}).get("us-gaap", {}).items():
         if not any(k in tag for k in keys):
