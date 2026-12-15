@@ -161,3 +161,23 @@ def test_financing_tags_lists_debt_tags():
     }}}
     tags = H.financing_tags(cf)
     assert [t["tag"] for t in tags] == ["ProceedsFromDebtNetOfIssuanceCosts"] and tags[0]["last_val_bn"] == 30.0
+
+
+def test_t2a_ext_and_aggregate_debt():
+    h = H.build_history(fetcher=fetcher_factory())
+    amzn = next(r for r in h["firms"]["AMZN"] if r["period_end"] == "2022-06-30")
+    assert amzn["t2a_ext_q"] == 0.4                     # 无股票发行标签 → 0
+    agg = {r["cal_q"]: r for r in h["aggregate"]}
+    assert agg["2022Q2"]["t2a_debt_q"] is None          # 模拟数据里其他四家没有债务标签
+    assert agg["2022Q2"]["missing_debt"] == ["GOOGL", "META", "MSFT", "ORCL"]
+
+
+def test_missing_debt_quarter_assumed_zero_and_flagged():
+    cfg = H.COMPANIES["AMZN"]
+    cf = make_cf(12, lambda e: 10.0, lambda e: 10.0, debt_fn=lambda e: (5.0, 1.0))
+    for tag in ("ProceedsFromIssuanceOfLongTermDebt", "RepaymentsOfLongTermDebt"):
+        facts = cf["facts"]["us-gaap"][tag]["units"]["USD"]
+        cf["facts"]["us-gaap"][tag]["units"]["USD"] = [f for f in facts if f["end"] != "2025-06-30"]
+    rows = {r["period_end"]: r for r in H.firm_series(cf, cfg)}
+    assert rows["2025-06-30"]["net_debt"] == 0.0 and rows["2025-06-30"]["net_debt_assumed_zero"] is True
+    assert rows["2025-03-31"]["net_debt"] == 4.0 and rows["2025-03-31"]["net_debt_assumed_zero"] is False
