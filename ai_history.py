@@ -67,7 +67,8 @@ TAGS = {
 # - Level 2 核心门槛：聚合 TTM T2b 严格低于 1.000（等于 1.000 不触发）
 # - 「TTM 连续两季下降」只作趋势说明，不单独触发任何级别
 # - 同比下降条件只在季度 T2b 低于 1.2 时计入
-RULES_VERSION = "v2-2026-12-15"
+# - T2a 观察线 40% 与回归线 25%：按 TTM、含股权口径（t2a_ext_ttm）计算；季度 T2a 只作参考
+RULES_VERSION = "v2.1-2026-12-15"
 RULES = {
     "coverage_line": 1.00,
     "stress_line": 0.90,
@@ -76,6 +77,8 @@ RULES = {
     "min_firms_below": 2,
     "stress_persistence_q": 2,
     "t2a_observation": 0.40,
+    "t2a_release": 0.25,
+    "t2a_basis": "ttm_ext",
 }
 
 
@@ -293,6 +296,14 @@ def evaluate(agg):
         row["conditions"] = {**c1, **c2, "cash_chain_stress": cash_chain,
                              "credit_chain": "not_evaluable", "demand_chain": "not_evaluable"}
         row["trend"] = trend    # 趋势说明，不参与定级
+        t2a = row.get("t2a_ext_ttm")
+        prev_t2a = agg[i - 1].get("t2a_ext_ttm") if i >= 1 else None
+        row["t2a_signals"] = {
+            "basis": RULES["t2a_basis"],
+            "value": t2a,
+            "at_or_above_observation": t2a is not None and t2a >= RULES["t2a_observation"],
+            "below_release_2q": None not in (t2a, prev_t2a) and t2a < RULES["t2a_release"] and prev_t2a < RULES["t2a_release"],
+        }
         row["level_cash_only"] = level
         row["level_note"] = ("Level 3 needs 2 of 3 chains; only the cash chain is evaluable from filings"
                              if cash_chain else None)

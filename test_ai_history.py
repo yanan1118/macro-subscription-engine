@@ -218,3 +218,13 @@ def test_ttm_t2a_firm_and_aggregate():
     amzn = next(r for r in h["firms"]["AMZN"] if r["period_end"] == "2022-06-30")
     assert amzn["t2a_debt_ttm"] == 0.4 and amzn["t2a_ext_ttm"] == 0.4
     assert all("t2a_ext_ttm" in r for r in h["aggregate"])
+
+
+def test_t2a_signals_use_ttm_ext():
+    rows = [dict(_row(0.9, 1.1), t2a_ext_ttm=0.20), dict(_row(0.9, 1.1), t2a_ext_ttm=0.24),
+            dict(_row(0.9, 1.1), t2a_ext_ttm=0.40)]
+    out = H.evaluate(rows)
+    assert out[1]["t2a_signals"]["below_release_2q"] is True
+    assert out[2]["t2a_signals"]["at_or_above_observation"] is True      # 0.40 本身计入观察线
+    assert out[2]["t2a_signals"]["below_release_2q"] is False
+    assert out[2]["level_cash_only"] == 1                                  # T2a 不改变定级
