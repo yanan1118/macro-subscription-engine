@@ -38,6 +38,7 @@ from ai_capital import (
     _facts,
     discover_quarter_ends,
     fetch_companyfacts,
+    instant_value,
     quarter_value,
 )
 
@@ -59,6 +60,7 @@ TAGS = {
                     "RepaymentsOfDebtAndCapitalLeaseObligations",             # GOOGL（含融资租赁本金）
                     "RepaymentsOfUnsecuredDebt"],
     "equity_issued": ["ProceedsFromIssuanceOfCommonStock"],
+    "dividends": ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends"],
     "preferred_issued": ["ProceedsFromIssuanceOfConvertiblePreferredStock"],   # GOOGL 2026
     "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
 }
@@ -88,7 +90,19 @@ RULES = {
 # 融资类现金流：某季在 10-Q 里没有这一行时（当季为 0），XBRL 不会有对应的 YTD 事实，
 # 下一季就无法做 YTD 相减。对这些项目允许回退：上一期 YTD 缺失时，用同一财年里更早的
 # 最长 YTD，没有则按 0 处理。结果标记 ytd_fallback，以免把补算当成直接披露。
-FLOW_FALLBACK_KEYS = {"debt_issued", "debt_repaid", "equity_issued", "preferred_issued", "buybacks"}
+FLOW_FALLBACK_KEYS = {"debt_issued", "debt_repaid", "equity_issued", "preferred_issued", "buybacks", "dividends"}
+
+# 季末余额（instant）：现金及等价物 + 短期投资。不含长期投资。
+CASH_TAGS = ["CashAndCashEquivalentsAtCarryingValue"]
+STI_TAGS = ["MarketableSecuritiesCurrent", "ShortTermInvestments", "AvailableForSaleSecuritiesDebtSecuritiesCurrent"]
+
+
+def _inst(cf, tags, end_s):
+    for tag in tags:
+        r = instant_value(_dedupe(_facts(cf, tag), instant=True), end_s)
+        if r:
+            return round(r[0] / 1e9, 3), tag
+    return None, None
 
 
 def _ytd_fallback(facts, end_s):
@@ -153,6 +167,13 @@ def firm_series(cf, cfg):
             row[key] = v
             if tag:
                 row["tags"][key] = tag
+        cash, ctag = _inst(cf, CASH_TAGS, end_s)
+        sti, stag = _inst(cf, STI_TAGS, end_s)
+        row["cash_sec"] = round(cash + (sti or 0.0), 3) if cash is not None else None
+        if ctag:
+            row["tags"]["cash"] = ctag
+        if stag:
+            row["tags"]["short_term_investments"] = stag
         cap = row["capex_cash"]
         row["capex_incl_fl"] = (round(cap + row["fl_additions"], 3)
                                 if cap is not None and row["fl_additions"] is not None else None)
@@ -207,6 +228,25 @@ def firm_series(cf, cfg):
             row["equity_ttm"] = round(eq, 3)
             row["t2a_debt_ttm"] = _ratio(nd, row["capex_ttm"])
             row["t2a_ext_ttm"] = _ratio(nd + eq, row["capex_ttm"])
+        row["returns_ttm"] = round(sum((w["buybacks"] or 0.0) + (w.get("dividends") or 0.0) for w in win), 3)
+
+    # 现金对账：现金余额同比变化 vs 外部融资
+    for i, row in enumerate(rows):
+        row["cash_change_ttm"] = row["ext_ttm"] = row["retained_share"] = row["other_flows_ttm"] = None
+        if i < 4 or row.get("t2a_ext_ttm") is None:
+            continue
+        prev = rows[i - 4]
+        if not 330 <= (_d(row["period_end"]) - _d(prev["period_end"])).days <= 400:
+            continue
+        if row["cash_sec"] is None or prev["cash_sec"] is None:
+            continue
+        chg = row["cash_sec"] - prev["cash_sec"]
+        ext = row["net_debt_ttm"] + row["equity_ttm"]
+        row["cash_change_ttm"] = round(chg, 3)
+        row["ext_ttm"] = round(ext, 3)
+        row["retained_share"] = _ratio(chg, ext) if ext > 0 else None
+        # 其他流量 = 现金变化 − (OCF − capex + 外部融资 − 股东回报)；负值为对外投资、并购、租赁本金等
+        row["other_flows_ttm"] = round(chg - (row["ocf_ttm"] - row["capex_ttm"] + ext - row["returns_ttm"]), 3)
     return rows
 
 
@@ -241,6 +281,24 @@ def aggregate(firms):
         else:
             row["t2a_debt_ttm"] = row["t2a_ext_ttm"] = None
         row["ytd_fallback"] = sorted(f"{tk}:{k}" for tk, r in members.items() for k in r.get("ytd_fallback", []))
+        if all(r.get("cash_change_ttm") is not None for r in rs):
+            chg = sum(r["cash_change_ttm"] for r in rs)
+            ext = sum(r["ext_ttm"] for r in rs)
+            row["cash_check"] = {
+                "cash_sec": round(sum(r["cash_sec"] for r in rs), 3),
+                "cash_change_ttm": round(chg, 3),
+                "ext_ttm": round(ext, 3),
+                "ocf_minus_capex_ttm": round(sum(r["ocf_ttm"] - r["capex_ttm"] for r in rs), 3),
+                "returns_ttm": round(sum(r["returns_ttm"] for r in rs), 3),
+                "other_flows_ttm": round(sum(r["other_flows_ttm"] for r in rs), 3),
+                "retained_share": _ratio(chg, ext) if ext > 0 else None,
+                "per_firm": {tk: {"cash_sec": r["cash_sec"], "cash_change_ttm": r["cash_change_ttm"],
+                                  "ext_ttm": r["ext_ttm"], "returns_ttm": r["returns_ttm"],
+                                  "other_flows_ttm": r["other_flows_ttm"], "retained_share": r["retained_share"]}
+                             for tk, r in members.items()},
+            }
+        else:
+            row["cash_check"] = None
         if all(r["t2b_ttm"] is not None for r in rs):
             row["t2b_ttm"] = _ratio(sum(r["ocf_ttm"] for r in rs), sum(r["capex_ttm"] for r in rs))
             row["below_ttm"] = sorted(tk for tk, r in members.items() if r["t2b_ttm"] < RULES["coverage_line"])
