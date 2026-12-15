@@ -74,6 +74,17 @@ TAGS = {
                               "PaymentsToAcquireOtherInvestments"],
     "lease_principal": ["FinanceLeasePrincipalPayments", "RepaymentsOfLongTermCapitalLeaseObligations"],
     "st_debt_net": ["ProceedsFromRepaymentsOfCommercialPaper", "ProceedsFromRepaymentsOfShortTermDebt"],
+    # ---- 投资活动细项（PR #9，2026-12-15 诊断后补充）。companyfacts 不含公司自定义标签，
+    # 例如 MSFT 的「并购及购买无形资产」与「出售投资」，这些会落在 untagged_investing
+    "sec_purchases": ["PaymentsToAcquireMarketableSecurities", "PaymentsToAcquireAvailableForSaleSecuritiesDebt",
+                      "PaymentsToAcquireInvestments"],
+    "sec_sales": ["ProceedsFromSaleAndMaturityOfMarketableSecurities",
+                  "ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+                  "ProceedsFromSaleMaturityAndCollectionsOfInvestments",
+                  "ProceedsFromMaturitiesPrepaymentsAndCallsOfAvailableForSaleSecurities"],
+    "other_inv_sales": ["ProceedsFromSaleAndMaturityOfOtherInvestments"],
+    "other_investing": ["PaymentsForProceedsFromOtherInvestingActivities"],   # 正数＝净流出
+    "share_tax_withholding": ["PaymentsRelatedToTaxWithholdingForShareBasedCompensation"],
 }
 
 # 规则参数 v2（2026-12-15 回测后修订，与 ai-capital-data.json 的 alert_framework 一致）
@@ -102,9 +113,11 @@ RULES = {
 # 下一季就无法做 YTD 相减。对这些项目允许回退：上一期 YTD 缺失时，用同一财年里更早的
 # 最长 YTD，没有则按 0 处理。结果标记 ytd_fallback，以免把补算当成直接披露。
 FLOW_FALLBACK_KEYS = {"debt_issued", "debt_repaid", "equity_issued", "preferred_issued", "buybacks", "dividends",
-                      "acquisitions", "strategic_investments", "lease_principal", "st_debt_net"}
+                      "acquisitions", "strategic_investments", "lease_principal", "st_debt_net",
+                      "sec_purchases", "sec_sales", "other_inv_sales", "other_investing", "share_tax_withholding"}
 # 拆分用的可选行项目：缺失按 0 计入 TTM，但记录缺失季度数（*_missing_q）
-DETAIL_KEYS = ("acquisitions", "strategic_investments", "lease_principal", "st_debt_net", "fx")
+DETAIL_KEYS = ("acquisitions", "strategic_investments", "lease_principal", "st_debt_net", "fx",
+               "sec_purchases", "sec_sales", "other_inv_sales", "other_investing", "share_tax_withholding")
 
 # 季末余额（instant）：现金及等价物 + 短期投资。不含长期投资。
 CASH_TAGS = ["CashAndCashEquivalentsAtCarryingValue"]
@@ -289,6 +302,17 @@ def _uses_of_funds(row, win, prev):
         u["long_term_investing"] = round(sum(inv) + cap + sti_chg, 3)
     else:
         u["investing_ex_capex"] = u["sti_change"] = u["long_term_investing"] = None
+    # 投资活动拆分（流出为负）：证券净买卖、战略投资净额、并购、其他投资项、未打标签的剩余
+    if u["investing_ex_capex"] is not None:
+        u["securities_net"] = round(u["sec_sales"] - u["sec_purchases"], 3)
+        u["strategic_net"] = round(u["other_inv_sales"] - u["strategic_investments"], 3)
+        u["untagged_investing"] = round(u["investing_ex_capex"] - u["securities_net"] - u["strategic_net"]
+                                        + u["acquisitions"] + u["other_investing"], 3)
+        # 短期投资余额变化中，无法用证券买卖解释的部分（估值变化、重分类、长短期划分）。
+        # 只有当公司的有价证券基本都列为流动资产时才有解释力
+        u["sti_change_non_trade"] = round(u["sti_change"] + u["securities_net"], 3)
+    else:
+        u["securities_net"] = u["strategic_net"] = u["untagged_investing"] = u["sti_change_non_trade"] = None
     if None not in fin:
         u["financing_other"] = round(sum(fin) - ext + row["returns_ttm"], 3)
     else:
@@ -410,6 +434,12 @@ def _consumed(members):
         "strategic_investments": s("strategic_investments"),
         "lease_principal": s("lease_principal"),
         "st_debt_net": s("st_debt_net"),
+        "securities_net": opt("securities_net"),
+        "strategic_net": opt("strategic_net"),
+        "other_investing": s("other_investing"),
+        "untagged_investing": opt("untagged_investing"),
+        "sti_change_non_trade": opt("sti_change_non_trade"),
+        "share_tax_withholding": s("share_tax_withholding"),
         "fx": s("fx"),
         "residual": opt("residual"),
         "role": "auxiliary; no level trigger",

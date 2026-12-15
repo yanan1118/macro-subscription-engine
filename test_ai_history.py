@@ -274,7 +274,7 @@ def _uses_cf():
     cf = make_cf(12, lambda e: 10.0, lambda e: 12.0, debt_fn=lambda e: (5.0, 1.0))
     _add_flow(cf, "NetCashProvidedByUsedInInvestingActivities", lambda e: -14.5, ends)
     _add_flow(cf, "NetCashProvidedByUsedInFinancingActivities", lambda e: 3.7, ends)
-    _add_flow(cf, "PaymentsToAcquireBusinessesNetOfCashAcquired", lambda e: -2.0, ends)
+    _add_flow(cf, "PaymentsToAcquireBusinessesNetOfCashAcquired", lambda e: 2.0, ends)
     _add_flow(cf, "FinanceLeasePrincipalPayments", lambda e: 0.3, ends)
     _add_inst(cf, "CashAndCashEquivalentsAtCarryingValue", lambda i: 100 - 0.8 * i, ends)
     _add_inst(cf, "MarketableSecuritiesCurrent", lambda i: 20 + 0.5 * i, ends)
@@ -318,3 +318,21 @@ def test_consumed_financing_aggregate_and_summary_view():
     assert len(s["aggregate_recent"]) == 8 and "per_firm" not in s["aggregate_recent"][-1]["consumed_financing"]
     assert set(s["latest_per_firm"]) == {"A", "B"}
     assert H.summarize({"a": 1}, "full") == {"a": 1}
+
+
+def test_investing_detail_split():
+    """在 _uses_cf 基础上：每季买入证券 3、卖出 2.5（短期投资 +0.5 全部由交易解释）、
+    其他投资项净流出 0.4、代扣税 0.2；投资合计相应改为 −14.9（capex 12 + 并购 2 + 证券 0.5 + 其他 0.4）"""
+    ends = _qends(12)
+    cf = _uses_cf()
+    _add_flow(cf, "NetCashProvidedByUsedInInvestingActivities", lambda e: -14.9, ends)
+    _add_flow(cf, "PaymentsToAcquireMarketableSecurities", lambda e: 3.0, ends)
+    _add_flow(cf, "ProceedsFromSaleAndMaturityOfMarketableSecurities", lambda e: 2.5, ends)
+    _add_flow(cf, "PaymentsForProceedsFromOtherInvestingActivities", lambda e: 0.4, ends)
+    _add_flow(cf, "PaymentsRelatedToTaxWithholdingForShareBasedCompensation", lambda e: 0.2, ends)
+    u = {r["period_end"]: r for r in H.firm_series(cf, H.COMPANIES["AMZN"])}["2025-06-30"]["uses_of_funds_ttm"]
+    assert u["securities_net"] == -2.0
+    assert u["strategic_net"] == 0.0
+    assert u["untagged_investing"] == 0.0            # −11.6 − (−2) − 0 − 8 − 1.6
+    assert u["sti_change_non_trade"] == 0.0          # +2 余额变化全部来自净买入
+    assert u["share_tax_withholding"] == 0.8
