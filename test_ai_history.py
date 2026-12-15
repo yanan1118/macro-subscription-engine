@@ -181,3 +181,40 @@ def test_missing_debt_quarter_assumed_zero_and_flagged():
     rows = {r["period_end"]: r for r in H.firm_series(cf, cfg)}
     assert rows["2025-06-30"]["net_debt"] == 0.0 and rows["2025-06-30"]["net_debt_assumed_zero"] is True
     assert rows["2025-03-31"]["net_debt"] == 4.0 and rows["2025-03-31"]["net_debt_assumed_zero"] is False
+
+
+def _cf_flow(facts_by_tag):
+    return {"facts": {"us-gaap": {t: {"units": {"USD": v}} for t, v in facts_by_tag.items()}}}
+
+
+def _f(start, end, val, form="10-Q"):
+    return {"start": start, "end": end, "val": val * 1e9, "form": form, "filed": end, "accn": "x"}
+
+
+def test_ytd_fallback_when_earlier_quarter_has_no_fact():
+    # Q1 没有发债（10-Q 无此行），Q2 发债 8.5：只有 6M 事实，没有 3M 事实
+    cf = _cf_flow({"ProceedsFromIssuanceOfLongTermDebt": [
+        _f("2023-01-01", "2023-06-30", 8.5), _f("2023-01-01", "2023-09-30", 8.5)]})
+    flags = []
+    assert H._q(cf, "debt_issued", "2023-06-30", flags) == (8.5, "ProceedsFromIssuanceOfLongTermDebt")
+    assert flags == ["debt_issued"]
+    assert H._q(cf, "debt_issued", "2023-09-30")[0] == 0.0      # 9M - 6M，正常相减
+
+
+def test_ytd_fallback_uses_latest_earlier_ytd():
+    # 只有 3M 和 9M（缺 6M）：Q3 回退 = 9M - 3M，把 Q2+Q3 合并记在 Q3
+    cf = _cf_flow({"ProceedsFromIssuanceOfCommonStock": [
+        _f("2026-01-01", "2026-03-31", 10.0), _f("2026-01-01", "2026-09-30", 42.87)]})
+    assert H._q(cf, "equity_issued", "2026-09-30")[0] == 32.87
+
+
+def test_no_fallback_for_ocf_or_capex():
+    cf = _cf_flow({"NetCashProvidedByUsedInOperatingActivities": [_f("2023-01-01", "2023-06-30", 8.5)]})
+    assert H._q(cf, "ocf", "2023-06-30") == (None, None)
+
+
+def test_ttm_t2a_firm_and_aggregate():
+    h = H.build_history(fetcher=fetcher_factory())
+    amzn = next(r for r in h["firms"]["AMZN"] if r["period_end"] == "2022-06-30")
+    assert amzn["t2a_debt_ttm"] == 0.4 and amzn["t2a_ext_ttm"] == 0.4
+    assert all("t2a_ext_ttm" in r for r in h["aggregate"])

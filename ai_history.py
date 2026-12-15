@@ -32,6 +32,7 @@ from datetime import date, datetime, timezone
 
 from ai_capital import (
     COMPANIES as _BASE_COMPANIES,
+    Q_MAX,
     _d,
     _dedupe,
     _facts,
@@ -79,12 +80,43 @@ RULES = {
 
 
 # ---------------------------------------------------------------- 单家公司
-def _q(cf, key, end_s):
+# 融资类现金流：某季在 10-Q 里没有这一行时（当季为 0），XBRL 不会有对应的 YTD 事实，
+# 下一季就无法做 YTD 相减。对这些项目允许回退：上一期 YTD 缺失时，用同一财年里更早的
+# 最长 YTD，没有则按 0 处理。结果标记 ytd_fallback，以免把补算当成直接披露。
+FLOW_FALLBACK_KEYS = {"debt_issued", "debt_repaid", "equity_issued", "preferred_issued", "buybacks"}
+
+
+def _ytd_fallback(facts, end_s):
+    e = _d(end_s)
+    ytds = [f for f in facts if abs((_d(f["end"]) - e).days) <= 3 and _dur(f) > Q_MAX]
+    if not ytds:
+        return None
+    ytd = min(ytds, key=_dur)
+    s0 = _d(ytd["start"])
+    earlier = [f for f in facts if abs((_d(f["start"]) - s0).days) <= 3
+               and (e - _d(f["end"])).days >= 75 and _d(f["end"]) > s0]
+    prev = max(earlier, key=lambda f: f["end"])["val"] if earlier else 0.0
+    return ytd["val"] - prev
+
+
+def _dur(f):
+    return (_d(f["end"]) - _d(f["start"])).days
+
+
+def _q(cf, key, end_s, flags=None):
     """按标签优先级取单季度数值（美元十亿），返回 (value, tag) 或 (None, None)"""
     for tag in TAGS[key]:
-        r = quarter_value(_dedupe(_facts(cf, tag), instant=False), end_s)
+        facts = _dedupe(_facts(cf, tag), instant=False)
+        r = quarter_value(facts, end_s)
         if r:
             return round(r[0] / 1e9, 3), tag
+    if key in FLOW_FALLBACK_KEYS:
+        for tag in TAGS[key]:
+            v = _ytd_fallback(_dedupe(_facts(cf, tag), instant=False), end_s)
+            if v is not None:
+                if flags is not None:
+                    flags.append(key)
+                return round(v / 1e9, 3), tag
     return None, None
 
 
@@ -110,9 +142,9 @@ def firm_series(cf, cfg):
     rows = []
     for e in ends:
         end_s = e.isoformat()
-        row = {"period_end": end_s, "cal_q": nearest_calendar_quarter(e), "tags": {}}
+        row = {"period_end": end_s, "cal_q": nearest_calendar_quarter(e), "tags": {}, "ytd_fallback": []}
         for key in TAGS:
-            v, tag = _q(cf, key, end_s)
+            v, tag = _q(cf, key, end_s, row["ytd_fallback"])
             row[key] = v
             if tag:
                 row["tags"][key] = tag
@@ -151,6 +183,7 @@ def firm_series(cf, cfg):
     for i, row in enumerate(rows):
         row["t2b_ttm"] = None
         row["ocf_ttm"] = row["capex_ttm"] = None
+        row["net_debt_ttm"] = row["equity_ttm"] = row["t2a_debt_ttm"] = row["t2a_ext_ttm"] = None
         if i < 3:
             continue
         win = rows[i - 3:i + 1]
@@ -162,6 +195,13 @@ def firm_series(cf, cfg):
         row["ocf_ttm"] = round(sum(w["ocf"] for w in win), 3)
         row["capex_ttm"] = round(sum(w["capex_cash"] for w in win), 3)
         row["t2b_ttm"] = _ratio(row["ocf_ttm"], row["capex_ttm"])
+        if all(w["net_debt"] is not None for w in win):
+            nd = sum(w["net_debt"] for w in win)
+            eq = sum((w["equity_issued"] or 0.0) + (w["preferred_issued"] or 0.0) for w in win)
+            row["net_debt_ttm"] = round(nd, 3)
+            row["equity_ttm"] = round(eq, 3)
+            row["t2a_debt_ttm"] = _ratio(nd, row["capex_ttm"])
+            row["t2a_ext_ttm"] = _ratio(nd + eq, row["capex_ttm"])
     return rows
 
 
@@ -189,6 +229,13 @@ def aggregate(firms):
             "below_q": sorted(tk for tk, r in members.items() if r["t2b_q"] is not None and r["t2b_q"] < RULES["coverage_line"]),
         }
         row["below_q_capex_share"] = _ratio(sum(members[t]["capex_cash"] for t in row["below_q"]), cap) or 0.0
+        if all(r.get("t2a_debt_ttm") is not None for r in rs):
+            cap_ttm = sum(r["capex_ttm"] for r in rs)
+            row["t2a_debt_ttm"] = _ratio(sum(r["net_debt_ttm"] for r in rs), cap_ttm)
+            row["t2a_ext_ttm"] = _ratio(sum(r["net_debt_ttm"] + r["equity_ttm"] for r in rs), cap_ttm)
+        else:
+            row["t2a_debt_ttm"] = row["t2a_ext_ttm"] = None
+        row["ytd_fallback"] = sorted(f"{tk}:{k}" for tk, r in members.items() for k in r.get("ytd_fallback", []))
         if all(r["t2b_ttm"] is not None for r in rs):
             row["t2b_ttm"] = _ratio(sum(r["ocf_ttm"] for r in rs), sum(r["capex_ttm"] for r in rs))
             row["below_ttm"] = sorted(tk for tk, r in members.items() if r["t2b_ttm"] < RULES["coverage_line"])
