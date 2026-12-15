@@ -1,0 +1,127 @@
+"""python -m pytest test_ai_history.py -q   （不联网，使用模拟的 companyfacts）"""
+from datetime import date, timedelta
+
+import ai_history as H
+
+
+def _qends(fye_month, start=date(2017, 1, 1), stop=date(2026, 12, 1)):
+    out, y = [], start.year
+    while True:
+        for m in range(1, 13):
+            if (m - fye_month) % 3:
+                continue
+            nxt = date(y + (m == 12), m % 12 + 1, 1)
+            e = nxt - timedelta(days=1)
+            if start <= e <= stop:
+                out.append(e)
+        y += 1
+        if date(y, 1, 1) > stop:
+            return out
+
+
+def _fact(start, end, val):
+    return {"start": start.isoformat(), "end": end.isoformat(), "val": val,
+            "form": "10-Q", "filed": (end + timedelta(days=30)).isoformat(), "accn": "0000-00-000001"}
+
+
+def make_cf(fye_month, ocf_fn, capex_fn, q4_as_annual=False, debt_fn=None):
+    """ocf_fn / capex_fn(end) -> 美元十亿；q4_as_annual=True 时财年第四季只给全年数，用于测试 YTD 相减"""
+    ends = _qends(fye_month)
+    facts = {"NetCashProvidedByUsedInOperatingActivities": [],
+             "PaymentsToAcquirePropertyPlantAndEquipment": [],
+             "ProceedsFromIssuanceOfLongTermDebt": [], "RepaymentsOfLongTermDebt": []}
+    for i, e in enumerate(ends):
+        s = (ends[i - 1] + timedelta(days=1)) if i else e - timedelta(days=90)
+        fq4 = e.month == fye_month
+        pairs = [("NetCashProvidedByUsedInOperatingActivities", ocf_fn),
+                 ("PaymentsToAcquirePropertyPlantAndEquipment", capex_fn)]
+        if debt_fn:
+            pairs += [("ProceedsFromIssuanceOfLongTermDebt", lambda x: debt_fn(x)[0]),
+                      ("RepaymentsOfLongTermDebt", lambda x: debt_fn(x)[1])]
+        for tag, fn in pairs:
+            if q4_as_annual and fq4 and i >= 3:
+                # 全年 = 前三季 + 本季；9 个月 YTD 也给出
+                fy_start = ends[i - 3] - timedelta(days=89)
+                fy_start = (ends[i - 4] + timedelta(days=1)) if i >= 4 else fy_start
+                ytd9 = sum(fn(x) for x in ends[i - 3:i]) * 1e9
+                full = ytd9 + fn(e) * 1e9
+                facts[tag].append({**_fact(fy_start, ends[i - 1], ytd9)})
+                facts[tag].append({**_fact(fy_start, e, full), "form": "10-K"})
+            else:
+                facts[tag].append(_fact(s, e, fn(e) * 1e9))
+    return {"facts": {"us-gaap": {t: {"units": {"USD": v}} for t, v in facts.items()}}}
+
+
+def stressed_amzn(e):
+    return 0.7 if date(2021, 7, 1) <= e <= date(2022, 12, 31) else 1.3
+
+
+def fetcher_factory():
+    cfs = {
+        789019: make_cf(6, lambda e: 20.0, lambda e: 10.0),                                   # MSFT 2.0x
+        1018724: make_cf(12, lambda e: 10.0 * stressed_amzn(e), lambda e: 10.0, q4_as_annual=True,
+                         debt_fn=lambda e: (5.0, 1.0)),                                         # AMZN
+        1652044: make_cf(12, lambda e: 15.0, lambda e: 10.0),                                   # GOOGL 1.5x
+        1326801: make_cf(12, lambda e: 12.0, lambda e: 10.0),                                   # META 1.2x
+        1341439: make_cf(5, lambda e: 8.0 if e < date(2025, 6, 1) else 3.0, lambda e: 10.0),    # ORCL
+    }
+    return lambda cik, hint: cfs[cik]
+
+
+def test_calendar_alignment():
+    assert H.nearest_calendar_quarter(date(2026, 8, 31)) == "2026Q3"
+    assert H.nearest_calendar_quarter(date(2026, 11, 30)) == "2026Q4"
+    assert H.nearest_calendar_quarter(date(2027, 2, 28)) == "2027Q1"
+    assert H.nearest_calendar_quarter(date(2026, 5, 31)) == "2026Q2"
+
+
+def test_firm_series_q4_from_annual_and_ttm():
+    cfg = H.COMPANIES["AMZN"]
+    rows = H.firm_series(fetcher_factory()(cfg["cik"], ""), cfg)
+    q4_2021 = next(r for r in rows if r["period_end"] == "2021-12-31")
+    assert q4_2021["ocf"] == 7.0 and q4_2021["capex_cash"] == 10.0      # Q4 = 全年 - 9M
+    assert q4_2021["t2b_q"] == 0.7
+    q2_2022 = next(r for r in rows if r["period_end"] == "2022-06-30")
+    assert q2_2022["t2b_ttm"] == 0.7
+    assert q2_2022["net_debt"] == 4.0 and q2_2022["t2a_debt_q"] == 0.4
+
+
+def test_aggregate_and_levels():
+    h = H.build_history(fetcher=fetcher_factory())
+    assert not h["errors"]
+    agg = {r["cal_q"]: r for r in h["aggregate"]}
+    assert min(agg) == "2019Q1"
+    # 2020：五家合计 OCF 20+13+15+12+8=68，capex 50
+    assert agg["2020Q2"]["t2b_q"] == round(68 / 50, 4)
+    assert agg["2020Q2"]["level_cash_only"] == 0
+    # 2026Q3：ORCL 降到 3，AMZN 13 → 63/50，仍 >1
+    assert agg["2026Q3"]["t2b_q"] == round(63 / 50, 4)
+    assert agg["2026Q3"]["below_q"] == ["ORCL"]
+
+
+def test_firm_episodes_detects_stress():
+    h = H.build_history(fetcher=fetcher_factory())
+    eps = [e for e in h["firm_episodes"] if e["ticker"] == "AMZN"]
+    assert len(eps) == 1 and eps[0]["min_t2b_ttm"] == 0.7
+    assert eps[0]["start"] <= "2022-06-30" <= eps[0]["end"]
+    assert any(e["ticker"] == "ORCL" for e in h["firm_episodes"])
+
+
+def test_levels_trigger_when_aggregate_falls():
+    # 让所有公司在 2024 年覆盖不足，检查 Level 与现金链
+    low = lambda e: 8.0 if date(2024, 1, 1) <= e <= date(2025, 6, 30) else 15.0
+    cfs = {c["cik"]: make_cf(c["fye_month"], low, lambda e: 10.0) for c in H.COMPANIES.values()}
+    h = H.build_history(fetcher=lambda cik, hint: cfs[cik])
+    agg = {r["cal_q"]: r for r in h["aggregate"]}
+    assert agg["2024Q1"]["level_cash_only"] == 1
+    assert agg["2024Q4"]["level_cash_only"] == 2
+    assert agg["2024Q4"]["conditions"]["cash_chain_stress"] is False   # 只有一季 TTM < 0.9
+    assert agg["2025Q1"]["conditions"]["cash_chain_stress"] is True    # 连续两季
+    assert agg["2025Q1"]["conditions"]["credit_chain"] == "not_evaluable"
+
+
+def test_errors_are_reported_not_raised():
+    def bad(cik, hint):
+        raise RuntimeError("boom")
+    h = H.build_history(fetcher=bad)
+    assert set(h["errors"]) == set(H.COMPANIES) and h["aggregate"] == []
