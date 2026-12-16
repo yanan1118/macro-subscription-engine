@@ -336,3 +336,19 @@ def test_investing_detail_split():
     assert u["untagged_investing"] == 0.0            # −11.6 − (−2) − 0 − 8 − 1.6
     assert u["sti_change_non_trade"] == 0.0          # +2 余额变化全部来自净买入
     assert u["share_tax_withholding"] == 0.8
+
+
+def test_snapshot_writes_files_and_skips_on_error(tmp_path):
+    import importlib.util, json as _j, os as _o
+    spec = importlib.util.spec_from_file_location("snap", _o.path.join(_o.path.dirname(__file__), "scripts", "snapshot_ai_history.py"))
+    snap = importlib.util.module_from_spec(spec); spec.loader.exec_module(snap)
+    cf = _uses_cf()
+    firms = {"A": H.firm_series(cf, H.COMPANIES["AMZN"])}
+    ok = lambda: {"generated_at": "x", "rules_version": H.RULES_VERSION, "aggregate": H.evaluate(H.aggregate(firms)), "errors": {}}
+    assert snap.main(str(tmp_path), build=ok) == 0
+    latest = _j.load(open(tmp_path / "latest.json"))
+    assert latest["view"] == "latest" and (tmp_path / "full-latest.json").exists()
+    assert len(list((tmp_path / "summary").iterdir())) == 1
+    bad = lambda: {"aggregate": [], "errors": {"MSFT": "timeout"}}
+    out2 = tmp_path / "b"
+    assert snap.main(str(out2), build=bad) == 1 and not out2.exists()
