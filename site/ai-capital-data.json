@@ -1,0 +1,2871 @@
+{
+  "last_updated": "2026-12-16",
+  "data_version": "2.9.0-T2",
+  "regime_summary": {
+    "current_stage": "Late Expansion · Alert Level 1 (Watch)",
+    "stage_description": {
+      "zh": "聚合 T2b-1 降至 0.82（同比下降 53.0 个百分点）；五家中 Alphabet、Meta、Amazon、Oracle 四家低于 100%，占合计 CapEx 约 81%；未启动租赁五家合计约 1.30 万亿美元。",
+      "en": "Aggregate T2b-1 fell to 0.82 (-53.0 pp YoY); 4 of 5 firms (Alphabet, Meta, Amazon, Oracle) are below 100%, representing ~81% of total CapEx; uncommenced leases total ~$1.30T across the five firms.",
+      "fr": "Le T2b-1 agrégé a chuté à 0,82 (-53,0 pp en glissement annuel) ; 4 entreprises sur 5 (Alphabet, Meta, Amazon, Oracle) sont sous les 100 %, représentant ~81 % du CapEx total ; les baux non commencés totalisent ~1 300 Md$."
+    },
+    "state": {
+      "zh": "恶化",
+      "en": "Deteriorating",
+      "fr": "Détérioration"
+    },
+    "confidence_score": "85/100",
+    "key_contradiction": {
+      "zh": "AI 基础设施资本开支加速扩张,但五家合计经营现金流对含融资租赁 CapEx 的覆盖率已降至 82%;外部融资依赖处于高位(Alphabet、Amazon 前九个月 T2a 超过 40% 观察线),但五家合计 T2a 尚缺 Microsoft、Oracle 同窗口数据,不能最终判定。",
+      "en": "AI infrastructure capex keeps accelerating, yet five-firm operating cash flow now covers only 82% of capex including finance leases. External financing dependence is high (Alphabet and Amazon are above the 40% observation line for the first nine months), but the five-firm T2a cannot be finalised until Microsoft and Oracle data for the same window are available.",
+      "fr": "Les dépenses d'investissement en infrastructure IA continuent d'accélérer, alors que le flux de trésorerie opérationnel agrégé des cinq entreprises ne couvre plus que 82 % du CapEx incluant les locations-financements. La dépendance au financement externe est élevée (Alphabet et Amazon dépassent la ligne d'observation de 40 % sur neuf mois), mais le T2a agrégé ne peut être arrêté sans les données de Microsoft et d'Oracle sur la même fenêtre."
+    },
+    "aggregate_t2b": 0.8243,
+    "t2b_yoy_change_pp": -53.0,
+    "t2b_1": {
+      "value": 0.8243,
+      "prior_year": 1.354,
+      "yoy_pp": -53.0,
+      "ex_oracle_prepay": 0.7771,
+      "ttm": 1.0082,
+      "ttm_status": "Derived",
+      "status": "Derived",
+      "prior_year_per_company": {
+        "MSFT": 1.291,
+        "GOOGL": 1.9894,
+        "META": 1.5484,
+        "AMZN": 1.0091,
+        "ORCL": 0.8458
+      },
+      "ttm_per_company": {
+        "MSFT": 1.2589,
+        "GOOGL": 1.0988,
+        "META": 1.2327,
+        "AMZN": 0.7821,
+        "ORCL": 0.6204
+      },
+      "basis": "reported"
+    },
+    "t2b_2": {
+      "count": 4,
+      "firms": [
+        "GOOGL",
+        "META",
+        "AMZN",
+        "ORCL"
+      ],
+      "capex_share": 0.8124,
+      "prior_year_count": 1,
+      "prior_year_firms": [
+        "ORCL"
+      ],
+      "prior_year_capex_share": 0.078,
+      "note": {
+        "zh": "风险广度指标,不单独代表 T2b 恢复",
+        "en": "Risk-breadth indicator; it cannot on its own show that T2b has recovered",
+        "fr": "Indicateur d'ampleur du risque ; il ne suffit pas à lui seul à démontrer un redressement du T2b"
+      }
+    },
+    "t2a": {
+      "observation_line": 0.4,
+      "status": "Crossed (TTM incl. equity, 2 consecutive quarters)",
+      "ytd_9m_three_firm_aggregate": 0.7142,
+      "ytd_9m_three_firm_t2b": 0.852,
+      "three_firms": [
+        "GOOGL",
+        "AMZN",
+        "META"
+      ],
+      "per_company": {
+        "GOOGL": 1.0469,
+        "AMZN": 0.666,
+        "META": 0.29,
+        "ORCL_FY27Q1": 0.5465,
+        "MSFT": null
+      },
+      "aggregate_five": null,
+      "note": {
+        "zh": "五家合计 T2a 待 Microsoft 与 Oracle 同窗口净融资数据",
+        "en": "Five-firm aggregate T2a pending aligned net financing data for Microsoft and Oracle",
+        "fr": "T2a agrégé des cinq entreprises en attente des données de financement net alignées pour Microsoft et Oracle"
+      },
+      "observation_line_basis": "TTM incl. equity (from v2.1)"
+    },
+    "t2c": {
+      "unit": "x TTM OCF",
+      "values": {
+        "ORCL": 7.758,
+        "META": 3.302,
+        "AMZN": 2.009,
+        "MSFT": 2.043,
+        "GOOGL": 1.424
+      },
+      "note": {
+        "zh": "(未启动租赁 + 债务) ÷ TTM OCF,不含融资租赁负债;含融资租赁负债的版本见 values_incl_finance_lease_liabilities(Meta 待取);Microsoft 的 TTM capex 含租赁部分依赖电话会数字的汇编;Meta 的经营现金流含约 126 亿尚未支付的法律相关计提,T2b 未调整",
+        "en": "(Uncommenced leases + debt) ÷ TTM OCF, excluding finance lease liabilities; the version including them is in values_incl_finance_lease_liabilities (Meta pending). Microsoft TTM capex incl. leases relies on compiled call figures. Meta OCF includes about $12.6B of accrued, unpaid legal-related charges; T2b is not adjusted.",
+        "fr": "(Baux non commencés + dette) ÷ OCF sur 12 mois glissants, hors dettes de location-financement ; la version incluant ces dettes figure dans values_incl_finance_lease_liabilities (Meta en attente). Le CapEx TTM de Microsoft, baux inclus, repose sur des chiffres de conférences compilés. L'OCF de Meta inclut environ 12,6 Md$ de provisions juridiques non encore payées ; le T2b n'est pas ajusté."
+      },
+      "values_incl_finance_lease_liabilities": {
+        "ORCL": 9.001,
+        "MSFT": 2.405,
+        "GOOGL": 1.444,
+        "META": null,
+        "AMZN": 2.095
+      },
+      "history": {
+        "ORCL_FY27Q1": 8.806
+      }
+    },
+    "t2b_state_definition": {
+      "恶化": "水平<100% 且趋势下降",
+      "缺口收窄": "水平<100% 且趋势回升",
+      "充足但下滑": "水平>=100% 且趋势下降",
+      "充足": "水平>=100% 且回升或持平"
+    },
+    "phase_assessment": {
+      "as_of": "2026-12-14",
+      "phase": "Late Expansion",
+      "phase_label": {
+        "zh": "扩张后期",
+        "en": "Late Expansion",
+        "fr": "Fin d'expansion"
+      },
+      "flag": {
+        "zh": "最弱借款方出现压力（Oracle）",
+        "en": "Stress emerging at the weakest borrower (Oracle)",
+        "fr": "Tension chez l'emprunteur le plus fragile (Oracle)"
+      },
+      "score": null,
+      "score_note": "numeric score not assigned until the scoring rule is calibrated on 2019-2026 quarterly history (step 2)",
+      "confidence": "60/100",
+      "confidence_status": "provisional (published 2026-12-15)",
+      "components": {
+        "capex_momentum": "expanding",
+        "cash_coverage_t2b": "deteriorating",
+        "external_financing_t2a": "high (partial)",
+        "credit": "stress concentrated (ORCL, neoclouds)",
+        "supplier_demand": "accelerating",
+        "monetization": "mixed"
+      },
+      "phase_definitions_status": "draft"
+    },
+    "t2b_1_normalized": {
+      "basis": "normalized",
+      "status": "Derived",
+      "quarterly": {
+        "value": 0.7771,
+        "note": "ex Oracle Q1 FY27 customer prepayments; Meta Q3-only legal accrual not disclosed, not adjusted"
+      },
+      "ttm": {
+        "value": 0.9749,
+        "ocf": 699.829,
+        "capex": 717.834
+      },
+      "ttm_reported_check": 1.0082,
+      "ttm_per_company": {
+        "MSFT": 1.2589,
+        "GOOGL": 1.0988,
+        "META": 1.1163,
+        "AMZN": 0.7821,
+        "ORCL": 0.4702
+      },
+      "adjustments": [
+        {
+          "firm": "ORCL",
+          "item": "customer prepayments in OCF (Q1 FY27)",
+          "value": -11.363,
+          "note": "FY26 prepayments of 4.6 partly in TTM window, split unknown, not removed"
+        },
+        {
+          "firm": "META",
+          "item": "accrued, unpaid legal charges (YTD 2026 increase)",
+          "value": -12.564,
+          "note": "all within the TTM window; assumes unpaid at 2026-09-30"
+        }
+      ],
+      "known_gaps": [
+        "ORCL TTM capex excludes finance lease additions (only Q1 FY27 1.539 collected); including them would lower ORCL and aggregate T2b slightly",
+        "MSFT TTM capex incl. finance leases relies on compiled call figures"
+      ]
+    },
+    "t2b_bands": {
+      "status": "provisional, not backtested",
+      "bands": [
+        {
+          "range": ">1.20",
+          "label": {
+            "zh": "现金覆盖较充足",
+            "en": "Ample coverage",
+            "fr": "Couverture ample"
+          }
+        },
+        {
+          "range": "1.00-1.20",
+          "label": {
+            "zh": "现金覆盖尚可",
+            "en": "Adequate coverage",
+            "fr": "Couverture suffisante"
+          }
+        },
+        {
+          "range": "0.90-1.00",
+          "label": {
+            "zh": "现金覆盖不足，进入观察",
+            "en": "Insufficient, watch",
+            "fr": "Insuffisante, surveillance"
+          }
+        },
+        {
+          "range": "<0.90",
+          "label": {
+            "zh": "明显融资依赖风险",
+            "en": "Material financing dependence",
+            "fr": "Dépendance au financement marquée"
+          }
+        },
+        {
+          "range": "<0.90 and worsening",
+          "label": {
+            "zh": "高度关注资本周期压力",
+            "en": "High capital-cycle stress concern",
+            "fr": "Forte tension du cycle"
+          }
+        }
+      ],
+      "rule": "quarterly T2b tracks near-term pressure; TTM T2b judges persistence; never mix the two"
+    },
+    "confidence_scope": {
+      "t2_state_confidence": {
+        "value": "85/100",
+        "scope": {
+          "zh": "T2 数据恶化状态的置信度",
+          "en": "Confidence that T2 data show deterioration",
+          "fr": "Confiance dans la détérioration des données T2"
+        }
+      },
+      "phase_confidence": {
+        "value": "60/100",
+        "scope": {
+          "zh": "Late Expansion 阶段判断置信度（暂定，非统计概率）",
+          "en": "Late Expansion phase confidence (provisional, not a statistical probability)",
+          "fr": "Confiance dans la phase Fin d'expansion (provisoire, pas une probabilité statistique)"
+        }
+      }
+    },
+    "trigger_rules_history": [
+      {
+        "retired": "2026-12-14",
+        "rules": {
+          "escalation": {
+            "status": "proposed",
+            "rule": "合计 T2a > 40% 且合计 T2b-1 处于恶化状态;T2b-2 与 T2c 同比上升用于确认"
+          },
+          "t2b_trend_threshold_pp": {
+            "value": 10,
+            "status": "proposed"
+          },
+          "falsification": {
+            "status": "candidate",
+            "rule": "T2a 连续 2 季 < 25%,且合计 T2b-1 >= 100% 并不再同比下降;T2b-2 降至 1 家以内只作广度确认"
+          }
+        }
+      },
+      {
+        "retired": "2026-12-15",
+        "rules_version": "v2.2-2026-12-15",
+        "replaced_by": "v2.3-2026-12-15",
+        "change": "definitions only (Core CapEx Definition, naming of T2a / T2a-Net / broad basis); thresholds unchanged"
+      }
+    ],
+    "alert_framework": {
+      "status": "v2 after 2019-2026 cash-basis backtest; credit and demand chains still provisional",
+      "current_level": 1,
+      "current_level_note": {
+        "zh": "Level 1。现金口径聚合 TTM T2b 为 1.047（报告口径 1.008），未严格低于 1.000，故未触发 Level 2；标准化口径约 97.5%，作为敏感性参考，不作定级依据。",
+        "en": "Level 1. Cash-basis aggregate TTM T2b is 1.047 (1.008 reported basis), not strictly below 1.000, so Level 2 is not triggered; the normalized ~97.5% is a sensitivity reading, not the grading basis.",
+        "fr": "Niveau 1. Le T2b TTM agrégé en base trésorerie est de 1,047 (1,008 en base publiée), pas strictement inférieur à 1,000 : le niveau 2 n'est pas déclenché ; la base normalisée (~97,5 %) sert de sensibilité, pas de base de classement."
+      },
+      "levels": [
+        {
+          "level": 1,
+          "name": {
+            "zh": "观察",
+            "en": "Watch",
+            "fr": "Surveillance"
+          },
+          "conditions": [
+            {
+              "zh": "五家合计季度 T2b < 1.00",
+              "en": "quarterly aggregate T2b < 1.00",
+              "fr": "T2b trimestriel agrégé < 1,00"
+            },
+            {
+              "zh": "T2b 同比下降 ≥10 个百分点，仅在季度 T2b < 1.20 时计入",
+              "en": "T2b YoY decline >= 10pp, counted only when quarterly T2b < 1.20",
+              "fr": "Baisse annuelle du T2b ≥ 10 pts, retenue seulement si le T2b trimestriel < 1,20"
+            },
+            {
+              "zh": "≥2 家主要公司低于 1.00",
+              "en": ">= 2 major firms below 1.00",
+              "fr": "≥ 2 grandes sociétés sous 1,00"
+            },
+            {
+              "zh": "T2a TTM（含股权融资）连续 2 个季度 ≥0.40（观察线）",
+              "en": "T2a TTM incl. equity at or above 0.40 for 2 consecutive quarters (observation line)",
+              "fr": "T2a TTM (y compris actions) ≥ 0,40 pendant 2 trimestres consécutifs (ligne d'observation)"
+            }
+          ],
+          "meaning": {
+            "zh": "资本扩张开始依赖更多外部融资，尚不代表系统性危机",
+            "en": "Expansion increasingly relies on external financing; not a systemic crisis",
+            "fr": "L'expansion dépend davantage du financement externe ; pas de crise systémique"
+          }
+        },
+        {
+          "level": 2,
+          "name": {
+            "zh": "融资压力加大",
+            "en": "Financing Strain",
+            "fr": "Tension de financement"
+          },
+          "conditions": [
+            {
+              "zh": "核心门槛：五家合计 TTM T2b 严格低于 1.000（等于 1.000 不触发）",
+              "en": "core threshold: aggregate TTM T2b strictly below 1.000 (1.000 does not trigger)",
+              "fr": "Seuil central : T2b TTM agrégé strictement inférieur à 1,000 (1,000 ne déclenche pas)"
+            },
+            {
+              "zh": "也可由独立的信用或需求证据人工评估后触发",
+              "en": "may also be raised by independent credit or demand evidence (assessed manually)",
+              "fr": "Peut aussi être relevé sur la base de preuves indépendantes de crédit ou de demande (évaluation manuelle)"
+            }
+          ],
+          "meaning": {
+            "zh": "过去十二个月的经营现金流已经不能覆盖资本开支",
+            "en": "Trailing-twelve-month operating cash flow no longer covers capex",
+            "fr": "Le flux de trésorerie opérationnel sur douze mois ne couvre plus le CapEx"
+          }
+        },
+        {
+          "level": 3,
+          "name": {
+            "zh": "压力 / 产能过剩",
+            "en": "Stress / Overcapacity",
+            "fr": "Tension / Surcapacité"
+          },
+          "rule": {
+            "zh": "三条证据链中至少满足两条",
+            "en": "at least 2 of 3 evidence chains",
+            "fr": "au moins 2 des 3 chaînes de preuves"
+          },
+          "chains": {
+            "cash_deterioration": {
+              "zh": "现金链：五家合计 TTM T2b < 0.90，且不是单季异常",
+              "en": "cash chain: aggregate TTM T2b < 0.90, not a single-quarter anomaly",
+              "fr": "Chaîne trésorerie : T2b TTM agrégé < 0,90, hors anomalie d'un seul trimestre"
+            },
+            "credit_contagion": {
+              "zh": "信用链：多家核心融资主体利差明显扩大，或 AI 项目融资持续受阻；HY OAS 上升 100bp 只作市场整体提示",
+              "en": "credit chain: spreads widen materially at several core financing entities, or AI project financing persistently blocked; HY OAS +100bp is a broad-market alert only",
+              "fr": "Chaîne crédit : écartement marqué des spreads de plusieurs entités de financement clés, ou financement de projets IA durablement bloqué ; une hausse de 100 pb du HY OAS n'est qu'une alerte de marché général"
+            },
+            "demand_deterioration": {
+              "zh": "需求链：大型云厂商以需求为由削减投资计划，或项目取消、延期明显增加",
+              "en": "demand chain: a major hyperscaler cuts investment plans citing demand, or project cancellations / delays rise materially",
+              "fr": "Chaîne demande : un grand hyperscaler réduit ses plans d'investissement en invoquant la demande, ou les annulations / retards de projets augmentent nettement"
+            }
+          },
+          "meaning": {
+            "zh": "融资更难，且需求与回报已无法支撑既有扩张",
+            "en": "Funding harder and demand/returns no longer support existing expansion",
+            "fr": "Financement plus difficile, demande et rendements insuffisants pour l'expansion engagée"
+          }
+        }
+      ],
+      "recovery": {
+        "rule": {
+          "zh": "须全部满足",
+          "en": "all required",
+          "fr": "toutes requises"
+        },
+        "conditions": [
+          {
+            "zh": "五家合计 TTM T2b 回到 1.00 以上，且连续 2 个季度没有同比恶化",
+            "en": "aggregate TTM T2b back above 1.00 with no YoY deterioration for 2 consecutive quarters",
+            "fr": "T2b TTM agrégé repassé au-dessus de 1,00 sans dégradation annuelle pendant 2 trimestres consécutifs"
+          },
+          {
+            "zh": "T2a 外部融资依赖下降；TTM（含股权融资）连续 2 个季度低于 0.25 作为佐证",
+            "en": "T2a external financing dependence declining; TTM incl. equity below 0.25 for 2 consecutive quarters as supporting evidence",
+            "fr": "Baisse de la dépendance au financement externe (T2a) ; TTM y compris actions sous 0,25 pendant 2 trimestres consécutifs comme élément de confirmation"
+          },
+          {
+            "zh": "核心融资主体的信用压力普遍缓和",
+            "en": "credit stress easing across core financing entities",
+            "fr": "Détente du stress de crédit pour l'ensemble des entités de financement clés"
+          },
+          {
+            "zh": "AI 收入和算力利用率足以支撑已有投资",
+            "en": "AI revenue and capacity utilisation support existing investment",
+            "fr": "Les revenus de l'IA et l'utilisation des capacités soutiennent les investissements existants"
+          }
+        ],
+        "not_sufficient": [
+          {
+            "zh": "Oracle CDS 低于 250bp",
+            "en": "Oracle CDS below 250bp",
+            "fr": "CDS Oracle sous 250 pb"
+          },
+          {
+            "zh": "T2b-2 降至 1 家及以下",
+            "en": "T2b-2 down to <= 1 firm",
+            "fr": "T2b-2 ramené à 1 société au plus"
+          }
+        ]
+      },
+      "level_naming_note": "Level 2 renamed from 'Deteriorating' to 'Financing Strain' to avoid confusion with the quarterly T2b state label '恶化 / Deteriorating'",
+      "rules_version": "v2.3-2026-12-15",
+      "trend_indicators": [
+        "TTM T2b declining 2 consecutive quarters: descriptive only, never escalates a level on its own"
+      ],
+      "level_basis": "grading uses the backtested cash-capex basis; reported and normalized bases are shown alongside",
+      "backtest": {
+        "run": "2026-12-15",
+        "source": "/api/ai-capital/history (SEC EDGAR XBRL, cash capex)",
+        "window": "2019Q1-2026Q3",
+        "aggregate_levels": "0 in every quarter 2019Q1-2026Q2; Level 1 in 2026Q3",
+        "aggregate_t2b_ttm": {
+          "2019Q4": 2.7923,
+          "2024Q1": 2.5093,
+          "2026Q3": 1.0474
+        },
+        "first_quarterly_aggregate_below_1": "2026Q3 (0.8619)",
+        "firm_episodes_ttm_below_0_90_2q": [
+          {
+            "ticker": "AMZN",
+            "start": "2021-12-31",
+            "end": "2023-03-31",
+            "min": 0.5443,
+            "note": "fulfillment overbuild; capex cut followed in 2023"
+          },
+          {
+            "ticker": "ORCL",
+            "start": "2025-08-31",
+            "end": "ongoing",
+            "min": 0.4873
+          }
+        ],
+        "no_trigger_cases": [
+          "META 2022: TTM min 1.53; stress was in profits and valuation, not financing capacity"
+        ],
+        "limits": [
+          "one historical firm-level episode: consistent with history, not statistically validated",
+          "aggregate T2a history empty until GOOGL/MSFT debt tags are fixed"
+        ],
+        "next_quarter_scenarios": {
+          "q4_equals_q3": 0.9376,
+          "q4_equals_q3_with_orcl_fy27q2": 0.9138,
+          "note": "arithmetic scenarios, not forecasts"
+        },
+        "t2a_ttm": {
+          "run": "2026-12-15T08:27Z, after PR #4 YTD fallback fix",
+          "history_max_before_2026": {
+            "cal_q": "2020Q3",
+            "t2a_ext_ttm": 0.4074,
+            "t2b_ttm": 2.5991,
+            "note": "single quarter at/above 0.40, driven by 2020 bond issuance (ORCL ~19.9, AMZN ~9.9, GOOGL ~9.9) while cash coverage was ~2.6x; opportunistic liquidity, not capex dependence"
+          },
+          "2022_2025_range": "about -0.06 to 0.24",
+          "current": {
+            "2026Q1": 0.4086,
+            "2026Q2": 0.5226,
+            "2026Q3": 0.571,
+            "2026Q3_debt_only": 0.4422
+          },
+          "firm_2026Q3_t2a_ext_ttm": {
+            "GOOGL": 0.9919,
+            "ORCL": 0.8081,
+            "AMZN": 0.5856,
+            "META": 0.5249,
+            "MSFT": -0.0436
+          },
+          "ttm_2026Q3_bn": {
+            "capex_cash": 691.0,
+            "ocf": 723.8,
+            "ocf_minus_capex": 32.7,
+            "external_financing": 394.5
+          },
+          "reading": {
+            "zh": "外部融资约 3,945 亿美元，而经营现金流仍比现金 capex 多约 327 亿美元：融资明显跑在现金缺口之前，符合为后续 capex 提前储备资金的解释（待用现金余额变化核实）。",
+            "en": "External financing of ~$394.5B while operating cash flow still exceeds cash capex by ~$32.7B: financing is running ahead of the cash gap, consistent with pre-funding future capex (to be checked against cash balances).",
+            "fr": "Financement externe d'environ 394,5 Md$ alors que le flux opérationnel dépasse encore le CapEx en numéraire d'environ 32,7 Md$ : le financement devance le besoin de trésorerie, ce qui est cohérent avec un préfinancement du CapEx futur (à vérifier sur les soldes de trésorerie)."
+          },
+          "status": "Derived"
+        }
+      },
+      "t2a_basis": {
+        "basis": "TTM, debt + common + preferred issuance over cash capex",
+        "quarterly": "reference only (lumpy: 0.45-0.55 in benign 2020-2022 quarters)",
+        "decided": "2026-12-15",
+        "persistence": "2 consecutive quarters at or above 0.40; excludes the single-quarter 2020Q3 touch (0.407)"
+      },
+      "t2a_status": {
+        "as_of": "2026Q3",
+        "crossed_since": "2026Q2",
+        "consecutive_quarters_at_or_above": 3,
+        "value": 0.571
+      },
+      "cash_reconciliation": {
+        "status": "Derived",
+        "as_of_cal_q": "2026Q3",
+        "source": "/api/ai-capital/history cash_check (PR #7), SEC XBRL first-filed values",
+        "basis": "cash & equivalents + short-term investments (long-term securities excluded); TTM; other_flows = Δcash − (OCF − capex + external financing − buybacks − dividends)",
+        "unit": "USD bn",
+        "aggregate_ttm": {
+          "external_financing": 394.5,
+          "cash_change": 213.2,
+          "retained_share": 0.54,
+          "ocf_minus_capex": 32.7,
+          "shareholder_returns": 69.9,
+          "other_flows": -144.1,
+          "cash_balance": 563.4
+        },
+        "aggregate_ex_googl_ttm": {
+          "external_financing": 236.0,
+          "cash_change": 46.6,
+          "retained_share": 0.2,
+          "other_flows": -143.1
+        },
+        "aggregate_q3_only": {
+          "external_financing": 97.3,
+          "cash_change": -1.1,
+          "ocf_minus_capex": -31.8,
+          "shareholder_returns": 14.1,
+          "other_flows": -52.5,
+          "note": "mixes fiscal quarter ends (ORCL Aug)"
+        },
+        "retained_share_history": {
+          "2025Q4": 0.94,
+          "2026Q1": 0.56,
+          "2026Q2": 0.75,
+          "2026Q3": 0.54
+        },
+        "per_firm_ttm": {
+          "MSFT": {
+            "external_financing": -5.9,
+            "cash_change": -37.5,
+            "ocf_minus_capex": 60.0,
+            "returns": 48.0,
+            "other_flows": -43.5,
+            "retained_share": null
+          },
+          "AMZN": {
+            "external_financing": 126.0,
+            "cash_change": 20.0,
+            "ocf_minus_capex": -46.9,
+            "returns": 0.0,
+            "other_flows": -59.1,
+            "retained_share": 0.16
+          },
+          "GOOGL": {
+            "external_financing": 158.5,
+            "cash_change": 166.6,
+            "ocf_minus_capex": 19.7,
+            "returns": 10.6,
+            "other_flows": -1.1,
+            "retained_share": 1.05
+          },
+          "META": {
+            "external_financing": 54.8,
+            "cash_change": 38.0,
+            "ocf_minus_capex": 28.6,
+            "returns": 5.4,
+            "other_flows": -40.1,
+            "retained_share": 0.69
+          },
+          "ORCL": {
+            "external_financing": 61.1,
+            "cash_change": 26.1,
+            "ocf_minus_capex": -28.7,
+            "returns": 5.9,
+            "other_flows": -0.4,
+            "retained_share": 0.43
+          }
+        },
+        "other_flows_quarterly": {
+          "note": "single-quarter residuals, derived",
+          "AMZN": {
+            "2025Q1-Q4": "≈0 each",
+            "2026Q1": -15.2,
+            "2026Q2": -22.1,
+            "2026Q3": -22.0
+          },
+          "MSFT": {
+            "2025Q1-Q4": "−7 to 0",
+            "2026Q1": -16.2,
+            "2026Q2": -10.3,
+            "2026Q3": -15.6
+          },
+          "GOOGL": {
+            "2026Q1": -37.5,
+            "2026Q2": 50.9,
+            "2026Q3": -6.1
+          },
+          "META": {
+            "2025Q2": -20.7,
+            "2026Q1": -12.3,
+            "2026Q2": -16.2,
+            "2026Q3": -5.3
+          }
+        },
+        "consumed_external_financing_to_capex": {
+          "value": 0.262,
+          "formula": "(external financing TTM − cash change TTM) ÷ cash capex TTM (691.0)",
+          "status": "reading only, not a rule input"
+        },
+        "method_checks": [
+          "MSFT other flows 2023Q4–2024Q3 (−60 to −90 TTM) line up with the Activision acquisition (closed Oct 2023)",
+          "META 2025Q2 single-quarter −20.7 lines up with the Scale AI investment (June 2025)"
+        ],
+        "open_items": [
+          "Decompose other flows by tag: acquisitions, purchases/sales of non-current securities, equity-method and private investments, finance-lease principal",
+          "GOOGL 2026Q2 +50.9 unexplained inflow: possibly non-current securities moved into current; if so GOOGL and aggregate retention are overstated (aggregate ≈0.41 if fully reclassification)",
+          "Do not attribute AMZN/MSFT 2026 other outflows to AI-lab investments until decomposed"
+        ],
+        "reading": {
+          "zh": "“提前储备资金”只部分成立：TTM 留存 54%，但集中在 Alphabet；剔除 Alphabet 为 20%；2026Q3 单季留存约为零。不改变 Level 1 与 T2a 观察状态。",
+          "en": "Pre-funding holds only in part: 54% TTM retention, concentrated in Alphabet; 20% ex-Alphabet; about zero in 2026Q3 alone. No change to Level 1 or the T2a observation status.",
+          "fr": "Le préfinancement ne tient qu'en partie : 54 % de rétention sur douze mois, concentrée chez Alphabet ; 20 % hors Alphabet ; quasi nulle sur le seul 2026T3. Aucun changement au niveau 1 ni au statut d'observation T2a."
+        },
+        "decomposition_2026Q3": {
+          "source": "PR #8 + PR #9",
+          "unit": "USD bn",
+          "aggregate": {
+            "other_flows": -144.1,
+            "long_term_investing": -76.7,
+            "financing_other": -54.0,
+            "fx": -0.2,
+            "residual": -13.2,
+            "acquisitions_tagged": 63.8,
+            "strategic_investments_tagged": 26.6,
+            "lease_principal": 12.4,
+            "st_debt_net": -2.3
+          },
+          "per_firm": {
+            "MSFT": {
+              "acquisitions": 0.0,
+              "acquisitions_missing_q": 4,
+              "strategic_investments": 0.0,
+              "lease_principal": 3.5,
+              "investing_ex_capex": -11.0,
+              "sti_change": -28.9,
+              "long_term_investing": -39.9,
+              "financing_other": -3.4,
+              "residual": -0.2
+            },
+            "AMZN": {
+              "acquisitions": 63.8,
+              "acquisitions_missing_q": 1,
+              "strategic_investments": 0.0,
+              "lease_principal": 1.7,
+              "investing_ex_capex": -89.2,
+              "sti_change": 31.2,
+              "long_term_investing": -58.0,
+              "financing_other": -1.9,
+              "residual": 0.8
+            },
+            "GOOGL": {
+              "acquisitions": 0.0,
+              "acquisitions_missing_q": 4,
+              "strategic_investments": 26.6,
+              "lease_principal": 3.5,
+              "investing_ex_capex": -109.1,
+              "sti_change": 133.4,
+              "long_term_investing": 24.2,
+              "financing_other": -25.1,
+              "residual": 0.0
+            },
+            "META": {
+              "acquisitions": 0.0,
+              "acquisitions_missing_q": 4,
+              "strategic_investments": 0.0,
+              "lease_principal": 3.5,
+              "investing_ex_capex": -44.1,
+              "sti_change": 37.0,
+              "long_term_investing": -7.1,
+              "financing_other": -21.6,
+              "residual": -11.4
+            },
+            "ORCL": {
+              "acquisitions": 0.0,
+              "acquisitions_missing_q": 4,
+              "strategic_investments": 0.0,
+              "lease_principal": 0.2,
+              "investing_ex_capex": 3.9,
+              "sti_change": 0.1,
+              "long_term_investing": 4.1,
+              "financing_other": -2.0,
+              "residual": -2.5
+            }
+          },
+          "findings": [
+            "AMZN: −59.1 other ≈ long-term investing −58.0; tagged line PaymentsToAcquireBusinessesNetOfCashAcquired = 63.8 TTM (one quarter untagged), started 2026Q1 (aggregate tagged acquisitions 17.9 → 40.6 → 63.8). Amazon's cash-flow line is 'acquisitions, net of cash acquired, non-marketable investments, and other', so it may include strategic stakes; not split in XBRL.",
+            "MSFT: −43.5 other ≈ long-term investing −39.9, while short-term investments fell 28.9: money moved from short-term into long-term or other investments. MSFT's acquisition/investment line is untagged in our list; its cash drop is mostly a reshuffle, not a loss of total liquidity.",
+            "GOOGL: long-term investing +24.2 despite 26.6 of tagged strategic investments. Diagnostics show Alphabet reports marketable securities purchases and sales on one line (mostly current), so the ≈+50.8 is a non-cash increase in the short-term balance or an offset to untagged outflows, not a confirmed long-term→short-term move. Untagged investing outflow of ~34 in the 9 months to 2026-09 (possibly an acquisition) still to be identified. Financing other −25.1 to check against share tax withholding.",
+            "META: financing other −21.6 and residual −11.4; decomposition not reliable yet.",
+            "ORCL: other −0.4, clean. Commercial paper/short-term debt is material only at ORCL (−2.3), so the T2a numerator is not missing material short-term borrowing.",
+            "MSFT diagnostics: PaymentsForProceedsFromOtherInvestingActivities = 12.9 in the quarter to 2026-09-30 ('other investing'); destination not disclosed in XBRL. MSFT acquisitions and investment sales use company-specific tags absent from companyfacts."
+          ],
+          "open_items": [
+            "Add MSFT and GOOGL acquisition/investment tags via /history/tags?kind=investing",
+            "Add long-term marketable securities balances to measure total liquidity",
+            "Explain META financing other and residual",
+            "Read AMZN 10-Q notes for the composition of its acquisitions/non-marketable investments line"
+          ],
+          "per_firm_attribution": {
+            "AMZN": {
+              "other_flows": -59.1,
+              "main": "acquisitions/non-marketable investments line −63.8; securities and other items small; residual 0.8"
+            },
+            "MSFT": {
+              "other_flows": -43.5,
+              "main": "other investing activities −26.6; remainder ≈ securities moved from short- to long-term (sales use a company-specific tag, so securities_net is incomplete); financing other −3.4 (tax withholding 5.4, lease principal 3.5)"
+            },
+            "GOOGL": {
+              "other_flows": -1.1,
+              "main": "≈0 only because +84.4 non-cash increase in short-term securities offsets real outflows: untagged investing −34.3, strategic investments −24.5, securities purchases into longer-dated holdings, financing other −25.1 (share-award payments not tagged)"
+            },
+            "META": {
+              "other_flows": -40.1,
+              "main": "securities net −38.7 is largely inside short-term balance; financing other −21.6 explained by tax withholding 17.0 + lease principal 3.5; residual −11.4 still unexplained"
+            },
+            "ORCL": {
+              "other_flows": -0.4,
+              "main": "clean"
+            }
+          },
+          "external_checks": [
+            "Microsoft FY27 Q1 10-Q (as reported by press): OpenAI funding commitments $13.0B, of which $12.0B funded as of 2026-09-30 → OpenAI funding does not account for the $26.6B TTM other-investing outflow; source still unidentified",
+            "Amazon Q3 2026 release mentions investments in Anthropic (gains in 2025Q3); composition of the $63.8B line still needs the 10-Q note"
+          ]
+        },
+        "open_items_status": "2026-12-15 (PR #9): GOOGL non-cash short-term increase quantified at ~84.4 (mostly 2026Q2). AMZN outflow sits in its acquisitions/non-marketable line; MSFT in other investing. Attribution to AI labs unverified. META residual −11.4 open.",
+        "broad_capital_investment_basis": {
+          "status": "Derived, reading only",
+          "basis": "aggregate TTM OCF ÷ (core cash capex + MSFT investing 'other, net' 26.6 TTM as proxy for the increase in capex-related prepayments)",
+          "value": 1.009,
+          "reported": 1.047,
+          "note": "not used for Level 2 under rules v2.3",
+          "label": "broad capital-investment cash basis (supplementary)",
+          "caveat": "proxy uses the investing flow until a 4-quarter receivable-balance series exists; may overstate if the line includes other items"
+        }
+      },
+      "rules_version_note": {
+        "zh": "v2.3 只补充 capex 与相关指标的定义，40%、25%、1.000 等阈值与 v2.2 相同。",
+        "en": "v2.3 adds definitions for capex and related indicators only; all thresholds (40%, 25%, 1.000) are unchanged from v2.2.",
+        "fr": "La v2.3 ajoute uniquement des définitions (CapEx et indicateurs liés) ; tous les seuils (40 %, 25 %, 1,000) sont inchangés par rapport à la v2.2."
+      },
+      "capex_definition": {
+        "status": "adopted",
+        "adopted": "2026-12-15",
+        "approved_by": "Yanan (SAS Minerva)",
+        "rules_version": "v2.3-2026-12-15",
+        "rules": [
+          {
+            "id": 1,
+            "zh": "核心 CapEx 采用公司现金流量表披露的购建固定资产现金支出（PP&E / productive assets）。核心 T2b、核心 T2a 和 Level 2 判定只用这一口径。",
+            "en": "Core capex is the cash paid for property and equipment (PP&E / productive assets) as reported in the cash-flow statement. Core T2b, core T2a and the Level 2 test use this basis only.",
+            "fr": "Le CapEx de base correspond aux décaissements pour immobilisations corporelles publiés dans le tableau des flux. Le T2b de base, le T2a de base et le test du niveau 2 n'utilisent que cette base."
+          },
+          {
+            "id": 2,
+            "zh": "已交付、形成长期资产的设备和部件，以公司在核心 CapEx 中确认为准，不另行加计。",
+            "en": "Delivered equipment and components that become long-term assets count as recognised by the company within core capex; nothing is added on top.",
+            "fr": "Les équipements et composants livrés devenant des actifs à long terme comptent tels que reconnus par la société dans le CapEx de base ; rien n'est ajouté."
+          },
+          {
+            "id": 3,
+            "zh": "尚未交付的资本项目预付款（包括 Microsoft 以应收款形式记录的服务器部件采购款）单独记录为“CapEx 相关预付款”，按余额及其季度变化衡量，不计入核心 CapEx，以免交付后重复计算。",
+            "en": "Advances for capital projects not yet delivered (including Microsoft's server-component purchases recorded as receivables) are tracked separately as 'CapEx-related prepayments', measured by balance and quarterly change, and excluded from core capex to avoid double counting on delivery.",
+            "fr": "Les avances pour projets d'investissement non encore livrés (y compris les achats de composants de serveurs de Microsoft comptabilisés en créances) sont suivies séparément comme « prépaiements liés au CapEx », mesurées par leur solde et sa variation trimestrielle, et exclues du CapEx de base pour éviter un double comptage à la livraison."
+          },
+          {
+            "id": 4,
+            "zh": "库存采购、日常耗材和转售商品不纳入。",
+            "en": "Inventory purchases, operating consumables and goods for resale are excluded.",
+            "fr": "Les achats de stocks, consommables et marchandises destinées à la revente sont exclus."
+          },
+          {
+            "id": 5,
+            "zh": "融资租赁新增资产单独记录（capex_incl_fl），不与现金 CapEx 重复计算。",
+            "en": "Finance-lease additions are recorded separately (capex_incl_fl) and never added twice to cash capex.",
+            "fr": "Les ajouts en location-financement sont enregistrés séparément (capex_incl_fl) et jamais ajoutés deux fois au CapEx en numéraire."
+          },
+          {
+            "id": 6,
+            "zh": "供应链（NVDA、AVGO 等）的投入和库存放在供应端模块，不计入 hyperscaler 的 CapEx。",
+            "en": "Supply-chain spending and inventory (NVDA, AVGO, etc.) belong to the supplier-side module, not to hyperscaler capex.",
+            "fr": "Les dépenses et stocks de la chaîne d'approvisionnement (NVDA, AVGO, etc.) relèvent du module fournisseurs, pas du CapEx des hyperscalers."
+          },
+          {
+            "id": 7,
+            "zh": "命名：核心 T2a＝过去 12 个月外部融资 ÷ 核心 CapEx（承载 40%/25% 两条线）；T2a-Net＝净消耗外部融资 ÷ 核心 CapEx（辅助，不触发）；“广义资本投入现金口径”＝核心 CapEx + CapEx 相关预付款增加额（补充读数，不参与定级）。不假设外部融资专门用于某项支出。",
+            "en": "Naming: core T2a = TTM external financing ÷ core capex (carries the 40%/25% lines); T2a-Net = net external financing absorbed ÷ core capex (auxiliary, no trigger); 'broad capital-investment cash basis' = core capex + increase in capex-related prepayments (supplementary reading, not used for levels). External financing is never assumed to fund a specific outlay.",
+            "fr": "Nomenclature : T2a de base = financement externe TTM ÷ CapEx de base (porte les lignes 40 %/25 %) ; T2a-Net = financement externe net absorbé ÷ CapEx de base (auxiliaire, sans déclenchement) ; « base large des décaissements d'investissement » = CapEx de base + hausse des prépaiements liés au CapEx (lecture complémentaire, hors niveaux). On ne suppose jamais qu'un financement externe finance une dépense précise."
+          }
+        ]
+      },
+      "capex_related_prepayments": {
+        "status": "Reported (company disclosure), coverage MSFT only",
+        "unit": "USD bn",
+        "MSFT": {
+          "server_component_receivables": {
+            "2026-06-30": 27.8,
+            "2026-09-30": 35.7,
+            "q_change": 7.9
+          },
+          "restricted_supplier_investments": {
+            "2026-06-30": 11.3,
+            "2026-09-30": 12.6,
+            "of_which_short_term_2026-09-30": 4.0,
+            "note": "the 4.0 short-term portion sits inside our cash & short-term investments but is restricted"
+          },
+          "investing_other_net_q": {
+            "2026Q3": 12.9,
+            "2025Q3": 6.2
+          },
+          "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+        },
+        "coverage_check": {
+          "AMZN": "not found yet",
+          "GOOGL": "not found yet",
+          "META": "not found yet",
+          "ORCL": "customer-side prepayments tracked separately (ai_financing)"
+        },
+        "todo": "check each 10-Q note quarterly; build a 4-quarter series before using TTM changes"
+      }
+    },
+    "t2a_net": {
+      "id": "T2a-Net",
+      "status": "Derived",
+      "role": "auxiliary",
+      "trigger": "none (no automatic escalation threshold)",
+      "update_frequency": "quarterly",
+      "as_of_cal_q": "2026Q3",
+      "source": "/api/ai-capital/history view=latest (PR #8), SEC XBRL first-filed values",
+      "generated_at": "2026-12-15T14:50:50Z",
+      "name": {
+        "zh": "T2a-Net 净消耗外部融资 ÷ CapEx",
+        "en": "T2a-Net — Net external financing absorbed ÷ CapEx",
+        "fr": "T2a-Net — Financement externe net absorbé ÷ CapEx"
+      },
+      "definition": {
+        "zh": "分子按公司分别计算再加总：过去 12 个月实际到账的外部融资（长期债务发行减偿还 + 普通股 + 优先股）减去同期现金及短期投资的增加，结果限制在 0 到该公司外部融资之间。不含未提款授信、融资承诺、融资租赁新增（非现金）和客户预付款。“消耗”指没有留在账上，不等于用于 capex。",
+        "en": "Numerator computed per firm, then summed: external financing actually received over twelve months (long-term debt issued minus repaid + common + preferred equity) minus the increase in cash and short-term investments, bounded between zero and the firm's external financing. Excludes undrawn facilities, commitments, finance-lease additions (non-cash) and customer prepayments. 'Absorbed' means not kept on the balance sheet; it does not mean spent on capex.",
+        "fr": "Numérateur calculé par société puis additionné : financement externe effectivement encaissé sur douze mois (dette à long terme émise moins remboursée + actions ordinaires + préférentielles) moins la hausse de la trésorerie et des placements à court terme, borné entre zéro et le financement externe de la société. Hors lignes non tirées, engagements, ajouts de locations-financement (non monétaires) et prépaiements clients. « Absorbé » signifie non conservé au bilan, pas forcément dépensé en CapEx."
+      },
+      "latest": {
+        "value": 0.2285,
+        "financing_absorbed_bn": 157.9,
+        "capex_ttm_bn": 691.0,
+        "ext_ttm_bn": 394.5,
+        "cash_change_ttm_bn": 213.2,
+        "aggregate_netted_value": 0.2624,
+        "aggregate_netted_note": "0.262 nets firms against each other (counts MSFT's own cash drawdown as external, offsets GOOGL); superseded by the per-firm basis"
+      },
+      "capex_ext_funded_range": {
+        "min": 0.1094,
+        "max": 0.2285,
+        "min_bn": 75.6,
+        "max_bn": 157.9,
+        "note": {
+          "zh": "钱可以互相替代，只能给区间。下限：经营现金流先付 capex，外部资金只填缺口（Amazon 46.9 + Oracle 28.7）；上限：外部资金先付 capex。",
+          "en": "Money is fungible, so only a range is meaningful. Lower bound: operating cash flow pays capex first and external money only fills the gap (Amazon 46.9 + Oracle 28.7). Upper bound: external money pays capex first.",
+          "fr": "L'argent étant fongible, seule une fourchette a du sens. Borne basse : le flux opérationnel paie d'abord le CapEx, le financement externe comble l'écart (Amazon 46,9 + Oracle 28,7). Borne haute : le financement externe paie d'abord le CapEx."
+        }
+      },
+      "liquidity_adjusted": {
+        "value": 0.339,
+        "financing_absorbed_bn": 234.2,
+        "note": {
+          "zh": "Alphabet 的短期投资余额比证券买卖能解释的多出约 844 亿，主要出现在 2026Q2。这是非现金增加（估值上升或某项投资转入有价证券），不是留存的融资。剔除后 T2a-Net 约 34%。",
+          "en": "Alphabet's short-term investments rose ~$84.4B more than its securities trades explain, mostly in 2026Q2. This is a non-cash increase (valuation gain or an investment moved into marketable securities), not retained financing. Excluding it, T2a-Net is ~34%.",
+          "fr": "Les placements à court terme d'Alphabet ont augmenté d'environ 84,4 Md$ de plus que ne l'expliquent ses opérations sur titres, surtout en 2026T2. C'est une hausse non monétaire (plus-value ou investissement reclassé en titres négociables), pas un financement conservé. Hors ce montant, le T2a-Net est d'environ 34 %."
+        },
+        "googl_non_trade_sti_increase_bn": 84.4
+      },
+      "history": [
+        {
+          "cal_q": "2024Q4",
+          "capex_ttm": 239.1,
+          "ext_ttm": -6.5,
+          "cash_change_ttm": 4.7,
+          "financing_absorbed": 6.7,
+          "absorbed_to_capex": 0.0278,
+          "capex_ext_funded_share_min": 0.0,
+          "capex_ext_funded_share_max": 0.0278,
+          "t2b_ttm": 2.0008,
+          "t2a_ext_ttm": -0.0273
+        },
+        {
+          "cal_q": "2025Q1",
+          "capex_ttm": 270.9,
+          "ext_ttm": 6.5,
+          "cash_change_ttm": 16.4,
+          "financing_absorbed": 10.3,
+          "absorbed_to_capex": 0.038,
+          "capex_ext_funded_share_min": 0.0,
+          "capex_ext_funded_share_max": 0.038,
+          "t2b_ttm": 1.8239,
+          "t2a_ext_ttm": 0.024
+        },
+        {
+          "cal_q": "2025Q2",
+          "capex_ttm": 312.6,
+          "ext_ttm": 27.1,
+          "cash_change_ttm": 7.1,
+          "financing_absorbed": 34.4,
+          "absorbed_to_capex": 0.11,
+          "capex_ext_funded_share_min": 0.0013,
+          "capex_ext_funded_share_max": 0.11,
+          "t2b_ttm": 1.6449,
+          "t2a_ext_ttm": 0.0866
+        },
+        {
+          "cal_q": "2025Q3",
+          "capex_ttm": 357.2,
+          "ext_ttm": 19.3,
+          "cash_change_ttm": 8.6,
+          "financing_absorbed": 19.6,
+          "absorbed_to_capex": 0.0549,
+          "capex_ext_funded_share_min": 0.0165,
+          "capex_ext_funded_share_max": 0.0549,
+          "t2b_ttm": 1.563,
+          "t2a_ext_ttm": 0.0539
+        },
+        {
+          "cal_q": "2025Q4",
+          "capex_ttm": 411.5,
+          "ext_ttm": 88.5,
+          "cash_change_ttm": 83.2,
+          "financing_absorbed": 37.6,
+          "absorbed_to_capex": 0.0914,
+          "capex_ext_funded_share_min": 0.0256,
+          "capex_ext_funded_share_max": 0.0914,
+          "t2b_ttm": 1.4649,
+          "t2a_ext_ttm": 0.215
+        },
+        {
+          "cal_q": "2026Q1",
+          "capex_ttm": 482.1,
+          "ext_ttm": 197.0,
+          "cash_change_ttm": 110.9,
+          "financing_absorbed": 85.7,
+          "absorbed_to_capex": 0.1777,
+          "capex_ext_funded_share_min": 0.0495,
+          "capex_ext_funded_share_max": 0.1777,
+          "t2b_ttm": 1.3285,
+          "t2a_ext_ttm": 0.4086
+        },
+        {
+          "cal_q": "2026Q2",
+          "capex_ttm": 566.4,
+          "ext_ttm": 296.0,
+          "cash_change_ttm": 223.3,
+          "financing_absorbed": 83.6,
+          "absorbed_to_capex": 0.1476,
+          "capex_ext_funded_share_min": 0.0623,
+          "capex_ext_funded_share_max": 0.1476,
+          "t2b_ttm": 1.2223,
+          "t2a_ext_ttm": 0.5226
+        },
+        {
+          "cal_q": "2026Q3",
+          "capex_ttm": 691.0,
+          "ext_ttm": 394.5,
+          "cash_change_ttm": 213.2,
+          "financing_absorbed": 157.9,
+          "absorbed_to_capex": 0.2285,
+          "capex_ext_funded_share_min": 0.1094,
+          "capex_ext_funded_share_max": 0.2285,
+          "t2b_ttm": 1.0474,
+          "t2a_ext_ttm": 0.571
+        }
+      ],
+      "quadrants": [
+        {
+          "t2b": "high",
+          "t2a_net": "low",
+          "zh": "自身现金流支持扩张",
+          "en": "Own cash flow funds the expansion",
+          "fr": "Le flux de trésorerie propre finance l'expansion"
+        },
+        {
+          "t2b": "high",
+          "t2a_net": "high",
+          "zh": "主动利用外部资本扩张",
+          "en": "Deliberate use of external capital",
+          "fr": "Recours délibéré au capital externe"
+        },
+        {
+          "t2b": "low",
+          "t2a_net": "low",
+          "zh": "现金覆盖下降，但尚未明显依赖外部融资",
+          "en": "Coverage falling, little reliance on external money yet",
+          "fr": "Couverture en baisse, peu de recours externe pour l'instant"
+        },
+        {
+          "t2b": "low",
+          "t2a_net": "high",
+          "zh": "值得重点关注的融资压力组合",
+          "en": "Financing-strain combination to watch closely",
+          "fr": "Combinaison de tension de financement à surveiller"
+        }
+      ],
+      "quadrant_thresholds": "not set; positions read qualitatively until enough history",
+      "reading": {
+        "zh": "2026Q3：23%（2025 年各季 3%–11%），外部资金实际支付 capex 的区间为 11%–23%，两端都是目前所列 8 个季度中最高。同期现金覆盖 T2b TTM 降至 1.047。两者方向一致：现金覆盖在变弱，外部资金的实际消耗在上升。",
+        "en": "2026Q3: 23% (3%-11% in 2025 quarters); capex actually paid by external money is 11%-23%, both ends the highest of the eight quarters shown. Over the same period cash coverage (T2b TTM) fell to 1.047. The two move together: coverage weakening while actual use of external money rises.",
+        "fr": "2026T3 : 23 % (3 %-11 % sur les trimestres 2025) ; le CapEx effectivement payé par l'argent externe se situe entre 11 % et 23 %, deux bornes au plus haut des huit trimestres affichés. Sur la même période, la couverture (T2b TTM) est tombée à 1,047. Les deux évoluent ensemble : couverture en baisse, usage effectif du financement externe en hausse."
+      },
+      "strategic_outflows": {
+        "status": "Derived",
+        "unit": "USD bn, TTM",
+        "definition": {
+          "zh": "已识别的并购、战略投资和“其他投资活动”现金流出（不含 capex、不含有价证券买卖）。这部分既不计入 capex，也不影响 T2b。",
+          "en": "Identified cash outflows for acquisitions, strategic investments and 'other investing activities' (excluding capex and marketable-securities trades). These are outside capex and do not affect T2b.",
+          "fr": "Sorties de trésorerie identifiées pour acquisitions, investissements stratégiques et « autres activités d'investissement » (hors CapEx et hors opérations sur titres négociables). Elles sont hors CapEx et n'affectent pas le T2b."
+        },
+        "history": [
+          {
+            "cal_q": "2024Q4",
+            "acquisitions": 4.6,
+            "strategic_investments": 5.0,
+            "other_investing": 5.1,
+            "identified_total": 14.7,
+            "to_capex": 0.0615
+          },
+          {
+            "cal_q": "2025Q1",
+            "acquisitions": 1.1,
+            "strategic_investments": 4.8,
+            "other_investing": 3.3,
+            "identified_total": 9.2,
+            "to_capex": 0.034
+          },
+          {
+            "cal_q": "2025Q2",
+            "acquisitions": 2.3,
+            "strategic_investments": 5.1,
+            "other_investing": 0.5,
+            "identified_total": 7.9,
+            "to_capex": 0.0254
+          },
+          {
+            "cal_q": "2025Q3",
+            "acquisitions": 2.4,
+            "strategic_investments": 5.1,
+            "other_investing": 5.0,
+            "identified_total": 12.6,
+            "to_capex": 0.0352
+          },
+          {
+            "cal_q": "2025Q4",
+            "acquisitions": 2.4,
+            "strategic_investments": 5.7,
+            "other_investing": 5.8,
+            "identified_total": 13.9,
+            "to_capex": 0.0339
+          },
+          {
+            "cal_q": "2026Q1",
+            "acquisitions": 17.9,
+            "strategic_investments": 5.7,
+            "other_investing": 9.9,
+            "identified_total": 33.5,
+            "to_capex": 0.0694
+          },
+          {
+            "cal_q": "2026Q2",
+            "acquisitions": 40.6,
+            "strategic_investments": 25.5,
+            "other_investing": 22.9,
+            "identified_total": 88.9,
+            "to_capex": 0.157
+          },
+          {
+            "cal_q": "2026Q3",
+            "acquisitions": 63.8,
+            "strategic_investments": 26.6,
+            "other_investing": 26.7,
+            "identified_total": 117.0,
+            "to_capex": 0.1693
+          }
+        ],
+        "latest_by_firm": {
+          "AMZN": {
+            "value": 63.8,
+            "line": "acquisitions, net of cash acquired, non-marketable investments, and other (one quarter untagged)"
+          },
+          "GOOGL": {
+            "value": 24.5,
+            "line": "other investments (net of 2.0 proceeds)",
+            "plus_untagged": 34.3
+          },
+          "MSFT": {
+            "value": 26.6,
+            "line": "other investing activities"
+          },
+          "META": {
+            "value": -1.3
+          },
+          "ORCL": {
+            "value": 0.0
+          }
+        },
+        "not_included": "GOOGL untagged investing outflow 34.3 (likely an acquisition, unconfirmed); with it ≈151",
+        "reading": {
+          "zh": "过去 12 个月已识别约 1,170 亿美元，约占 capex 的 17%，一年前约 126 亿。已核实：Amazon 的 638 亿里约 600 亿投给了 AI 实验室（OpenAI 500 亿、Anthropic 100 亿），与此同时 AWS 获得两家各 1,000 亿以上的长期云服务承诺；Microsoft 的 266 亿主要用于协助采购服务器部件，性质接近 capex，不是对 AI 实验室的投资。Alphabet 部分未核实。",
+          "en": "About $117.0B identified over twelve months (~17% of capex), versus ~$12.6B a year earlier. Verified: about $60B of Amazon's $63.8B went to AI labs (OpenAI $50.0B, Anthropic $10.0B) while AWS gained 100B+ long-term commitments from each; Microsoft's $26.6B mainly funds component purchases, which is capex-like rather than an AI-lab investment. Alphabet not yet verified.",
+          "fr": "Environ 117,0 Md$ identifiés sur douze mois (~17 % du CapEx), contre ~12,6 Md$ un an plus tôt. Vérifié : environ 60 Md$ des 63,8 Md$ d'Amazon sont allés à des laboratoires d'IA (OpenAI 50,0 Md$, Anthropic 10,0 Md$), tandis qu'AWS obtenait de chacun plus de 100 Md$ d'engagements à long terme ; les 26,6 Md$ de Microsoft financent surtout l'achat de composants, plus proche du CapEx que d'un investissement dans un laboratoire. Alphabet non vérifié."
+        },
+        "verified_2026-12-15": {
+          "AMZN": {
+            "line_ttm": 63.8,
+            "status": "Reported (10-Q Q3 2026)",
+            "composition": "9M 2026: $50.0B OpenAI Series C preferred ($21.3B in Q3) + $10.0B Anthropic nonvoting preferred",
+            "related_commitments": "AWS commitments expanded by OpenAI +$100B over 8 years (Q1 2026) and Anthropic +$100B+ over 10 years (Q2 2026)",
+            "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000040/amzn-20260930.htm"
+          },
+          "MSFT": {
+            "line_ttm": 26.6,
+            "status": "Reported (10-Q FY27 Q1)",
+            "composition": "Investing 'Other, net' −$12.9B in the quarter (−$6.2B a year earlier); the filing attributes the growth primarily to facilitating the purchase of components → capex-adjacent supply-chain funding, not an AI-lab investment",
+            "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+          },
+          "GOOGL": {
+            "status": "not yet verified"
+          }
+        }
+      }
+    }
+  },
+  "companies": [
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "group": {
+        "zh": "云厂商",
+        "en": "Hyperscaler",
+        "fr": "Hyperscaler"
+      },
+      "primary_metric_type": "CapEx / Cloud Revenue & T2 Metrics",
+      "metrics": [
+        {
+          "calendar_period": "2026 Q3",
+          "calendar_end_date": "2026-09-30",
+          "fiscal_period": "FY27 Q1",
+          "capex_value": 45.2,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "权责发生制，含融资租赁（公司口径合计 452 亿美元，其中现金购置 PP&E 394 亿美元，融资租赁约 58 亿美元为推算）",
+            "en": "Accrual basis incl. finance leases (company-stated total $45.2B, of which $39.4B cash PP&E; finance leases ~$5.8B derived)",
+            "fr": "Base d'engagement, locations-financements incluses (total publié 45,2 Md$, dont 39,4 Md$ d'immobilisations en numéraire ; locations-financements ~5,8 Md$ par déduction)"
+          },
+          "operating_cash_flow": 58.0,
+          "free_cash_flow": 18.63,
+          "debt_lease_commitments": 35.48,
+          "uncommenced_leases": 364.6,
+          "t2b_ratio": 1.2832,
+          "source": {
+            "zh": "FY27 Q1 财报电话会 / SEC 10-Q",
+            "en": "FY27 Q1 earnings call / SEC 10-Q",
+            "fr": "Conférence résultats T1 FY27 / 10-Q SEC"
+          },
+          "status": "Verified",
+          "derived_fields": [
+            "t2b_ratio"
+          ],
+          "debt_lease_commitments_definition": "borrowings incl. current portion (10-Q); finance lease liabilities 70.97 are in t2_extended",
+          "t2_extended": {
+            "capex_cash": {
+              "value": 39.4,
+              "status": "Verified"
+            },
+            "finance_lease_additions": {
+              "value": 5.8,
+              "status": "Derived",
+              "note": "45.2 company-stated capex incl. finance leases - 39.37 cash additions to PP&E; replaces 7.4 in v2.1.6, which did not reconcile (39.4 + 7.4 = 46.8)"
+            },
+            "capex_incl_fl": {
+              "value": 45.2,
+              "status": "Verified",
+              "note": "company accrual basis"
+            },
+            "long_term_debt": {
+              "value": 35.481,
+              "status": "Verified",
+              "note": "10-Q: long-term debt 31,090 + current portion 4,391 (6/30: 40,294)"
+            },
+            "finance_lease_liabilities": {
+              "value": 70.973,
+              "status": "Verified"
+            },
+            "cash_and_securities": {
+              "value": 64.509,
+              "status": "Verified",
+              "note": "10-Q: cash and cash equivalents 20,281 + short-term investments 44,228; excludes 37,808 long-term investments"
+            },
+            "net_debt_issued_q": {
+              "value": -4.85,
+              "status": "Verified",
+              "note": "10-Q: repayments of debt 4,850; no issuance"
+            },
+            "shareholder_returns_q": {
+              "value": 11.136,
+              "status": "Verified",
+              "note": "10-Q cash flow: dividends paid 6,757 + repurchases 4,379; the earnings call figure was 10.2 and is not used"
+            },
+            "prior_year_q": {
+              "ocf": {
+                "value": 45.057,
+                "status": "Verified",
+                "note": "10-Q comparative"
+              },
+              "capex_incl_fl": {
+                "value": 34.9,
+                "status": "Derived"
+              },
+              "t2b_ratio": {
+                "value": 1.291,
+                "status": "Derived"
+              }
+            },
+            "ttm": {
+              "ocf": {
+                "value": 195.878,
+                "status": "Derived",
+                "note": "FY26 annual report 182.935 + Q1 FY27 58.0 - Q1 FY26 45.057 (10-Q comparative)"
+              },
+              "capex_incl_fl": {
+                "value": 155.6,
+                "status": "Derived",
+                "note": "company-defined capex incl. finance leases: FY26 145.3 (sum of call figures, compiled) + Q1 FY27 45.2 - Q1 FY26 34.9 (derived); cash PP&E basis would be 135.9"
+              },
+              "t2b_ratio": {
+                "value": 1.2589,
+                "status": "Derived"
+              }
+            },
+            "t2c": {
+              "value": 2.043,
+              "status": "Derived",
+              "note": "(uncommenced leases + debt) / TTM OCF"
+            },
+            "openai": {
+              "revenue_q": {
+                "value": 10.0,
+                "status": "Verified",
+                "note": "10-Q related-party note, includes revenue-sharing payments"
+              },
+              "receivable": {
+                "value": 7.2,
+                "status": "Verified",
+                "note": "10-Q; 6/30: 6.0"
+              },
+              "equity_method_stake": {
+                "value": 0.24,
+                "status": "Verified",
+                "note": "approximate, as-converted"
+              },
+              "funding_commitments": {
+                "value": 13.0,
+                "status": "Verified",
+                "note": "12.0 funded as of 2026-09-30"
+              }
+            },
+            "server_component_financing": {
+              "other_receivables_current": {
+                "value": 35.7,
+                "status": "Verified",
+                "note": "10-Q; 6/30: 27.8; related to activities to facilitate server component purchases"
+              },
+              "restricted_investments_supplier_agreement": {
+                "value": 12.6,
+                "status": "Verified",
+                "note": "10-Q; 6/30: 11.3"
+              },
+              "investing_other_net_outflow_q": {
+                "value": 12.949,
+                "status": "Verified",
+                "note": "10-Q cash flow; prior year 6.209"
+              }
+            },
+            "t2c_incl_finance_lease_liabilities": {
+              "value": 2.405,
+              "status": "Derived"
+            },
+            "fy26_annual": {
+              "ocf": {
+                "value": 182.935,
+                "status": "Verified",
+                "note": "FY26 annual report"
+              },
+              "additions_to_ppe": {
+                "value": 115.948,
+                "status": "Verified"
+              },
+              "capex_incl_fl_call_stated": {
+                "value": 145.3,
+                "status": "Derived",
+                "note": "sum of quarterly call figures, compiled by a secondary source"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet (Google)",
+      "group": {
+        "zh": "云厂商",
+        "en": "Hyperscaler",
+        "fr": "Hyperscaler"
+      },
+      "primary_metric_type": "CapEx / Operating Cash Flow",
+      "metrics": [
+        {
+          "calendar_period": "2026 Q3",
+          "calendar_end_date": "2026-09-30",
+          "fiscal_period": "Q3 2026",
+          "capex_value": 53.44,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "现金购置固定资产 513.6 亿美元 + 融资租赁新增 20.9 亿美元",
+            "en": "Cash purchases of P&E $51.36B + finance lease additions $2.09B",
+            "fr": "Acquisitions d'immobilisations en numéraire 51,36 Md$ + nouveaux locations-financements 2,09 Md$"
+          },
+          "operating_cash_flow": 42.29,
+          "free_cash_flow": -9.07,
+          "debt_lease_commitments": 125.1,
+          "uncommenced_leases": 130.5,
+          "t2b_ratio": 0.7914,
+          "source": {
+            "zh": "2026 年第三季度财报",
+            "en": "Q3 2026 earnings release",
+            "fr": "Communiqué de résultats T3 2026"
+          },
+          "status": "Verified",
+          "derived_fields": [
+            "t2b_ratio"
+          ],
+          "debt_lease_commitments_definition": "long-term debt only (current portion not separately disclosed); finance lease liabilities 3.71 are in t2_extended",
+          "t2_extended": {
+            "capex_cash": {
+              "value": 51.355,
+              "status": "Verified"
+            },
+            "finance_lease_additions": {
+              "value": 2.085,
+              "status": "Verified",
+              "note": "10-Q: assets obtained in exchange for finance lease liabilities, Q3; 9M 2.987; prior-year Q3 0.383"
+            },
+            "capex_incl_fl": {
+              "value": 53.44,
+              "status": "Derived",
+              "note": "cash purchases 51.355 + finance lease additions 2.085"
+            },
+            "long_term_debt": {
+              "value": 125.102,
+              "status": "Verified"
+            },
+            "finance_lease_liabilities": {
+              "value": 3.705,
+              "status": "Verified",
+              "note": "10-Q 2026-09-30 (6/30: 2.590)"
+            },
+            "cash_and_securities": {
+              "value": 265.098,
+              "status": "Verified"
+            },
+            "net_debt_issued_q": {
+              "value": 25.37,
+              "status": "Derived",
+              "note": "28.996 proceeds less 3.626 repayments"
+            },
+            "equity_issued_q": {
+              "value": 12.371,
+              "status": "Verified",
+              "note": "ATM"
+            },
+            "ytd_9m": {
+              "net_debt_issued": {
+                "value": 76.343,
+                "status": "Derived"
+              },
+              "common_equity_issued": {
+                "value": 42.87,
+                "status": "Verified"
+              },
+              "mandatory_convertible_preferred": {
+                "value": 19.063,
+                "status": "Verified"
+              },
+              "buybacks": {
+                "value": 0.0,
+                "status": "Verified",
+                "note": "2025 same period: 39.8"
+              },
+              "capex": {
+                "value": 131.953,
+                "status": "Verified"
+              },
+              "ocf": {
+                "value": 127.149,
+                "status": "Verified"
+              },
+              "t2a": {
+                "value": 1.0469,
+                "status": "Derived",
+                "note": "net debt + equity + preferred + finance leases, over capex incl. finance leases"
+              },
+              "finance_lease_additions": {
+                "value": 2.987,
+                "status": "Verified"
+              }
+            },
+            "prior_year_q": {
+              "ocf": {
+                "value": 48.414,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 24.336,
+                "status": "Derived",
+                "note": "23.953 + 0.383"
+              },
+              "t2b_ratio": {
+                "value": 1.9894,
+                "status": "Derived"
+              }
+            },
+            "ttm": {
+              "ocf": {
+                "value": 179.551,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 163.408,
+                "status": "Derived",
+                "note": "cash purchases 159.804 + finance lease additions TTM 3.604 (FY2025 1.606 - 9M25 0.989 + 9M26 2.987)"
+              },
+              "t2b_ratio": {
+                "value": 1.0988,
+                "status": "Derived"
+              }
+            },
+            "t2c": {
+              "value": 1.424,
+              "status": "Derived",
+              "note": "(uncommenced leases + long-term debt) / TTM OCF"
+            },
+            "lease_prepayments_not_commenced": {
+              "q": {
+                "value": 0.159,
+                "status": "Verified",
+                "note": "financing outflow, expected finance leases"
+              },
+              "ytd_9m": {
+                "value": 0.994,
+                "status": "Verified"
+              }
+            },
+            "t2c_incl_finance_lease_liabilities": {
+              "value": 1.444,
+              "status": "Derived"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "group": {
+        "zh": "广告 / 平台",
+        "en": "Ad / Platform",
+        "fr": "Publicité / Plateforme"
+      },
+      "primary_metric_type": "CapEx / Operating Cash Flow",
+      "metrics": [
+        {
+          "calendar_period": "2026 Q3",
+          "calendar_end_date": "2026-09-30",
+          "fiscal_period": "Q3 2026",
+          "capex_value": 34.91,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "资本开支含融资租赁本金支付(现金 339 亿美元 + 融资租赁 10 亿美元)",
+            "en": "Capital expenditures including finance lease principal payments ($33.9B cash + $1.0B finance lease)",
+            "fr": "Dépenses d'investissement incluant le principal des locations-financements (33,9 Md$ en numéraire + 1,0 Md$)"
+          },
+          "operating_cash_flow": 32.79,
+          "free_cash_flow": -2.12,
+          "debt_lease_commitments": 83.67,
+          "uncommenced_leases": 355.73,
+          "t2b_ratio": 0.9393,
+          "source": {
+            "zh": "2026 年第三季度财报",
+            "en": "Q3 2026 earnings release",
+            "fr": "Communiqué de résultats T3 2026"
+          },
+          "status": "Verified",
+          "derived_fields": [
+            "t2b_ratio"
+          ],
+          "debt_lease_commitments_definition": "borrowings incl. current portion 2.747 (10-Q); lease liabilities excluded",
+          "t2_extended": {
+            "capex_cash": {
+              "value": 33.942,
+              "status": "Verified"
+            },
+            "finance_lease_principal": {
+              "value": 0.964,
+              "status": "Verified"
+            },
+            "capex_incl_fl": {
+              "value": 34.906,
+              "status": "Verified"
+            },
+            "long_term_debt": {
+              "value": 80.922,
+              "status": "Verified",
+              "note": "non-current portion, balance sheet face"
+            },
+            "finance_lease_liabilities": {
+              "value": null,
+              "status": "Pending",
+              "note": "不在资产负债表正面,位于应计费用与其他负债内;租赁附注表未取到"
+            },
+            "cash_and_securities": {
+              "value": 82.449,
+              "status": "Verified"
+            },
+            "net_debt_issued_q": {
+              "value": 0.0,
+              "status": "Verified",
+              "note": "no issuance in Q3"
+            },
+            "noncancelable_commitments": {
+              "value": 454.52,
+              "status": "Verified"
+            },
+            "ytd_9m": {
+              "net_debt_issued": {
+                "value": 24.91,
+                "status": "Verified"
+              },
+              "buybacks": {
+                "value": 0.0,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 85.824,
+                "status": "Verified"
+              },
+              "ocf": {
+                "value": 96.873,
+                "status": "Verified"
+              },
+              "t2a": {
+                "value": 0.29,
+                "status": "Derived",
+                "note": "net debt only"
+              }
+            },
+            "prior_year_q": {
+              "ocf": {
+                "value": 29.999,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 19.374,
+                "status": "Verified"
+              },
+              "t2b_ratio": {
+                "value": 1.5484,
+                "status": "Derived"
+              }
+            },
+            "ttm": {
+              "ocf": {
+                "value": 133.087,
+                "status": "Derived"
+              },
+              "capex_incl_fl": {
+                "value": 107.966,
+                "status": "Derived"
+              },
+              "t2b_ratio": {
+                "value": 1.2327,
+                "status": "Derived"
+              }
+            },
+            "t2c": {
+              "value": 3.302,
+              "status": "Derived",
+              "note": "(uncommenced leases + total debt incl. current portion) / TTM OCF"
+            },
+            "operating_lease_liabilities": {
+              "value": 31.173,
+              "status": "Verified",
+              "note": "balance sheet face: current 2.522 + non-current 28.651"
+            },
+            "current_portion_debt": {
+              "value": 2.747,
+              "status": "Verified",
+              "note": "10-Q Note 8: long-term debt, current, within accrued expenses and other current liabilities (12/31/2025: 0)"
+            },
+            "total_debt": {
+              "value": 83.669,
+              "status": "Verified"
+            },
+            "dividends_paid_q": {
+              "value": 1.361,
+              "status": "Verified",
+              "note": "10-Q Note 3, payments of dividends; nine months 4.060"
+            },
+            "restricted_cash_supplier_escrow": {
+              "value": 10.8,
+              "status": "Verified",
+              "note": "10-Q Note 4: money market funds escrowed under multi-year infrastructure purchase agreements, released 2028-2030; not in cash_and_securities"
+            },
+            "capex_incurred_not_yet_paid_balance": {
+              "value": 21.109,
+              "status": "Verified",
+              "note": "10-Q supplemental, balance at 2026-09-30 (prior year 9.136); not a change figure"
+            },
+            "data_center_ventures_off_balance_sheet": {
+              "status": "Verified",
+              "source": "10-Q Note 5; two ventures (Louisiana, Texas), Meta holds 20% each",
+              "carrying_value": 4.732,
+              "lease_commitments": 18.476,
+              "future_funding_commitments": 3.703,
+              "max_residual_value_guarantees": 41.493,
+              "max_exposure_total": 68.404,
+              "prior_year_end": {
+                "carrying_value": 1.826,
+                "lease_commitments": 12.311,
+                "max_residual_value_guarantees": 28.091,
+                "max_exposure_total": 45.952
+              },
+              "note": "lease commitments may overlap with uncommenced_leases; leases commence 2028 and 2029"
+            },
+            "legal_related_accruals": {
+              "status": "Verified",
+              "source": "10-Q Note 8",
+              "balance_2026_09_30": 19.881,
+              "balance_2025_12_31": 7.317,
+              "increase_ytd": 12.564,
+              "note": "current 11.577 + non-current 8.304; includes the August 2026 multistate attorneys general agreement; accrued, mostly unpaid, so reported OCF is flattered by roughly this amount; adjusted T2b not computed because the Q3-only accrual is not disclosed separately"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon",
+      "group": {
+        "zh": "云厂商 / 电商",
+        "en": "Hyperscaler / E-commerce",
+        "fr": "Hyperscaler / E-commerce"
+      },
+      "primary_metric_type": "CapEx / Operating Cash Flow",
+      "metrics": [
+        {
+          "calendar_period": "2026 Q3",
+          "calendar_end_date": "2026-09-30",
+          "fiscal_period": "Q3 2026",
+          "capex_value": 77.35,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "净现金资本开支(购置 773 亿美元 减 处置/激励 14 亿美元)+ 融资租赁新增 15 亿美元",
+            "en": "Net cash capex ($77.3B purchases less $1.4B proceeds) + $1.5B finance lease additions",
+            "fr": "CapEx net en numéraire (77,3 Md$ d'acquisitions moins 1,4 Md$ de produits) + 1,5 Md$ de nouveaux locations-financements"
+          },
+          "operating_cash_flow": 42.42,
+          "free_cash_flow": -33.46,
+          "debt_lease_commitments": 173.13,
+          "uncommenced_leases": 164.92,
+          "t2b_ratio": 0.5484,
+          "source": {
+            "zh": "2026 年第三季度财报",
+            "en": "Q3 2026 earnings release",
+            "fr": "Communiqué de résultats T3 2026"
+          },
+          "status": "Verified",
+          "derived_fields": [
+            "t2b_ratio",
+            "free_cash_flow"
+          ],
+          "debt_lease_commitments_definition": "long-term debt only (excludes lease liabilities)",
+          "t2_extended": {
+            "capex_cash_net": {
+              "value": 75.878,
+              "status": "Derived",
+              "note": "77.259 purchases less 1.381 proceeds/incentives"
+            },
+            "finance_lease_additions": {
+              "value": 1.472,
+              "status": "Verified"
+            },
+            "capex_incl_fl": {
+              "value": 77.35,
+              "status": "Derived"
+            },
+            "long_term_debt": {
+              "value": 173.125,
+              "status": "Verified"
+            },
+            "finance_lease_liabilities": {
+              "value": 14.495,
+              "status": "Verified",
+              "note": "10-Q 2026-09-30 present value; gross incl. interest 17.955; long-term 12.629; 6/30: 13.451"
+            },
+            "cash_and_securities": {
+              "value": 114.226,
+              "status": "Derived"
+            },
+            "net_debt_issued_q": {
+              "value": 49.475,
+              "status": "Derived"
+            },
+            "unaccrued_capex_9m": {
+              "value": 21.473,
+              "status": "Verified",
+              "note": "PP&E acquired but not yet paid, increase over nine months; not in cash capex"
+            },
+            "ytd_9m": {
+              "net_debt_issued": {
+                "value": 113.425,
+                "status": "Derived"
+              },
+              "finance_lease_additions": {
+                "value": 3.6,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 175.788,
+                "status": "Derived"
+              },
+              "ocf": {
+                "value": 113.841,
+                "status": "Verified"
+              },
+              "t2a": {
+                "value": 0.666,
+                "status": "Derived"
+              }
+            },
+            "prior_year_q": {
+              "ocf": {
+                "value": 35.525,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 35.205,
+                "status": "Derived"
+              },
+              "t2b_ratio": {
+                "value": 1.0091,
+                "status": "Derived"
+              }
+            },
+            "ttm": {
+              "ocf": {
+                "value": 168.3,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 215.2,
+                "status": "Derived"
+              },
+              "t2b_ratio": {
+                "value": 0.7821,
+                "status": "Derived"
+              },
+              "t2a": {
+                "value": 0.607,
+                "status": "Derived"
+              }
+            },
+            "t2c": {
+              "value": 2.009,
+              "status": "Derived"
+            },
+            "total_commitments": {
+              "value": 883.581,
+              "status": "Verified"
+            },
+            "operating_lease_liabilities": {
+              "value": 100.288,
+              "status": "Verified",
+              "note": "10-Q 2026-09-30 present value; gross 121.492"
+            },
+            "t2c_incl_finance_lease_liabilities": {
+              "value": 2.095,
+              "status": "Derived"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "ORCL",
+      "name": "Oracle",
+      "group": {
+        "zh": "云 / 基础设施",
+        "en": "Cloud / Infrastructure",
+        "fr": "Cloud / Infrastructure"
+      },
+      "primary_metric_type": "CapEx / Operating Cash Flow",
+      "metrics": [
+        {
+          "calendar_period": "FY27 Q2",
+          "calendar_end_date": "2026-11-30",
+          "fiscal_period": "FY27 Q2",
+          "capex_value": 30.825,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "现金资本开支 308.25 亿美元；融资租赁新增 14.25 亿（10-Q 半年 29.64 亿减 Q1 15.39 亿），合计 322.5 亿；管理层称数据中心提前交付使支出提前，全年指引 900–950 亿美元不变",
+            "en": "Cash capex $30.825B; finance-lease additions $1.425B (10-Q six months $2.964B less Q1 $1.539B), total $32.25B; management says early data-center delivery pulled spending forward, FY guide $90-95B unchanged",
+            "fr": "CapEx en numéraire 30,825 Md$ ; ajouts en location-financement 1,425 Md$ (10-Q six mois 2,964 Md$ moins T1 1,539 Md$), total 32,25 Md$ ; la direction indique que des livraisons anticipées de centres de données ont avancé les dépenses, prévision annuelle 90-95 Md$ inchangée"
+          },
+          "operating_cash_flow": 6.407,
+          "free_cash_flow": -24.418,
+          "debt_lease_commitments": 134.851,
+          "uncommenced_leases": 263.0,
+          "t2b_ratio": 0.2079,
+          "source": {
+            "zh": "FY27 Q2 财报（8-K，2026-12-14）与 10-Q",
+            "en": "Q2 FY27 earnings release (8-K, 2026-12-14) and 10-Q",
+            "fr": "Communiqué T2 FY27 (8-K, 14/12/2026) et 10-Q"
+          },
+          "status": "Verified",
+          "derived_fields": [
+            "t2b_ratio"
+          ],
+          "debt_lease_commitments_definition": "notes payable and other borrowings, current 9.924 + non-current 124.927; excludes lease liabilities",
+          "aggregate_window_note": "not used in the five-firm calendar-Q3 aggregate; enters the aggregate with the calendar-Q4 roll once MSFT/GOOGL/META/AMZN report",
+          "t2_extended": {
+            "capex_cash": {
+              "value": 30.825,
+              "status": "Verified"
+            },
+            "finance_lease_additions": {
+              "value": 1.425,
+              "status": "Derived",
+              "note": "10-Q: ROU assets obtained for finance leases, six months 2.964 less Q1 1.539"
+            },
+            "long_term_debt": {
+              "value": 134.851,
+              "status": "Verified",
+              "note": "Q1: 125.337"
+            },
+            "cash_and_securities": {
+              "value": 34.738,
+              "status": "Verified"
+            },
+            "customer_prepayments_in_ocf": {
+              "value": 0.504,
+              "status": "Derived",
+              "note": "six-month 11.867 less Q1 11.363"
+            },
+            "equity_issued_q": {
+              "value": 9.877,
+              "status": "Derived",
+              "note": "six-month 29.786 less Q1 19.909; release: 86.2M shares at $116"
+            },
+            "senior_notes_issued_q": {
+              "value": 9.951,
+              "status": "Derived",
+              "note": "six-month total; none in Q1"
+            },
+            "short_term_capex_financing_q": {
+              "value": 3.179,
+              "status": "Derived"
+            },
+            "net_debt_change_q": {
+              "value": 9.508,
+              "status": "Derived",
+              "note": "senior notes 9.951 less repayments 0.443 (balance-sheet change 9.514); excludes short-term capex financing 3.179"
+            },
+            "t2a_q": {
+              "value": 0.6287,
+              "status": "Derived",
+              "note": "(equity 9.877 + net senior debt 9.508) / cash capex 30.825; finance leases and short-term capex financing excluded per core definition"
+            },
+            "t2b_ex_prepay": {
+              "value": 0.1915,
+              "status": "Derived"
+            },
+            "net_cash_outlay_capex": {
+              "value": 25.493,
+              "status": "Verified",
+              "note": "company non-GAAP: capex less short-term financing, customer prepayments and supplier financing; FY27 guide ~70 vs gross capex 90-95"
+            },
+            "rpo": {
+              "value": 638.0,
+              "status": "Verified",
+              "note": "down from 664 at FY27 Q1; +115 YoY"
+            },
+            "revenue": {
+              "value": 22.089,
+              "status": "Verified",
+              "note": "+38%; cloud 14.328 +80%; OCI ~10.0 +146%"
+            },
+            "prior_year_q": {
+              "ocf": {
+                "value": 2.066,
+                "status": "Verified"
+              },
+              "capex_cash": {
+                "value": 12.033,
+                "status": "Verified"
+              },
+              "t2b_ratio": {
+                "value": 0.1717,
+                "status": "Derived"
+              }
+            },
+            "ttm": {
+              "ocf": {
+                "value": 51.281,
+                "status": "Derived",
+                "note": "FY26 Q3 to FY27 Q2, six-quarter table in the release"
+              },
+              "capex_cash": {
+                "value": 94.452,
+                "status": "Derived",
+                "note": "excludes finance lease additions"
+              },
+              "t2b_ratio": {
+                "value": 0.5429,
+                "status": "Derived",
+                "note": "prior TTM (to FY27 Q1) 0.6204"
+              },
+              "t2b_ex_prepay": {
+                "value": 0.4173,
+                "status": "Derived",
+                "note": "removes FY27 H1 prepayments 11.867 only; FY26 H2 prepayments not split"
+              }
+            },
+            "six_quarter_table": {
+              "FY26Q1": {
+                "ocf": 8.14,
+                "capex": 8.502
+              },
+              "FY26Q2": {
+                "ocf": 2.066,
+                "capex": 12.033
+              },
+              "FY26Q3": {
+                "ocf": 7.151,
+                "capex": 18.635
+              },
+              "FY26Q4": {
+                "ocf": 14.62,
+                "capex": 16.493
+              },
+              "FY27Q1": {
+                "ocf": 23.103,
+                "capex": 28.499
+              },
+              "FY27Q2": {
+                "ocf": 6.407,
+                "capex": 30.825
+              }
+            },
+            "pending_10q": [],
+            "operating_lease_additions": {
+              "value": null,
+              "six_months": 13.708,
+              "status": "Verified",
+              "note": "10-Q six months (prior year 6.062); quarterly split not derived"
+            },
+            "capex_incl_fl": {
+              "value": 32.25,
+              "status": "Derived"
+            },
+            "lease_liabilities": {
+              "finance": 10.515,
+              "operating": 42.488,
+              "status": "Verified",
+              "note": "10-Q balance at 2026-11-30 (finance: current 0.826 + non-current 9.689; operating: current 4.693 + non-current 37.795)"
+            },
+            "debt_repaid_q": {
+              "value": 0.443,
+              "status": "Derived",
+              "note": "10-Q six-month repayments 4.645 less Q1 4.202"
+            },
+            "uncommenced_leases": {
+              "value": 263.0,
+              "status": "Verified",
+              "note": "10-Q: substantially all data centers, expected to commence FY27 Q3 to FY29, terms 15-19 years; FY27 Q1: 288"
+            },
+            "t2c": {
+              "value": 7.758,
+              "status": "Derived",
+              "note": "(uncommenced leases 263 + borrowings 134.851) / TTM OCF 51.281; FY27 Q1 8.806. TTM OCF includes customer prepayments, so this flatters T2c"
+            },
+            "purchase_obligations": {
+              "value": 62.196,
+              "status": "Verified",
+              "note": "10-Q: unconditional purchase obligations ≥1 year, primarily long-term component supply for cloud infrastructure, plus data-center power; FY27 rest 9.412, FY28 17.356, FY29 12.785, FY30 7.114, FY31 6.661, FY32 2.242, after 6.626"
+            },
+            "rpo_schedule": {
+              "total": 638.0,
+              "next_12m_pct": 15,
+              "m13_36_pct": 39,
+              "m37_60_pct": 33,
+              "after_pct": 13,
+              "status": "Verified",
+              "note": "FY27 Q1: 664 with 13% in next 12 months; year-ago 523"
+            },
+            "refundable_customer_prepayments": {
+              "value": 13.3,
+              "current": 6.5,
+              "non_current": 6.8,
+              "status": "Verified",
+              "note": "10-Q: liabilities for prepayments refundable under a U.S. rule issued November 2026 restricting certain advanced computing services to customers headquartered in designated locations; Oracle cut RPO for contracts cancelled or no longer expected to be served and is reviewing others during a 90-day grace period. Refund timing not stated. H1 OCF included 11.9 of prepayment inflows.",
+              "zh": "美国 2026 年 11 月发布规则，限制向总部位于特定地区的客户提供部分先进算力服务。Oracle 因此须退还 133 亿美元客户预付款（流动 65 亿、非流动 68 亿），并对已取消或不再预期履行的合同调减 RPO；其余合同在 90 天宽限期内评估。退款时间未披露。上半年 OCF 中含 119 亿预付款流入。",
+              "fr": "Une règle américaine de novembre 2026 restreint certains services de calcul avancé aux clients dont le siège est situé dans des zones désignées. Oracle doit rembourser 13,3 Md$ de prépaiements clients (6,5 Md$ courants, 6,8 Md$ non courants) et a réduit son RPO pour les contrats annulés ou qu'il ne pense plus servir ; les autres contrats sont examinés pendant un délai de grâce de 90 jours. Calendrier des remboursements non publié. L'OCF du S1 inclut 11,9 Md$ d'entrées de prépaiements."
+            },
+            "supplier_credit_agreement": {
+              "commitment": 15.7,
+              "drawn": 0.0,
+              "rate_pct": 5.5,
+              "status": "Verified",
+              "note": "secured delayed-draw term loan from a supplier; nothing outstanding at 2026-11-30"
+            },
+            "atm_program": {
+              "status": "Verified",
+              "note": "fully utilized: 141M shares, net proceeds 19.9"
+            },
+            "pending_note": "all FY27 Q2 10-Q items filled on 2026-12-16"
+          },
+          "source_url_10q": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
+        },
+        {
+          "calendar_period": "FY27 Q1",
+          "calendar_end_date": "2026-08-31",
+          "fiscal_period": "FY27 Q1",
+          "capex_value": 30.04,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "现金资本开支 285 亿美元 + 融资租赁新增 15 亿美元;披露的 OCF(231 亿美元)含 114 亿美元客户预付款",
+            "en": "$28.5B cash capex + $1.5B finance lease additions. Reported OCF ($23.1B) includes $11.4B of customer prepayments",
+            "fr": "CapEx en numéraire 28,5 Md$ + 1,5 Md$ de nouveaux locations-financements. L'OCF publié (23,1 Md$) inclut 11,4 Md$ d'avances clients"
+          },
+          "operating_cash_flow": 23.1,
+          "free_cash_flow": -5.4,
+          "debt_lease_commitments": 125.34,
+          "uncommenced_leases": 288.0,
+          "t2b_ratio": 0.7691,
+          "source": {
+            "zh": "10-Q 2026-08-31",
+            "en": "10-Q 2026-08-31",
+            "fr": "10-Q au 31/08/2026"
+          },
+          "status": "Verified",
+          "derived_fields": [
+            "t2b_ratio",
+            "free_cash_flow"
+          ],
+          "debt_lease_commitments_definition": "long-term debt only (excludes lease liabilities)",
+          "t2_extended": {
+            "capex_cash": {
+              "value": 28.499,
+              "status": "Verified"
+            },
+            "finance_lease_additions": {
+              "value": 1.539,
+              "status": "Verified"
+            },
+            "capex_incl_fl": {
+              "value": 30.038,
+              "status": "Derived"
+            },
+            "long_term_debt": {
+              "value": 125.337,
+              "status": "Verified",
+              "note": "notes payable and other borrowings, current + non-current"
+            },
+            "finance_lease_liabilities": {
+              "value": 9.185,
+              "status": "Verified"
+            },
+            "cash_and_securities": {
+              "value": 37.077,
+              "status": "Verified"
+            },
+            "net_debt_issued_q": {
+              "value": -5.032,
+              "status": "Derived",
+              "note": "repayments 4.202 + short-term capex financing 0.830; no new issuance"
+            },
+            "equity_issued_q": {
+              "value": 19.909,
+              "status": "Verified",
+              "note": "ATM, program fully used"
+            },
+            "customer_prepayments_in_ocf": {
+              "value": 11.363,
+              "status": "Verified"
+            },
+            "unconditional_purchase_obligations": {
+              "value": 34.15,
+              "status": "Verified"
+            },
+            "rpo": {
+              "value": 664.0,
+              "status": "Verified",
+              "recognition_schedule": {
+                "next_12m": 0.13,
+                "month_13_36": 0.37,
+                "month_37_60": 0.34,
+                "after_60m": 0.16
+              }
+            },
+            "prior_year_q": {
+              "ocf": {
+                "value": 8.14,
+                "status": "Verified"
+              },
+              "capex_incl_fl": {
+                "value": 9.624,
+                "status": "Verified"
+              },
+              "t2b_ratio": {
+                "value": 0.8458,
+                "status": "Derived"
+              }
+            },
+            "ttm": {
+              "ocf": {
+                "value": 46.94,
+                "status": "Derived",
+                "note": "FY26 10-K 31.977 + Q1 FY27 23.103 - Q1 FY26 8.140"
+              },
+              "capex_incl_fl": {
+                "value": 75.66,
+                "status": "Derived",
+                "note": "FY26 10-K 55.663 + 28.499 - 8.502; excludes finance lease additions"
+              },
+              "t2b_ratio": {
+                "value": 0.6204,
+                "status": "Derived"
+              },
+              "prior_year_t2b_ratio": {
+                "value": 0.7855,
+                "status": "Derived",
+                "note": "TTM at 2025-08-31: OCF 21.534 / capex 27.414 (Q4 FY26 press release)"
+              }
+            },
+            "t2b_ex_prepay": {
+              "value": 0.3908,
+              "status": "Derived"
+            },
+            "t2a_q": {
+              "value": 0.5465,
+              "status": "Derived",
+              "note": "equity + finance leases - net repayments, over capex incl. finance leases; prepayments excluded"
+            },
+            "t2c": {
+              "value": 8.806,
+              "status": "Derived",
+              "note": "(uncommenced leases + borrowings) / TTM OCF"
+            },
+            "t2c_ex_prepay": {
+              "value": 11.611,
+              "status": "Estimate"
+            },
+            "t2c_ex_q1_prepay": {
+              "value": 11.618,
+              "status": "Derived",
+              "note": "removes only the Q1 FY27 prepayments of 11.363; FY26 included a further 4.6 not removed"
+            },
+            "fy26_10k": {
+              "ocf": {
+                "value": 31.977,
+                "status": "Verified"
+              },
+              "capex": {
+                "value": 55.663,
+                "status": "Verified"
+              },
+              "fcf": {
+                "value": -23.686,
+                "status": "Verified"
+              },
+              "customer_prepayments_in_ocf": {
+                "value": 4.6,
+                "status": "Verified",
+                "note": "10-K MD&A"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "group": {
+        "zh": "供应商 / 定制芯片",
+        "en": "Supplier / Custom Silicon",
+        "fr": "Fournisseur / Silicium sur mesure"
+      },
+      "primary_metric_type": "AI Semiconductor Revenue / Total Revenue",
+      "role": "supplier",
+      "t2_aggregate_member": false,
+      "metrics": [
+        {
+          "calendar_period": "2026 Q4",
+          "calendar_end_date": "2026-11-01",
+          "fiscal_period": "Q4 FY26",
+          "capex_value": 0.945,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "资本开支 9.45 亿美元（OCF 142.89 亿美元 减 FCF 133.44 亿美元）",
+            "en": "Capital expenditures $945 million (OCF 14,289 less FCF 13,344)",
+            "fr": "Dépenses d'investissement de 945 M$ (OCF 14 289 moins FCF 13 344)"
+          },
+          "operating_cash_flow": 14.289,
+          "free_cash_flow": 13.344,
+          "debt_lease_commitments": 57.223,
+          "uncommenced_leases": null,
+          "t2b_ratio": null,
+          "t2b_note": "供给方:OCF ÷ capex 约 15.1 倍,与买方不可比,不进入合计 T2b-1 与 T2b-2",
+          "source": {
+            "zh": "FY26 Q4 财报（8-K Ex. 99.1，2026-12-09）及电话会",
+            "en": "Q4 FY26 earnings release (8-K Ex. 99.1, 2026-12-09) and earnings call",
+            "fr": "Communiqué T4 FY26 (8-K Ex. 99.1, 09/12/2026) et conférence"
+          },
+          "status": "Verified",
+          "debt_lease_commitments_definition": "short-term debt 0 + long-term debt 57.223 (earnings release balance sheet); excludes lease liabilities",
+          "t2_extended": {
+            "capex_cash": {
+              "value": 0.945,
+              "status": "Verified"
+            },
+            "total_revenue": {
+              "value": 35.442,
+              "status": "Verified",
+              "note": "up 97% year over year; Q3 29.59"
+            },
+            "ai_semiconductor_revenue": {
+              "value": 22.3,
+              "status": "Verified",
+              "note": {
+                "zh": "同比增长 245%，环比增长 34%；占营收约 63%；高于上季指引 217 亿美元",
+                "en": "up 245% year over year, 34% sequentially; ~63% of revenue; above the prior guide of 21.7",
+                "fr": "+245 % sur un an, +34 % sur le trimestre ; ~63 % du chiffre d'affaires ; au-dessus de la prévision de 21,7 Md$"
+              }
+            },
+            "operating_cash_flow": {
+              "value": 14.289,
+              "status": "Verified"
+            },
+            "free_cash_flow": {
+              "value": 13.344,
+              "status": "Verified"
+            },
+            "cash_and_equivalents": {
+              "value": 28.624,
+              "status": "Verified"
+            },
+            "debt": {
+              "value": 57.223,
+              "status": "Verified",
+              "note": "short-term debt fully repaid (Q3: 2.252)"
+            },
+            "net_debt_issued_q": {
+              "value": -2.252,
+              "status": "Verified",
+              "note": "payments on debt 2,252; no borrowings"
+            },
+            "dividends_q": {
+              "value": 3.109,
+              "status": "Verified"
+            },
+            "buybacks_q": {
+              "value": 0.0,
+              "status": "Verified",
+              "note": "no program repurchases; 1.843 withheld for taxes on vesting; new 20B authorisation announced"
+            },
+            "fy26_annual": {
+              "revenue": {
+                "value": 106.5,
+                "status": "Verified",
+                "note": "up 67%"
+              },
+              "free_cash_flow": {
+                "value": 45.3,
+                "status": "Verified"
+              }
+            },
+            "ai_revenue_outlook": {
+              "q1_fy27": {
+                "value": 26.0,
+                "status": "Verified",
+                "note": "management guidance, 8-K"
+              },
+              "fy27": {
+                "value": 125.0,
+                "status": "Reported",
+                "note": "raised from ~115 on the call; from call summaries, confirm with transcript"
+              },
+              "fy28": {
+                "value": 230.0,
+                "status": "Verified",
+                "note": "Q3 call outlook, not restated; approximate, not formal guidance"
+              }
+            }
+          }
+        },
+        {
+          "calendar_period": "2026 Q3",
+          "calendar_end_date": "2026-08-02",
+          "fiscal_period": "Q3 FY26",
+          "capex_value": 0.532,
+          "capex_unit": "USD Billion",
+          "capex_definition": {
+            "zh": "资本开支 5.32 亿美元(OCF 141.97 亿美元 减 FCF 136.65 亿美元)",
+            "en": "Capital expenditures $532 million (OCF 14,197 less FCF 13,665)",
+            "fr": "Dépenses d'investissement de 532 M$ (OCF 14 197 moins FCF 13 665)"
+          },
+          "operating_cash_flow": 14.197,
+          "free_cash_flow": 13.665,
+          "debt_lease_commitments": 59.42,
+          "uncommenced_leases": null,
+          "t2b_ratio": null,
+          "t2b_note": "供给方:OCF ÷ capex 约 26.7 倍,与买方不可比,不进入合计 T2b-1 与 T2b-2",
+          "source": {
+            "zh": "FY26 Q3 财报(8-K Ex. 99.1,2026-09-02)及电话会",
+            "en": "Q3 FY26 earnings release (8-K Ex. 99.1, 2026-09-02) and earnings call",
+            "fr": "Communiqué T3 FY26 (8-K Ex. 99.1, 02/09/2026) et conférence"
+          },
+          "status": "Verified",
+          "debt_lease_commitments_definition": "short-term debt 2.252 + long-term debt 57.167 (earnings release balance sheet); excludes lease liabilities",
+          "t2_extended": {
+            "capex_cash": {
+              "value": 0.532,
+              "status": "Verified"
+            },
+            "total_revenue": {
+              "value": 29.59,
+              "status": "Verified",
+              "note": "up 86% year over year"
+            },
+            "ai_semiconductor_revenue": {
+              "value": 16.7,
+              "status": "Verified",
+              "note": {
+                "zh": "同比增长 221%,环比增长 54%;占营收 56%",
+                "en": "up 221% year over year, 54% sequentially; 56% of revenue",
+                "fr": "+221 % sur un an, +54 % sur le trimestre ; 56 % du chiffre d'affaires"
+              }
+            },
+            "operating_cash_flow": {
+              "value": 14.197,
+              "status": "Verified"
+            },
+            "free_cash_flow": {
+              "value": 13.665,
+              "status": "Verified"
+            },
+            "cash_and_equivalents": {
+              "value": 23.975,
+              "status": "Verified"
+            },
+            "debt_and_lease_liabilities": {
+              "value": 59.419,
+              "status": "Verified",
+              "note": "debt only; the earlier 71.5 could not be reconciled to the release balance sheet and is not used"
+            },
+            "ai_revenue_outlook": {
+              "q4_fy26": {
+                "value": 21.7,
+                "status": "Verified",
+                "note": "management guidance"
+              },
+              "fy26": {
+                "value": 58.0,
+                "status": "Verified",
+                "note": "management, up 186%"
+              },
+              "fy27": {
+                "value": 115.0,
+                "status": "Verified",
+                "note": "management outlook, approximate, not formal guidance"
+              },
+              "fy28": {
+                "value": 230.0,
+                "status": "Verified",
+                "note": "management outlook, approximate, not formal guidance"
+              }
+            },
+            "net_debt_issued_q": {
+              "value": -5.628,
+              "status": "Verified",
+              "note": "payments on debt 5,628; no borrowings in Q3"
+            },
+            "dividends_q": {
+              "value": 3.103,
+              "status": "Verified"
+            },
+            "buybacks_q": {
+              "value": 0.0,
+              "status": "Verified",
+              "note": "nine-month repurchases 8.450"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "supplier_side": {
+    "NVDA": {
+      "period_label": {
+        "zh": "FY27 Q3（截至 2026-10-25）",
+        "en": "Q3 FY27 (ended 2026-10-25)",
+        "fr": "T3 FY27 (clos le 25/10/2026)"
+      },
+      "revenue": 115.8,
+      "data_center_revenue": 107.6,
+      "dc_hyperscale_customers": 60.1,
+      "dc_ai_cloud_industrial_enterprise": 47.5,
+      "q4_revenue_guidance": 130.0,
+      "shareholder_returns_q": 28.1,
+      "supply_and_capacity_commitments": 390.0,
+      "supply_and_capacity_commitments_status": "Reported",
+      "openai_lease_guarantee_cap": 105.0,
+      "openai_lease_max_gross_exposure": 108.5,
+      "ai_cloud_agreements": null,
+      "status": "Verified",
+      "verification_note": "revenue, DC, guidance, returns from the 2026-11-17 press release (Verified); DC customer split from CFO commentary via secondary source; 390 commitments from secondary reporting (Reported) - confirm both in the Q3 10-Q; OpenAI guarantee fields carried from Q2 10-Q, recheck",
+      "note": {
+        "zh": "营收 1,158 亿美元（同比 +103%），数据中心 1,076 亿美元（+110%）；其中 hyperscale 客户 601 亿美元（+71%），AI 云/工业/企业客户 475 亿美元（+195%）。供给与产能承诺由 2,790 亿升至约 3,900 亿美元，主要是长约内存采购。Q4 指引 1,300 亿美元（含额外一周）。",
+        "en": "Revenue $115.8B (+103% YoY), Data Center $107.6B (+110%): hyperscale customers $60.1B (+71%), AI cloud/industrial/enterprise $47.5B (+195%). Supply and capacity commitments rose from $279B to ~$390B, mainly long-term memory purchases. Q4 guide $130B (includes an extra week).",
+        "fr": "Chiffre d'affaires 115,8 Md$ (+103 %), Data Center 107,6 Md$ (+110 %) : hyperscalers 60,1 Md$ (+71 %), cloud IA/industrie/entreprises 47,5 Md$ (+195 %). Engagements d'approvisionnement et de capacité passés de 279 à ~390 Md$, surtout des achats de mémoire à long terme. Prévision T4 : 130 Md$ (semaine supplémentaire incluse)."
+      },
+      "history": [
+        {
+          "period_label": "Q2 FY27 (ended 2026-07-26)",
+          "supply_and_capacity_commitments": 279.0,
+          "ai_cloud_agreements": 36.0,
+          "openai_lease_guarantee_cap": 105.0,
+          "status": "Verified",
+          "openai_lease_max_gross_exposure": 108.5,
+          "note": {
+            "zh": "担保仅在 OpenAI 相关租赁启动后生效(预计自 FY2029 起);上一季度供给与产能承诺为 1,190 亿美元。",
+            "en": "Guarantee takes effect only when the OpenAI-related leases commence (expected from FY2029); supply and capacity commitments were 119.0 in the prior quarter",
+            "fr": "La garantie ne prend effet qu'au démarrage des baux liés à OpenAI (attendu à partir de l'exercice 2029) ; les engagements d'approvisionnement et de capacité étaient de 119,0 Md$ le trimestre précédent."
+          }
+        }
+      ]
+    }
+  },
+  "research_log": [
+    {
+      "date": "2026-11-04",
+      "title": {
+        "zh": "T2 模型量化系统上线：现金回血率跌破 100% 触发恶化状态",
+        "en": "T2 quantitative model goes live: cash recovery rate falls below 100% and triggers the Deteriorating state",
+        "fr": "Mise en service du modèle quantitatif T2 : le taux de recouvrement de trésorerie passe sous 100 % et déclenche l'état « Détérioration »"
+      },
+      "hypothesis": {
+        "zh": "云厂商与平台巨头通过加速扩张资本开支与表外租赁承诺,已导致聚合 T2b 降至 0.82,现金流对资本开支支撑失效。",
+        "en": "Cloud and platform giants, by accelerating capex and off-balance-sheet lease commitments, have pushed aggregate T2b down to 0.82; operating cash flow no longer supports capex.",
+        "fr": "En accélérant leurs investissements et leurs engagements de location hors bilan, les géants du cloud et des plateformes ont fait chuter le T2b agrégé à 0,82 ; le flux de trésorerie opérationnel ne soutient plus le CapEx."
+      },
+      "evidence": {
+        "zh": "5 家中 4 家(GOOGL、META、AMZN、ORCL)T2b 低于 100%,占合计 CapEx 约 81.24%;去年同期仅 ORCL 一家,占约 7.8%。",
+        "en": "4 of 5 firms (GOOGL, META, AMZN, ORCL) have T2b below 100%, representing about 81.24% of total capex; a year earlier only ORCL was below, at about 7.8%.",
+        "fr": "4 entreprises sur 5 (GOOGL, META, AMZN, ORCL) ont un T2b inférieur à 100 %, soit environ 81,24 % du CapEx total ; un an plus tôt, seule ORCL l'était, pour environ 7,8 %."
+      },
+      "conflicting_signals": {
+        "zh": "微软(MSFT)凭借 1.28 的 T2b 依然维持现金流安全垫,尚未进入公共债务市场。",
+        "en": "Microsoft (MSFT) still keeps a cash-flow cushion with a T2b of 1.28 and has not tapped the public debt market.",
+        "fr": "Microsoft (MSFT) conserve un coussin de trésorerie avec un T2b de 1,28 et n'a pas fait appel au marché de la dette publique."
+      },
+      "invalidation_trigger": {
+        "zh": "T2a 连续 2 个季度低于 25%,且合计 T2b-1 回升至 100% 以上并不再同比下降,则解除恶化警报;T2b-2 降至 1 家以内只作风险广度的确认,不能单独证明恢复。40% 是 T2a 的观察线,不是解除线。",
+        "en": "The Deteriorating alert is lifted if T2a stays below 25% for 2 consecutive quarters AND aggregate T2b-1 returns above 100% and stops falling year over year. T2b-2 falling to 1 firm or fewer only confirms risk breadth and cannot on its own prove recovery. 40% is the T2a observation line, not a release line.",
+        "fr": "L'alerte « Détérioration » est levée si le T2a reste sous 25 % pendant 2 trimestres consécutifs ET que le T2b-1 agrégé repasse au-dessus de 100 % sans baisse annuelle. Un T2b-2 ramené à 1 entreprise ou moins confirme seulement l'ampleur du risque et ne prouve pas à lui seul le redressement. 40 % est la ligne d'observation du T2a, pas une ligne de levée."
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "status": "published",
+      "phase": "Late Expansion",
+      "confidence": "phase 60/100 (provisional, not a statistical probability); T2 data-state 85/100",
+      "title": {
+        "zh": "12 月阶段判断：扩张后期，压力先出现在最弱的借款方",
+        "en": "December assessment: Late Expansion, with stress appearing first at the weakest borrower",
+        "fr": "Évaluation de décembre : fin d'expansion, la tension apparaît d'abord chez l'emprunteur le plus fragile"
+      },
+      "hypothesis": {
+        "zh": "需求端仍在加速（NVDA 数据中心 +110%，AVGO AI 芯片 +245% 并上调 FY27 指引），但买方现金覆盖已低于 100%，融资压力率先在 Oracle 的信用定价中体现。资本周期处于扩张后期，尚未进入全面的压力/产能过剩阶段。",
+        "en": "Demand is still accelerating (NVDA Data Center +110%, AVGO AI semis +245% with a raised FY27 outlook), but buyer-side cash coverage is below 100% and financing strain shows up first in Oracle's credit pricing. The cycle is in Late Expansion, not yet in broad Stress / Overcapacity.",
+        "fr": "La demande accélère encore (Data Center NVDA +110 %, semi-conducteurs IA AVGO +245 % avec perspectives FY27 relevées), mais la couverture du CapEx par la trésorerie des acheteurs est sous 100 % et la tension de financement apparaît d'abord dans le prix du crédit d'Oracle. Le cycle est en fin d'expansion, pas encore en tension généralisée / surcapacité."
+      },
+      "evidence": {
+        "zh": "聚合 T2b-1 仍为 0.82（Q3 数据未变）；Oracle 5 年 CDS 于 12 月 4 日创纪录 384.87bp（2025 年中约 35bp），2031 年债券收益率 8.47%；有媒体报道 OpenAI 11 月末年化收入约 500 亿美元，低于其自身目标约 20%（单一来源，未经公司确认）。NVDA 供给承诺升至约 3,900 亿美元，说明上游仍在按扩张预期锁定产能。 标准化口径（剔除 Oracle 客户预付款与 Meta 未支付法律计提）下，聚合 TTM T2b-1 约为 97.5%，报告口径为 100.8%。",
+        "en": "Aggregate T2b-1 still 0.82 (Q3 data unchanged); Oracle 5Y CDS hit a record 384.87bp on 4 Dec (~35bp in mid-2025) with the 2031 bond at 8.47%; a media report puts OpenAI's end-November annualised revenue near $50B, ~20% below its own target (single source, not company-confirmed). NVDA supply commitments rose to ~$390B, so upstream is still locking in capacity on expansion assumptions. On a normalized basis (ex Oracle customer prepayments and Meta unpaid legal accruals) aggregate TTM T2b-1 is ~97.5%, versus 100.8% reported.",
+        "fr": "T2b-1 agrégé toujours à 0,82 (données T3 inchangées) ; CDS 5 ans d'Oracle au record de 384,87 pb le 4 décembre (~35 pb mi-2025), obligation 2031 à 8,47 % ; selon un article de presse, le revenu annualisé d'OpenAI fin novembre serait proche de 50 Md$, ~20 % sous son propre objectif (source unique, non confirmée). Les engagements d'approvisionnement de NVDA atteignent ~390 Md$ : l'amont continue de réserver des capacités sur une hypothèse d'expansion. En base normalisée (hors avances clients d'Oracle et provisions juridiques non payées de Meta), le T2b-1 TTM agrégé est d'environ 97,5 %, contre 100,8 % en base publiée."
+      },
+      "conflicting_signals": {
+        "zh": "Microsoft Azure 增速加快至 48%，商业 RPO 6,770 亿美元（+73%），T2b 1.28 且无新增发债；信用压力尚未扩散到其余四家 hyperscaler；供应商营收和指引仍在上修。",
+        "en": "Microsoft Azure accelerated to 48% with commercial RPO of $677B (+73%), T2b of 1.28 and no new debt; credit stress has not spread to the other four hyperscalers; supplier revenue and guidance are still being revised up.",
+        "fr": "Azure accélère à 48 %, RPO commercial de 677 Md$ (+73 %), T2b de 1,28 et aucune nouvelle dette ; la tension de crédit ne s'est pas étendue aux quatre autres hyperscalers ; revenus et prévisions des fournisseurs encore révisés à la hausse."
+      },
+      "invalidation_trigger": {
+        "zh": "升级为 Level 3「压力/产能过剩」需三条证据链中至少两条成立：(1) 现金恶化：聚合 TTM T2b 低于 90% 且非单季异常；(2) 信用传导：多家核心融资主体利差明显走阔，或 AI 项目融资持续受阻（HY 利差 +100bp 只作广义信用警报）；(3) 需求恶化：主要 hyperscaler 因需求不足削减投资，或项目取消/延期明显增加。Oracle 的信用压力属于个体借款方信号，不能单独确认系统性压力。恢复须同时满足：TTM T2b 回到 100% 以上且连续两季不再同比恶化、T2a 下降、核心主体信用压力缓解、AI 收入与产能利用率足以支撑现有投资；Oracle CDS 回落本身不是充分条件。（阈值暂定，待 2019–2026 历史回测）",
+        "en": "Escalation to Level 3 Stress / Overcapacity needs at least two of three evidence chains: (1) cash deterioration: aggregate TTM T2b below 90%, not a single-quarter anomaly; (2) credit contagion: spreads widen materially at several core financing entities, or AI project financing is persistently blocked (HY OAS +100bp is a broad-market alert only); (3) demand deterioration: a major hyperscaler cuts investment citing demand, or project cancellations/delays rise materially. Oracle's credit stress is a borrower-specific signal and cannot by itself confirm systemic stress. Recovery requires all of: TTM T2b back above 100% with no YoY deterioration for two quarters, falling T2a, easing credit stress at core entities, and AI revenue and utilisation that support existing investment; a lower Oracle CDS alone is not sufficient. (Thresholds provisional, pending 2019-2026 backtest.)",
+        "fr": "Le passage au niveau 3 Tension / Surcapacité exige au moins deux des trois chaînes de preuves : (1) détérioration de trésorerie : T2b TTM agrégé sous 90 %, hors anomalie d'un seul trimestre ; (2) contagion du crédit : écarts nettement plus larges chez plusieurs grands emprunteurs, ou financement de projets IA durablement bloqué (+100 pb sur l'écart HY = simple alerte de marché) ; (3) détérioration de la demande : un grand hyperscaler réduit ses investissements faute de demande, ou les annulations/reports de projets augmentent nettement. La tension de crédit d'Oracle est un signal propre à cet emprunteur et ne confirme pas seule un stress systémique. Le redressement exige à la fois : T2b TTM au-dessus de 100 % sans dégradation annuelle sur deux trimestres, T2a en baisse, détente du crédit chez les grands emprunteurs, revenus IA et taux d'utilisation suffisants pour l'investissement engagé ; une baisse du CDS d'Oracle ne suffit pas. (Seuils provisoires, en attente de backtest 2019-2026.)"
+      },
+      "revision_reason": {
+        "zh": "首次将 T2「恶化」状态映射到四阶段模型；加入信用（指标 7）与商业化（指标 8）证据。",
+        "en": "First mapping of the T2 'Deteriorating' state onto the four-phase model; adds credit (indicator 7) and monetization (indicator 8) evidence.",
+        "fr": "Première correspondance entre l'état T2 « Détérioration » et le modèle à quatre phases ; ajout des signaux de crédit (indicateur 7) et de monétisation (indicateur 8)."
+      },
+      "revision_history": [
+        {
+          "date": "2026-12-14",
+          "version": "draft v1",
+          "invalidation_trigger": {
+            "zh": "满足以下任意两条则升级为「压力/产能过剩」：(a) Q4 2026 数据中聚合 TTM T2b-1 低于 0.90；(b) 信用压力扩散：HY 利差（BAMLH0A0HYM2）较 12 月水平扩大 100bp 以上，或任一投资级 hyperscaler 的 5 年 CDS 明显走阔；(c) 任一 hyperscaler 以需求而非供给为由下调 2027 年 capex 指引。若 Oracle 恢复资本市场融资、CDS 回落到 250bp 以下且 T2a 回落，则回到「扩张」评估。（阈值为暂定，待历史回测校准）",
+            "en": "Upgrade to Stress / Overcapacity if any two hold: (a) aggregate TTM T2b-1 below 0.90 on Q4 2026 data; (b) credit stress spreads: HY OAS (BAMLH0A0HYM2) widens 100bp+ from its December level, or an investment-grade hyperscaler's 5Y CDS widens materially; (c) a hyperscaler cuts 2027 capex guidance citing demand rather than supply. Revert towards Expansion if Oracle regains market funding, its CDS falls below 250bp and T2a declines. (Thresholds provisional, pending historical backtest.)",
+            "fr": "Passage en Tension / Surcapacité si deux conditions sont réunies : (a) T2b-1 TTM agrégé sous 0,90 sur les données T4 2026 ; (b) diffusion du stress de crédit : écart HY (BAMLH0A0HYM2) +100 pb par rapport à décembre, ou CDS 5 ans d'un hyperscaler noté investment grade en nette hausse ; (c) un hyperscaler réduit sa prévision de CapEx 2027 en invoquant la demande et non l'offre. Retour vers Expansion si Oracle retrouve l'accès au marché, que son CDS repasse sous 250 pb et que le T2a baisse. (Seuils provisoires, en attente de backtest historique.)"
+          },
+          "replaced_because": "external review: separate borrower-specific vs systemic stress; three-level alert framework; recovery needs all conditions; dual reported/normalized basis"
+        }
+      ],
+      "alert_level": 1,
+      "addenda": [
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "Oracle FY27 Q2（截至 11 月 30 日）：OCF 64 亿美元，现金 capex 308 亿美元，自由现金流 −244 亿美元；单季 T2b 0.21，TTM T2b 由 0.62 降至 0.54（剔除上半年预付款后 0.42）。RPO 由 6,640 亿降至 6,380 亿美元，为首次环比下降。Q2 发行约 100 亿美元股票和 100 亿美元优先票据，似已用完 10 月 Investor Day 设定的 FY27–FY30 新增融资上限；此后计划依靠约 1,100 亿美元的客户预付、客户自带硬件与供应商融资。阶段判断不变：这些仍属个体借款方信号，但融资风险正向 Oracle 的客户和供应商转移，需跟踪是否形成传导。",
+            "en": "Oracle FY27 Q2 (to 30 Nov): OCF $6.4B, cash capex $30.8B, FCF -$24.4B; quarterly T2b 0.21, TTM T2b down from 0.62 to 0.54 (0.42 ex H1 prepayments). RPO fell from $664B to $638B, the first sequential decline. Q2 issuance of ~$10B equity and $10B senior notes appears to use the full FY27-FY30 cap set at the October Investor Day; funding now relies on ~$110B of customer prepayments, customer-provided hardware and vendor financing. Phase unchanged: still a borrower-specific signal, but financing risk is moving onto Oracle's customers and suppliers - watch for transmission.",
+            "fr": "Oracle T2 FY27 (au 30 nov.) : OCF 6,4 Md$, CapEx en numéraire 30,8 Md$, FCF −24,4 Md$ ; T2b trimestriel 0,21, T2b TTM de 0,62 à 0,54 (0,42 hors avances du S1). Le RPO recule de 664 à 638 Md$, première baisse séquentielle. L'émission d'environ 10 Md$ d'actions et 10 Md$ d'obligations au T2 semble épuiser le plafond FY27-FY30 fixé à l'Investor Day d'octobre ; le financement repose désormais sur ~110 Md$ d'avances clients, de matériel fourni par les clients et de financement fournisseurs. Phase inchangée : signal propre à l'emprunteur, mais le risque de financement glisse vers les clients et fournisseurs d'Oracle — surveiller la transmission."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "历史回测（2019–2026，现金口径）：个体 TTM 连续两季低于 0.90 的区间只有 Amazon 2021Q4–2023Q1（最低 0.54，对应仓储产能过度扩张）和当前的 Oracle，期间无误报；Meta 2022 年未触发，因为其压力在利润与估值，而非融资能力。聚合季度 T2b 在样本中首次跌破 1.0 是 2026Q3（0.86）；聚合 TTM 由 2024Q1 的 2.51 降至 1.047。规则修订为 v2：Level 2 以聚合 TTM 严格低于 1.000 为核心门槛，「连续下降」只作趋势说明。可验证判断：若日历 Q4 与 Q3 相近，聚合 TTM 约为 0.91–0.94，将在 2027 年 1–2 月财报季进入 Level 2。",
+            "en": "Backtest (2019-2026, cash basis): the only firm-level spells of TTM below 0.90 for two quarters are Amazon 2021Q4-2023Q1 (low 0.54, the fulfillment overbuild) and Oracle now, with no false positives; Meta in 2022 did not trigger because its stress was in profits and valuation, not financing capacity. The quarterly aggregate T2b first fell below 1.0 in 2026Q3 (0.86); aggregate TTM fell from 2.51 in 2024Q1 to 1.047. Rules revised to v2: Level 2's core threshold is aggregate TTM strictly below 1.000; 'declining' is trend context only. Testable call: if calendar Q4 resembles Q3, aggregate TTM lands near 0.91-0.94 and enters Level 2 in the January-February 2027 reporting season.",
+            "fr": "Backtest (2019-2026, base trésorerie) : les seuls épisodes individuels de T2b TTM sous 0,90 pendant deux trimestres sont Amazon 2021T4-2023T1 (plus bas 0,54, surinvestissement logistique) et Oracle actuellement, sans faux positif ; Meta en 2022 n'a pas déclenché, sa tension portant sur les bénéfices et la valorisation, pas sur la capacité de financement. Le T2b agrégé trimestriel passe pour la première fois sous 1,0 en 2026T3 (0,86) ; le TTM agrégé recule de 2,51 (2024T1) à 1,047. Règles révisées (v2) : seuil central du niveau 2 = TTM agrégé strictement inférieur à 1,000 ; la « baisse continue » n'est qu'une indication de tendance. Prévision vérifiable : si le T4 calendaire ressemble au T3, le TTM agrégé se situera vers 0,91-0,94 et passera au niveau 2 lors des publications de janvier-février 2027."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "T2a 回测（修复漏记后）：TTM 含股权 T2a 在 2020Q3 单季触及 0.407，系低息环境下的机会性发债（当时 TTM T2b 约 2.6）；2022–2025 年在 −0.06 至 0.24 之间。规则 v2.2：40% 观察线需连续两季。当前 2026Q1–Q3 为 0.41、0.52、0.57，自 2026Q2 起越过观察线。过去 12 个月外部融资约 3,945 亿美元，而经营现金流仍比现金 capex 多约 327 亿美元，融资跑在现金缺口之前，与提前储备资金的解释一致（待用现金余额核实）。",
+            "en": "T2a backtest (after the data fix): TTM T2a incl. equity touched 0.407 in a single quarter, 2020Q3, from opportunistic low-rate issuance (TTM T2b ~2.6 at the time); 2022-2025 ranged from -0.06 to 0.24. Rules v2.2: the 40% observation line requires two consecutive quarters. 2026Q1-Q3 read 0.41, 0.52, 0.57, so the line has been crossed since 2026Q2. Over the past twelve months external financing was ~$394.5B while operating cash flow still exceeded cash capex by ~$32.7B: financing is running ahead of the cash gap, consistent with pre-funding (to be checked against cash balances).",
+            "fr": "Backtest T2a (après correction des données) : le T2a TTM fonds propres inclus n'a atteint 0,407 qu'un seul trimestre, 2020T3, du fait d'émissions opportunistes à taux bas (T2b TTM ~2,6 alors) ; 2022-2025 entre −0,06 et 0,24. Règles v2.2 : la ligne d'observation de 40 % exige deux trimestres consécutifs. 2026T1-T3 : 0,41, 0,52, 0,57, ligne franchie depuis 2026T2. Sur douze mois, financement externe d'environ 394,5 Md$ alors que le flux opérationnel dépasse encore le CapEx en numéraire d'environ 32,7 Md$ : le financement devance le besoin, cohérent avec un préfinancement (à vérifier sur les soldes de trésorerie)."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "现金余额核对（现金及等价物 + 短期投资，过去 12 个月）：五家外部融资约 3,945 亿美元，现金余额增加约 2,132 亿（留存 54%），股东回报约 699 亿，其他流出约 1,441 亿。① 留存集中在 Alphabet：其现金增加约 1,666 亿，占五家合计 78%；剔除 Alphabet，2,360 亿融资只留下约 466 亿（20%）。② 只看 2026Q3 一个季度，五家现金余额基本不变（约 −11 亿），当季约 973 亿外部融资已全部用掉，上半年建起的缓冲不再增加。③ 其他流出自 2026 年起放大：Amazon 每季约 −150 至 −220 亿（2025 年接近 0），Microsoft 约 −100 至 −160 亿。去向（并购、对外投资、长期证券、租赁本金）尚未拆分，暂不归因于 AI 实验室投资。Alphabet 2026Q2 另有约 +510 亿未解释流入，可能是长期证券转入短期；若属实，其留存比例被高估。扣除仍在账上的部分，已消耗的外部融资约占 capex 的 26%，报告口径 T2a 为 57%。结论：提前储备只部分成立；Level 1 与 T2a 观察状态不变。下一步按科目拆分其他流出。",
+            "en": "Cash-balance reconciliation (cash & equivalents + short-term investments, trailing twelve months): the five firms raised ~$394.5B externally; cash balances rose ~$213.2B (54% retained); shareholder returns ~$69.9B; other outflows ~$144.1B. (1) Retention is concentrated in Alphabet, whose cash rose ~$166.6B, 78% of the total; ex-Alphabet, $236.0B of financing left only ~$46.6B in cash (20%). (2) In 2026Q3 alone, combined cash was flat (about −$1.1B): the ~$97.3B raised that quarter was all spent, so the buffer built in H1 stopped growing. (3) Other outflows widened from 2026: Amazon ~−$15B to −$22B per quarter (near zero in 2025), Microsoft ~−$10B to −$16B. Their destination (acquisitions, investments, long-term securities, lease principal) is not yet decomposed and is not attributed to AI-lab investments. Alphabet also shows an unexplained ~+$50.9B inflow in 2026Q2, possibly long-term securities moved to current; if so its retention is overstated. Net of what still sits in cash, consumed external financing is ~26% of capex versus a reported T2a of 57%. Conclusion: pre-funding holds only in part; Level 1 and the T2a observation status are unchanged. Next: decompose other outflows by line item.",
+            "fr": "Rapprochement des soldes de trésorerie (trésorerie et équivalents + placements à court terme, douze mois glissants) : les cinq sociétés ont levé ~394,5 Md$ ; la trésorerie a augmenté de ~213,2 Md$ (54 % conservés) ; retours aux actionnaires ~69,9 Md$ ; autres sorties ~144,1 Md$. (1) La rétention est concentrée chez Alphabet, dont la trésorerie a crû de ~166,6 Md$, 78 % du total ; hors Alphabet, 236,0 Md$ de financement n'ont laissé que ~46,6 Md$ (20 %). (2) Sur le seul 2026T3, la trésorerie cumulée est stable (environ −1,1 Md$) : les ~97,3 Md$ levés ce trimestre ont été entièrement dépensés, le coussin constitué au S1 ne grossit plus. (3) Les autres sorties s'élargissent depuis 2026 : Amazon ~−15 à −22 Md$ par trimestre (quasi nul en 2025), Microsoft ~−10 à −16 Md$. Leur destination (acquisitions, investissements, titres à long terme, principal des locations) n'est pas encore décomposée et n'est pas attribuée aux laboratoires d'IA. Alphabet présente aussi une entrée inexpliquée de ~+50,9 Md$ en 2026T2, peut-être un reclassement de titres à long terme ; le cas échéant, sa rétention est surestimée. Net de ce qui reste en caisse, le financement externe consommé représente ~26 % du CapEx contre un T2a publié de 57 %. Conclusion : le préfinancement ne tient qu'en partie ; niveau 1 et statut d'observation T2a inchangés. Prochaine étape : décomposer les autres sorties par poste."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "新增辅助指标 T2a-Net（净消耗外部融资 ÷ CapEx，按公司计算后加总，不单独触发预警）：2026Q3 为 23%，2025 年各季为 3%–11%。外部资金实际支付 capex 的区间为 11%–23%。早先记录的 26% 把公司之间相互抵消，改按公司口径后为 23%。其他流出 1,441 亿的拆分：长期投资 −767 亿，其他融资项 −540 亿，未解释残差 −133 亿。Amazon 的流出主要在“并购、非上市投资及其他”这一行（过去 12 个月约 638 亿，2026 年开始出现），具体构成尚待查阅 10-Q 附注；Microsoft 的现金下降主要是短期投资转为长期投资；Alphabet 约 508 亿长期证券转入短期，证实其现金增加中有一部分是资产搬家。按总流动性口径，T2a-Net 约 29%。",
+            "en": "New auxiliary indicator T2a-Net (net external financing absorbed ÷ capex, computed per firm then summed; no standalone trigger): 23% in 2026Q3 versus 3%-11% across 2025. Capex actually paid by external money: 11%-23%. The 26% recorded earlier netted firms against each other; on the per-firm basis it is 23%. The $144.1B of other outflows split into long-term investing −$76.7B, other financing items −$54.0B and an unexplained residual −$13.3B. Amazon's outflow sits mainly in its 'acquisitions, non-marketable investments and other' line (~$63.8B over twelve months, appearing from 2026); its composition still has to be read from the 10-Q notes. Microsoft's cash decline is mostly short-term investments moved into long-term ones. Alphabet moved ~$50.8B of long-term securities into short-term, confirming that part of its cash build is a reshuffle. On a total-liquidity basis T2a-Net is ~29%.",
+            "fr": "Nouvel indicateur auxiliaire T2a-Net (financement externe net absorbé ÷ CapEx, calculé par société puis additionné ; aucun déclenchement autonome) : 23 % en 2026T3 contre 3 %-11 % sur 2025. CapEx effectivement payé par l'argent externe : 11 %-23 %. Le chiffre de 26 % noté plus tôt compensait les sociétés entre elles ; par société, il est de 23 %. Les 144,1 Md$ d'autres sorties se répartissent en investissements à long terme −76,7 Md$, autres postes de financement −54,0 Md$ et un résidu inexpliqué −13,3 Md$. La sortie d'Amazon se trouve surtout dans la ligne « acquisitions, investissements non cotés et autres » (~63,8 Md$ sur douze mois, apparue en 2026), dont la composition reste à lire dans les notes du 10-Q. La baisse de trésorerie de Microsoft est surtout un transfert de placements à court terme vers le long terme. Alphabet a transféré ~50,8 Md$ de titres à long terme vers le court terme, ce qui confirme qu'une partie de sa hausse de trésorerie est un simple reclassement. Sur une base de liquidité totale, le T2a-Net est d'environ 29 %."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "更正：上一条记录称 Alphabet 约 508 亿是“长期证券转入短期”并已证实，这个说法下得过早。诊断显示 Alphabet 的有价证券买卖记在同一行，且大多列为流动资产。这 508 亿是短期投资余额中无法用当期现金流解释的增加，可能来自估值上升、某项投资的重分类，或抵消了尚未打标签的投资流出（2026 年前 9 个月约有 340 亿投资流出未打标签）。“不应算作留存融资”的判断和约 29% 的读数不变，原因待核实。另：Microsoft 2026 年 7–9 月有 129 亿“其他投资活动”流出，具体去向 XBRL 没有披露。",
+            "en": "Correction: the previous addendum called Alphabet's ~$50.8B a confirmed long-term-to-short-term securities move; that was premature. Diagnostics show Alphabet books marketable-securities purchases and sales on one line, mostly as current assets. The $50.8B is an increase in the short-term balance not explained by cash flows in the period: possibly valuation gains, a reclassification of an investment, or an offset to untagged investing outflows (about $34B of investing outflows in the first nine months of 2026 are untagged). The judgement that it should not count as retained financing, and the ~29% reading, are unchanged; the cause remains to be verified. Also: Microsoft shows a $12.9B 'other investing activities' outflow in July-September 2026, with no detail in XBRL.",
+            "fr": "Correction : le complément précédent présentait les ~50,8 Md$ d'Alphabet comme un transfert confirmé de titres à long terme vers le court terme ; c'était prématuré. Le diagnostic montre qu'Alphabet comptabilise achats et ventes de titres négociables sur une seule ligne, essentiellement en actifs courants. Les 50,8 Md$ sont une hausse du solde à court terme non expliquée par les flux de la période : plus-values, reclassement d'un investissement, ou compensation de sorties d'investissement non étiquetées (environ 34 Md$ sur les neuf premiers mois de 2026). Le jugement selon lequel ce montant ne compte pas comme financement conservé, et la lecture d'environ 29 %, sont inchangés ; la cause reste à vérifier. Par ailleurs, Microsoft affiche une sortie de 12,9 Md$ en « autres activités d'investissement » en juillet-septembre 2026, sans détail dans le XBRL."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "投资活动拆分（PR #9）：① 已识别的并购、战略投资和“其他投资活动”流出过去 12 个月约 1,170 亿美元，约占 capex 的 17%，一年前约 126 亿；加上 Alphabet 未打标签的 343 亿约 1,510 亿。其中 Amazon 638 亿（并购及非上市投资一行），Microsoft 266 亿（其他投资活动），Alphabet 245 亿（其他投资）。这部分不计入 capex，T2b 看不到。② Microsoft 10-Q 显示对 OpenAI 的出资累计 120 亿（承诺 130 亿），解释不了 266 亿的流出，来源待查。③ Alphabet 短期投资余额比证券买卖能解释的多出约 844 亿，主要在 2026Q2，属于非现金增加，不是留存的融资；剔除后 T2a-Net 约 34%（报告口径 23%）。④ Meta 的其他融资项主要是员工股票代扣税（170 亿）。结论：外部融资在支付 capex 之外，还在支持规模快速上升的并购和战略投资；Level 1 不变。",
+            "en": "Investing-side breakdown (PR #9): (1) Identified outflows for acquisitions, strategic investments and 'other investing activities' total ~$117.0B over twelve months, ~17% of capex, versus ~$12.6B a year earlier; ~$151B with Alphabet's untagged $34.3B. Amazon $63.8B (acquisitions and non-marketable investments line), Microsoft $26.6B (other investing), Alphabet $24.5B (other investments). These sit outside capex and are invisible to T2b. (2) Microsoft's 10-Q shows cumulative OpenAI funding of $12.0B (of $13.0B committed), which does not explain the $26.6B outflow; source to be identified. (3) Alphabet's short-term investments rose ~$84.4B more than its securities trades explain, mostly in 2026Q2: a non-cash increase, not retained financing; excluding it T2a-Net is ~34% (23% reported basis). (4) Meta's other financing items are mainly tax withholding on share awards ($17.0B). Conclusion: beyond capex, external financing is supporting a fast-rising volume of acquisitions and strategic investments; Level 1 unchanged.",
+            "fr": "Décomposition côté investissement (PR #9) : (1) Les sorties identifiées pour acquisitions, investissements stratégiques et « autres activités d'investissement » atteignent ~117,0 Md$ sur douze mois, ~17 % du CapEx, contre ~12,6 Md$ un an plus tôt ; ~151 Md$ avec les 34,3 Md$ non étiquetés d'Alphabet. Amazon 63,8 Md$ (ligne acquisitions et investissements non cotés), Microsoft 26,6 Md$ (autres investissements), Alphabet 24,5 Md$ (autres investissements). Ces montants sont hors CapEx et invisibles pour le T2b. (2) Le 10-Q de Microsoft indique 12,0 Md$ versés à OpenAI en cumul (sur 13,0 Md$ d'engagements), ce qui n'explique pas la sortie de 26,6 Md$ ; origine à identifier. (3) Les placements à court terme d'Alphabet ont augmenté d'environ 84,4 Md$ de plus que ne l'expliquent ses opérations sur titres, surtout en 2026T2 : hausse non monétaire, pas un financement conservé ; hors ce montant, T2a-Net ≈ 34 % (23 % en base publiée). (4) Les autres postes de financement de Meta sont surtout la retenue fiscale sur actions attribuées (17,0 Md$). Conclusion : au-delà du CapEx, le financement externe soutient un volume rapidement croissant d'acquisitions et d'investissements stratégiques ; niveau 1 inchangé."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "10-Q 核实：① Amazon“并购及非上市投资”638 亿中，2026 年前 9 个月对 OpenAI 优先股投资 500 亿（第三季度 213 亿），对 Anthropic 投资 100 亿；同期 AWS 与 OpenAI 的长期协议扩大 1,000 亿（8 年），与 Anthropic 的扩大 1,000 亿以上（10 年）。资金和订单在同一组公司之间循环，这与 Oracle“风险转向交易对手”的线索相互印证。② Microsoft 266 亿“其他投资活动”，10-Q 说明主要用于协助采购部件，性质接近 capex，不是对 AI 实验室的投资。若把它计入 capex，五家合计现金口径 TTM T2b 约为 1.009（报告口径 1.047）。这只是敏感性测算，Level 2 仍按规则 v2.2 的报告口径判断。③ Amazon 前 9 个月净利润中有 629 亿来自 Anthropic 优先股的估值上调，属于非现金收益，不影响 OCF。",
+            "en": "10-Q check: (1) Of Amazon's $63.8B 'acquisitions and non-marketable investments', the first nine months of 2026 include $50.0B into OpenAI preferred stock ($21.3B in Q3) and $10.0B into Anthropic; in the same period AWS's agreement with OpenAI expanded by $100B (8 years) and with Anthropic by over $100B (10 years). Money and orders circulate within the same group of firms, which corroborates the Oracle counterparty-risk thread. (2) Microsoft's $26.6B 'other investing' is, per its 10-Q, mainly to facilitate component purchases: capex-like, not an AI-lab investment. Treating it as capex, the five-firm cash-basis TTM T2b would be ~1.009 (1.047 reported). This is a sensitivity only; Level 2 is still judged on the reported basis under rules v2.2. (3) $62.9B of Amazon's nine-month net income comes from upward revaluation of Anthropic preferred stock: non-cash, no effect on OCF.",
+            "fr": "Vérification 10-Q : (1) Sur les 63,8 Md$ d'« acquisitions et investissements non cotés » d'Amazon, les neuf premiers mois de 2026 comprennent 50,0 Md$ en actions préférentielles d'OpenAI (21,3 Md$ au T3) et 10,0 Md$ dans Anthropic ; sur la même période, l'accord d'AWS avec OpenAI a été étendu de 100 Md$ (8 ans) et celui avec Anthropic de plus de 100 Md$ (10 ans). Capitaux et commandes circulent au sein du même groupe de sociétés, ce qui corrobore la piste du risque de contrepartie d'Oracle. (2) Les 26,6 Md$ d'« autres investissements » de Microsoft servent surtout, selon son 10-Q, à faciliter l'achat de composants : nature proche du CapEx, pas un investissement dans un laboratoire d'IA. En les traitant comme CapEx, le T2b TTM base numéraire des cinq sociétés serait d'environ 1,009 (1,047 publié). Simple sensibilité ; le niveau 2 reste jugé sur la base publiée selon les règles v2.2. (3) 62,9 Md$ du résultat net d'Amazon sur neuf mois proviennent de la réévaluation des actions préférentielles d'Anthropic : non monétaire, sans effet sur l'OCF."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "text": {
+            "zh": "规则更新为 v2.3（只补充定义，阈值不变）：核心 CapEx 只用现金流量表的购建固定资产支出；尚未交付的资本项目预付款单独记为“CapEx 相关预付款”，按余额衡量，不计入核心 CapEx，以免交付后重复计算。Microsoft 的服务器部件采购应收款从 6 月底的 278 亿增至 9 月底的 357 亿，归入这一项。此前 1.009 的读数改称“广义资本投入现金口径”，只作补充，不参与 Level 2 判定。另：Microsoft 有 40 亿按供应商协议受限制的短期投资，计入了我们的现金及短期投资，实际不能自由动用。",
+            "en": "Rules updated to v2.3 (definitions only, thresholds unchanged): core capex uses only cash paid for property and equipment; advances for capital projects not yet delivered are tracked separately as 'capex-related prepayments', measured by balance and excluded from core capex to avoid double counting on delivery. Microsoft's server-component receivables, up from $27.8B at end-June to $35.7B at end-September, fall in this category. The earlier 1.009 reading is relabelled the 'broad capital-investment cash basis', supplementary only and not used for Level 2. Also: $4.0B of Microsoft's short-term investments are restricted under a supplier agreement; they are included in our cash and short-term investments but are not freely available.",
+            "fr": "Règles mises à jour en v2.3 (définitions seulement, seuils inchangés) : le CapEx de base ne retient que les décaissements pour immobilisations corporelles ; les avances pour projets non encore livrés sont suivies à part comme « prépaiements liés au CapEx », mesurées par leur solde et exclues du CapEx de base pour éviter un double comptage à la livraison. Les créances de Microsoft liées aux composants de serveurs, passées de 27,8 Md$ fin juin à 35,7 Md$ fin septembre, relèvent de cette catégorie. La lecture de 1,009 est renommée « base large des décaissements d'investissement », complémentaire et hors test du niveau 2. Par ailleurs, 4,0 Md$ des placements à court terme de Microsoft sont soumis à restriction au titre d'un accord fournisseur ; ils figurent dans notre trésorerie et placements à court terme mais ne sont pas librement disponibles."
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "text": {
+            "zh": "Oracle FY27 Q2 10-Q（截至 2026-11-30）补齐：融资租赁新增 14.25 亿；未开始的租赁从 2,880 亿降到 2,630 亿（部分已开始，经营租赁负债升至 425 亿）；T2c 从 8.81 降至 7.76，但分母含预付款，偏乐观；长期采购义务 622 亿；RPO 6,380 亿中 15% 在未来 12 个月确认。新增风险：美国 11 月发布规则，限制向特定地区总部的客户提供先进算力服务，Oracle 须退还 133 亿美元预付款，RPO 也因此调减，其余合同在 90 天宽限期内评估。这是借款人层面的风险：它会削弱 Oracle 已经偏弱的现金覆盖，并说明 RPO 中有一部分取决于监管。不单独改变合计 Level。",
+            "en": "Oracle FY27 Q2 10-Q (to 2026-11-30) filled in: finance-lease additions $1.425B; uncommenced leases down from $288B to $263B (some commenced; operating lease liabilities up to $42.5B); T2c down from 8.81 to 7.76, flattered by prepayments in the denominator; long-term purchase obligations $62.2B; 15% of the $638B RPO to be recognised in the next 12 months. New risk: a U.S. rule issued in November restricts advanced computing services for customers headquartered in designated locations; Oracle must refund $13.3B of prepayments and has cut RPO accordingly, with remaining contracts under review in a 90-day grace period. This is a borrower-specific risk: it weakens Oracle's already thin cash coverage and shows part of RPO depends on regulation. It does not by itself change the aggregate level.",
+            "fr": "10-Q d'Oracle T2 FY27 (au 30/11/2026) complété : ajouts en location-financement 1,425 Md$ ; baux non commencés en baisse de 288 à 263 Md$ (certains ont démarré ; dettes de location simple portées à 42,5 Md$) ; T2c de 8,81 à 7,76, flatté par les prépaiements au dénominateur ; obligations d'achat à long terme 62,2 Md$ ; 15 % du RPO de 638 Md$ reconnus dans les 12 mois. Nouveau risque : une règle américaine de novembre restreint les services de calcul avancé pour les clients dont le siège est dans des zones désignées ; Oracle doit rembourser 13,3 Md$ de prépaiements et a réduit son RPO, les autres contrats étant examinés pendant un délai de grâce de 90 jours. Risque propre à l'emprunteur : il affaiblit une couverture déjà mince et montre qu'une partie du RPO dépend de la réglementation. Il ne modifie pas à lui seul le niveau agrégé."
+          }
+        }
+      ],
+      "evidence_watch": [
+        "ORCL RPO sequential decline (first)",
+        "counterparty financing ~110B",
+        "OpenAI revenue shortfall (reported)"
+      ],
+      "testable_prediction": {
+        "claim": {
+          "zh": "日历 2026 年第四季度数据公布后，现金口径聚合 TTM T2b 将低于 1.000（进入 Level 2）",
+          "en": "On calendar 2026Q4 data, cash-basis aggregate TTM T2b falls below 1.000 (Level 2)",
+          "fr": "Sur les données du T4 2026 calendaire, le T2b TTM agrégé en base trésorerie passe sous 1,000 (niveau 2)"
+        },
+        "check_by": "2027-02-15",
+        "status": "open"
+      },
+      "published_at": "2026-12-15",
+      "approved_by": "Yanan (SAS Minerva)",
+      "approval_notes": "phase Late Expansion + Alert Level 1 confirmed; OpenAI revenue item kept with single-source label; testable call published (check by 2027-02-15)"
+    }
+  ],
+  "_i18n_note": "All user-visible text fields are {zh,en,fr} objects. Verification notes inside t2_extended remain English (admin-facing).",
+  "credit_signals": {
+    "as_of": "2026-12-14",
+    "macro_link": {
+      "hy_oas_series": "BAMLH0A0HYM2",
+      "source": "Minerva macro API (/api/minerva-macro)",
+      "value": null,
+      "status": "Pending",
+      "note": "wire from macro engine instead of duplicating FRED calls"
+    },
+    "items": [
+      {
+        "name": {
+          "zh": "Oracle 5 年期 CDS",
+          "en": "Oracle 5Y CDS",
+          "fr": "CDS 5 ans Oracle"
+        },
+        "value_bp": 384.87,
+        "date": "2026-12-04",
+        "status": "Reported",
+        "source": "Markit via Dealroom / roic.ai",
+        "note": {
+          "zh": "历史新高；2025 年年中约 35bp；12 月 7–9 日前后有报道称超过 400bp（CNBC 访谈），尚未找到有日期的报价",
+          "en": "record; ~35bp mid-2025; later reports of >400bp around 2026-12-07/09 (CNBC interview), not yet pinned to a dated print",
+          "fr": "Record ; ~35 pb mi-2025 ; des sources font état de >400 pb vers les 7-9/12/2026 (entretien CNBC), sans cotation datée à ce stade"
+        }
+      },
+      {
+        "name": {
+          "zh": "Oracle 2031 年到期美元债收益率",
+          "en": "Oracle 2031 USD bond yield",
+          "fr": "Rendement de l'obligation USD Oracle 2031"
+        },
+        "value_pct": 8.47,
+        "date": "2026-12-04",
+        "status": "Reported",
+        "source": "Tradeweb via Dealroom"
+      },
+      {
+        "name": {
+          "zh": "CoreWeave 5 年期 CDS",
+          "en": "CoreWeave 5Y CDS",
+          "fr": "CDS 5 ans CoreWeave"
+        },
+        "value_bp": null,
+        "status": "Reported",
+        "note": {
+          "zh": "据 TIKR（2026-12-11）超过 1,000bp；需要有日期的报价",
+          "en": "above 1,000bp per TIKR (2026-12-11); dated print needed",
+          "fr": "Au-dessus de 1 000 pb selon TIKR (11/12/2026) ; cotation datée nécessaire"
+        }
+      }
+    ],
+    "reading": {
+      "zh": "信用压力集中在融资最激进的建设方（Oracle、新云厂商），尚未扩散到 MSFT/GOOGL/AMZN/META 的信用定价。",
+      "en": "Credit stress is concentrated in the most aggressively financed builders (Oracle, neoclouds) and has not yet spread to MSFT/GOOGL/AMZN/META credit pricing.",
+      "fr": "La tension de crédit se concentre sur les bâtisseurs les plus endettés (Oracle, néo-clouds) et ne s'est pas encore étendue à MSFT/GOOGL/AMZN/META."
+    },
+    "layers": {
+      "borrower_specific": {
+        "status": {
+          "zh": "已出现",
+          "en": "active",
+          "fr": "actif"
+        },
+        "firms": [
+          "ORCL",
+          "CoreWeave"
+        ],
+        "note": {
+          "zh": "仅为领先信号，单独不能确认系统性压力",
+          "en": "leading signal only, cannot confirm systemic stress alone",
+          "fr": "Signal avancé uniquement ; ne peut à lui seul confirmer un stress systémique"
+        }
+      },
+      "systemic": {
+        "status": {
+          "zh": "未确认",
+          "en": "not confirmed",
+          "fr": "non confirmé"
+        },
+        "watch": [
+          "MSFT/GOOGL/AMZN/META credit spreads",
+          "AI project-finance and data-center ABS issuance conditions",
+          "HY OAS (broad market, context only)"
+        ]
+      }
+    }
+  },
+  "monetization_evidence": {
+    "as_of": "2026-12-14",
+    "items": [
+      {
+        "firm": "MSFT",
+        "metric": {
+          "zh": "Azure 收入（FY27 Q1）",
+          "en": "Azure revenue Q1 FY27",
+          "fr": "Revenus Azure T1 FY27"
+        },
+        "value": 33.2,
+        "unit": "USD Billion",
+        "yoy": 0.48,
+        "status": "Verified",
+        "note": "Q2 guide 49-50% cc"
+      },
+      {
+        "firm": "MSFT",
+        "metric": {
+          "zh": "Microsoft Cloud 收入（FY27 Q1）",
+          "en": "Microsoft Cloud revenue Q1 FY27",
+          "fr": "Revenus Microsoft Cloud T1 FY27"
+        },
+        "value": 63.9,
+        "unit": "USD Billion",
+        "yoy": 0.3,
+        "status": "Verified"
+      },
+      {
+        "firm": "MSFT",
+        "metric": {
+          "zh": "商业剩余履约义务（RPO）",
+          "en": "Commercial RPO",
+          "fr": "RPO commercial"
+        },
+        "value": 677.0,
+        "unit": "USD Billion",
+        "yoy": 0.73,
+        "status": "Verified"
+      },
+      {
+        "firm": "ORCL",
+        "metric": {
+          "zh": "剩余履约义务 RPO（FY27 Q2）",
+          "en": "RPO (FY27 Q2)",
+          "fr": "RPO (T2 FY27)"
+        },
+        "value": 638.0,
+        "unit": "USD Billion",
+        "status": "Verified",
+        "yoy": 0.2199,
+        "note": "10-Q: 664 at FY27 Q1; reduced for contracts cancelled under the November 2026 U.S. rule; 15% to be recognised in the next 12 months; year-ago 523"
+      },
+      {
+        "firm": "AVGO",
+        "metric": {
+          "zh": "AI 半导体收入（FY26 Q4）",
+          "en": "AI semiconductor revenue Q4 FY26",
+          "fr": "Revenus semi-conducteurs IA T4 FY26"
+        },
+        "value": 22.3,
+        "unit": "USD Billion",
+        "yoy": 2.45,
+        "status": "Verified"
+      },
+      {
+        "firm": "NVDA",
+        "metric": {
+          "zh": "数据中心收入（FY27 Q3）",
+          "en": "Data Center revenue Q3 FY27",
+          "fr": "Revenus centres de données T3 FY27"
+        },
+        "value": 107.6,
+        "unit": "USD Billion",
+        "yoy": 1.1,
+        "status": "Verified"
+      },
+      {
+        "firm": "OpenAI",
+        "metric": {
+          "zh": "年化收入（2026 年 11 月底）",
+          "en": "Annualised revenue, end Nov 2026",
+          "fr": "Revenu annualisé, fin novembre 2026"
+        },
+        "value": 50.0,
+        "unit": "USD Billion",
+        "status": "Reported",
+        "note": "single media report (2026-12-03): ~20% below its own Q4 target, roughly flat over two months; not company-confirmed"
+      }
+    ],
+    "gaps": "AWS, Google Cloud, OCI revenue and CapEx / Cloud Revenue (indicators 2-3) to be added in step 3"
+  },
+  "ai_financing": {
+    "as_of": "2026-12-15",
+    "items": [
+      {
+        "firm": "ORCL",
+        "capital_markets_cap": {
+          "value": 20.0,
+          "status": "Verified",
+          "note": "Investor Day 2026-10-28: cap on additional capital-markets funding FY27-FY30 at 20 (expected 10 equity + 10 gross debt), excluding refinancing, on top of the 20 ATM completed in Q1 FY27"
+        },
+        "raised_in_q2_fy27": {
+          "value": 20.0,
+          "status": "Derived",
+          "note": "Q2 release: 86.2M shares at $116 (~10.0) + 10.0 senior notes; appears to use the full FY27-FY30 cap within one quarter - confirm with management commentary"
+        },
+        "counterparty_funding_plan": {
+          "status": "Verified",
+          "source": "Q2 FY27 release",
+          "customer_prepayments": 40.0,
+          "customer_provided_hardware": 45.0,
+          "vendor_financing": 25.0,
+          "total_deferred": 110.0
+        },
+        "reading": {
+          "zh": "Oracle 的增量融资正从资本市场转向交易对手：客户预付、客户自带硬件和供应商融资合计约 1,100 亿美元。风险没有消失，而是转移到了客户（主要是 OpenAI）和供应商的资产负债表上。",
+          "en": "Oracle's incremental funding is shifting from capital markets to counterparties: ~$110B of customer prepayments, customer-provided hardware and vendor financing. The risk does not disappear; it moves onto customers' (chiefly OpenAI's) and suppliers' balance sheets.",
+          "fr": "Le financement additionnel d'Oracle passe des marchés de capitaux aux contreparties : ~110 Md$ d'avances clients, de matériel fourni par les clients et de financement fournisseurs. Le risque ne disparaît pas ; il se déplace vers les bilans des clients (surtout OpenAI) et des fournisseurs."
+        }
+      }
+    ]
+  }
+}
