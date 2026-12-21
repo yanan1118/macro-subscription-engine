@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-16",
-  "data_version": "2.9.0-T2",
+  "data_version": "2.10.0-T2",
   "regime_summary": {
     "current_stage": "Late Expansion · Alert Level 1 (Watch)",
     "stage_description": {
@@ -2658,7 +2658,7 @@
   ],
   "_i18n_note": "All user-visible text fields are {zh,en,fr} objects. Verification notes inside t2_extended remain English (admin-facing).",
   "credit_signals": {
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-21",
     "macro_link": {
       "hy_oas_series": "BAMLH0A0HYM2",
       "source": "Minerva macro API (/api/minerva-macro)",
@@ -2673,14 +2673,25 @@
           "en": "Oracle 5Y CDS",
           "fr": "CDS 5 ans Oracle"
         },
-        "value_bp": 384.87,
-        "date": "2026-12-04",
+        "value_bp": 376,
+        "date": "2026-12-15",
         "status": "Reported",
-        "source": "Markit via Dealroom / roic.ai",
+        "source": "Bloomberg via Kotak Neo (single source; DTCC tape has no Oracle 5Y print 2026-12-05..18)",
         "note": {
           "zh": "历史新高；2025 年年中约 35bp；12 月 7–9 日前后有报道称超过 400bp（CNBC 访谈），尚未找到有日期的报价",
           "en": "record; ~35bp mid-2025; later reports of >400bp around 2026-12-07/09 (CNBC interview), not yet pinned to a dated print",
           "fr": "Record ; ~35 pb mi-2025 ; des sources font état de >400 pb vers les 7-9/12/2026 (entretien CNBC), sans cotation datée à ce stade"
+        },
+        "previous": {
+          "value_bp": 384.87,
+          "date": "2026-12-04",
+          "source": "Markit via Dealroom / roic.ai"
+        },
+        "source_url": "https://www.kotakneo.com/news/global-markets/coreweave-debt-concerns-deepen-as-cds-spreads-jump-149-basis-points-despite-a-43-billion-loan-facility/",
+        "update_note": {
+          "zh": "2026-12-15 为 376bp，单日 -2bp、一周 -25bp、一个月 +67bp（暗示 12 月 8 日前后约 400bp）；仍远高于 12 月初以前水平",
+          "en": "376bp on 2026-12-15: -2bp on the day, -25bp on the week, +67bp on the month (implies ~400bp around 2026-12-08); still far above pre-December levels",
+          "fr": "376 pb le 15/12/2026 : -2 pb sur la séance, -25 pb sur la semaine, +67 pb sur le mois (soit ~400 pb vers le 08/12/2026) ; toujours très au-dessus des niveaux d'avant décembre"
         }
       },
       {
@@ -2700,12 +2711,25 @@
           "en": "CoreWeave 5Y CDS",
           "fr": "CDS 5 ans CoreWeave"
         },
-        "value_bp": null,
+        "value_bp": 1294,
         "status": "Reported",
         "note": {
           "zh": "据 TIKR（2026-12-11）超过 1,000bp；需要有日期的报价",
           "en": "above 1,000bp per TIKR (2026-12-11); dated print needed",
           "fr": "Au-dessus de 1 000 pb selon TIKR (11/12/2026) ; cotation datée nécessaire"
+        },
+        "previous": {
+          "value_bp": null,
+          "date": "2026-12-11",
+          "source": "TIKR (>1,000bp, undated print)"
+        },
+        "date": "2026-12-15",
+        "source": "Bloomberg via Kotak Neo; corroborated by DTCC SBS tape via irates.today (1,285.1bp, 2026-12-15) and Oninvest via shattered.io (~1,300bp)",
+        "source_url": "https://www.kotakneo.com/news/global-markets/coreweave-debt-concerns-deepen-as-cds-spreads-jump-149-basis-points-despite-a-43-billion-loan-facility/",
+        "update_note": {
+          "zh": "2026-12-15 为 1,294bp，一周约 +123bp、一个月 +149bp；DTCC 成交记录 12-16 为 1,297.4bp，12-18 仅一笔成交 1,160.5bp，不代表市场",
+          "en": "1,294bp on 2026-12-15, ~+123bp on the week, +149bp on the month; DTCC tape 1,297.4bp on 12-16, a single 1,160.5bp trade on 12-18 is not a market",
+          "fr": "1 294 pb le 15/12/2026, ~+123 pb sur la semaine, +149 pb sur le mois ; registre DTCC 1 297,4 pb le 16/12, une transaction isolée à 1 160,5 pb le 18/12 ne fait pas un marché"
         }
       }
     ],
