@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T14:42:07Z",
+  "generated_at": "2026-12-21T13:01:44Z",
   "source": "SEC EDGAR XBRL companyfacts (10-Q/10-K, first-filed values)",
   "status": "Derived",
   "basis": "cash capex (PaymentsToAcquirePropertyPlantAndEquipment or ProductiveAssets); capex_incl_fl only where finance lease additions are tagged",
