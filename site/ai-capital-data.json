@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-16",
-  "data_version": "2.9.0-T2",
+  "data_version": "2.11.0-T2",
   "regime_summary": {
     "current_stage": "Late Expansion · Alert Level 1 (Watch)",
     "stage_description": {
@@ -2658,7 +2658,7 @@
   ],
   "_i18n_note": "All user-visible text fields are {zh,en,fr} objects. Verification notes inside t2_extended remain English (admin-facing).",
   "credit_signals": {
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-28",
     "macro_link": {
       "hy_oas_series": "BAMLH0A0HYM2",
       "source": "Minerva macro API (/api/minerva-macro)",
@@ -2673,15 +2673,34 @@
           "en": "Oracle 5Y CDS",
           "fr": "CDS 5 ans Oracle"
         },
-        "value_bp": 384.87,
-        "date": "2026-12-04",
+        "value_bp": 374,
+        "date": "2026-12-16",
         "status": "Reported",
-        "source": "Markit via Dealroom / roic.ai",
+        "source": "S&P Global Market Intelligence via Benzinga (single source; DTCC tape still has no Oracle 5Y print after 2026-12-04)",
         "note": {
           "zh": "历史新高；2025 年年中约 35bp；12 月 7–9 日前后有报道称超过 400bp（CNBC 访谈），尚未找到有日期的报价",
           "en": "record; ~35bp mid-2025; later reports of >400bp around 2026-12-07/09 (CNBC interview), not yet pinned to a dated print",
           "fr": "Record ; ~35 pb mi-2025 ; des sources font état de >400 pb vers les 7-9/12/2026 (entretien CNBC), sans cotation datée à ce stade"
-        }
+        },
+        "previous": {
+          "value_bp": 376,
+          "date": "2026-12-15",
+          "source": "Bloomberg via Kotak Neo (single source; DTCC tape has no Oracle 5Y print 2026-12-05..18)",
+          "source_url": "https://www.kotakneo.com/news/global-markets/coreweave-debt-concerns-deepen-as-cds-spreads-jump-149-basis-points-despite-a-43-billion-loan-facility/"
+        },
+        "source_url": "https://www.benzinga.com/markets/bonds/26/12/64227125/oracle-bonds-9-percent-yield-earnings-beat-credit-spreads",
+        "update_note": {
+          "zh": "2026-12-16 为 374bp（财报前为 377.5bp），基本持平；另有一则未注明来源的报道称 12-17 为 360bp（flipit.money），未采用。DTCC 成交记录 12-04 为 391.5bp，与 384.87bp 的 12-04 报价不一致",
+          "en": "374bp on 2026-12-16 (377.5bp before results), roughly flat; an unsourced report gives 360bp on 12-17 (flipit.money), not used. DTCC tape shows 391.5bp on 12-04, inconsistent with the 384.87bp 12-04 print",
+          "fr": "374 pb le 16/12/2026 (377,5 pb avant les résultats), quasi stable ; une source non référencée donne 360 pb le 17/12 (flipit.money), non retenue. Le registre DTCC indique 391,5 pb le 04/12, incohérent avec la cotation de 384,87 pb du même jour"
+        },
+        "previous_history": [
+          {
+            "value_bp": 384.87,
+            "date": "2026-12-04",
+            "source": "Markit via Dealroom / roic.ai"
+          }
+        ]
       },
       {
         "name": {
@@ -2700,13 +2719,34 @@
           "en": "CoreWeave 5Y CDS",
           "fr": "CDS 5 ans CoreWeave"
         },
-        "value_bp": null,
+        "value_bp": 1103.8,
         "status": "Reported",
         "note": {
           "zh": "据 TIKR（2026-12-11）超过 1,000bp；需要有日期的报价",
           "en": "above 1,000bp per TIKR (2026-12-11); dated print needed",
           "fr": "Au-dessus de 1 000 pb selon TIKR (11/12/2026) ; cotation datée nécessaire"
-        }
+        },
+        "previous": {
+          "value_bp": 1294,
+          "date": "2026-12-15",
+          "source": "Bloomberg via Kotak Neo; corroborated by DTCC SBS tape via irates.today (1,285.1bp, 2026-12-15) and Oninvest via shattered.io (~1,300bp)",
+          "source_url": "https://www.kotakneo.com/news/global-markets/coreweave-debt-concerns-deepen-as-cds-spreads-jump-149-basis-points-despite-a-43-billion-loan-facility/"
+        },
+        "date": "2026-12-22",
+        "source": "DTCC SBS public dissemination via irates.today (single print on the day)",
+        "source_url": "https://irates.today/name/coreweave.html",
+        "update_note": {
+          "zh": "DTCC 成交记录：12-16 1,297.4bp（4 笔）、12-18 1,160.5bp、12-21 1,135.8bp、12-22 1,103.8bp（后三日均只有一笔成交，不代表完整市场）；另有报道称 12-17 为 1,180bp（flipit.money，无来源）。较 12-15 约收窄 190bp",
+          "en": "DTCC tape: 1,297.4bp on 12-16 (4 prints), 1,160.5bp 12-18, 1,135.8bp 12-21, 1,103.8bp 12-22 (last three are single prints, not a full market); a report gives 1,180bp on 12-17 (flipit.money, unsourced). ~190bp tighter than 12-15",
+          "fr": "Registre DTCC : 1 297,4 pb le 16/12 (4 transactions), 1 160,5 pb le 18/12, 1 135,8 pb le 21/12, 1 103,8 pb le 22/12 (les trois dernières sont des transactions isolées, pas un marché complet) ; une source donne 1 180 pb le 17/12 (flipit.money, non référencée). Environ 190 pb plus serré qu'au 15/12"
+        },
+        "previous_history": [
+          {
+            "value_bp": null,
+            "date": "2026-12-11",
+            "source": "TIKR (>1,000bp, undated print)"
+          }
+        ]
       }
     ],
     "reading": {
